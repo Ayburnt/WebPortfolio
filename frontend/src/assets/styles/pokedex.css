@@ -4,23 +4,8 @@
   min-height: 100svh;
   padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 32px) 28px;
   background:
-    radial-gradient(circle at 10% 22%, rgba(255, 255, 255, 0.95) 0 34px, transparent 35px),
-    radial-gradient(circle at 16% 22%, rgba(255, 255, 255, 0.95) 0 42px, transparent 43px),
-    radial-gradient(circle at 22% 22%, rgba(255, 255, 255, 0.95) 0 30px, transparent 31px),
-    radial-gradient(circle at 78% 29%, rgba(255, 255, 255, 0.95) 0 30px, transparent 31px),
-    radial-gradient(circle at 84% 29%, rgba(255, 255, 255, 0.95) 0 42px, transparent 43px),
-    linear-gradient(
-      to bottom,
-      #79d3ff 0%,
-      #79d3ff 42%,
-      #b7ecff 58%,
-      #8ec9ff 59%,
-      #74a9f8 70%,
-      #b7e081 71%,
-      #89bd66 83%,
-      #75ac5c 84%,
-      #75ac5c 100%
-    );
+    linear-gradient(rgba(9, 23, 38, 0.1), rgba(9, 23, 38, 0.1)),
+    url('../Background.jpg') center / cover no-repeat;
   position: relative;
   overflow-x: clip;
 }
@@ -131,9 +116,8 @@
   border-radius: 10px;
   border: 3px solid #273442;
   background:
-    radial-gradient(circle at 16% 22%, rgba(255, 255, 255, 0.92) 0 28px, transparent 29px),
-    radial-gradient(circle at 24% 22%, rgba(255, 255, 255, 0.92) 0 34px, transparent 35px),
-    linear-gradient(to bottom, #89d3ff 0%, #7ec4ff 55%, #d2f0a9 56%, #8dcf6f 100%);
+    linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14)),
+    url('../Background.jpg') center / cover no-repeat;
   min-height: clamp(220px, 33vw, 340px);
   padding: clamp(16px, 2.8vw, 28px);
   display: flex;
@@ -233,36 +217,6 @@
   background: #0ad86e;
 }
 
-.content-grid {
-  position: relative;
-  z-index: 1;
-  margin: clamp(24px, 5vw, 42px) auto 0;
-  width: min(1000px, 100%);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 1.8vw, 20px);
-}
-
-.info-card {
-  border: 2px solid #2a3f55;
-  border-radius: 10px;
-  background: rgba(245, 255, 245, 0.9);
-  box-shadow: 0 10px 0 rgba(14, 47, 26, 0.32);
-  padding: clamp(14px, 2vw, 18px);
-}
-
-.info-card h2 {
-  margin: 0 0 10px;
-  font: 400 clamp(0.74rem, 1.2vw, 0.82rem) / 1.5 'Press Start 2P', cursive;
-  color: #233647;
-}
-
-.info-card p {
-  margin: 0;
-  font: 400 clamp(1.15rem, 2.3vw, 1.45rem) / 1.1 'VT323', monospace;
-  color: #102632;
-}
-
 .footer-note {
   position: relative;
   z-index: 1;
@@ -279,10 +233,6 @@
 @media (max-width: 900px) {
   .pokedex {
     padding-left: clamp(122px, 30vw, 178px);
-  }
-
-  .content-grid {
-    grid-template-columns: 1fr;
   }
 }
 
