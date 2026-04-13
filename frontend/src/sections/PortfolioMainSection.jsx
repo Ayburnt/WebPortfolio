@@ -39,7 +39,7 @@ function PortfolioMainSection() {
               <span>SKILLS</span>
             </article>
             <article>
-              <strong>Y</strong>
+              <strong>1Y</strong>
               <span>EXPERIENCE</span>
             </article>
           </div>
