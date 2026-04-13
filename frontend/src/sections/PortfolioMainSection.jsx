@@ -8,6 +8,7 @@ import pokeballShake03 from '../assets/pokeball-shake-03.png'
 import vfxCaptureBurstRing from '../assets/vfx-capture-burst-ring.png'
 import vfxImpactSmokePoof from '../assets/vfx-impact-smoke-poof.png'
 import vfxThrowSpeedLines from '../assets/vfx-throw-speed-lines.png'
+import ContactSection from './ContactSection'
 import {
   CERTIFICATION_ENTRIES,
   EXPERIENCE_ENTRIES,
@@ -499,10 +500,7 @@ function PortfolioMainSection() {
         </div>
       </section>
 
-      <section className="info-block" id="contact">
-        <h2>Contact</h2>
-        <p>Email: mark@example.com</p>
-      </section>
+      <ContactSection />
     </div>
   )
 }

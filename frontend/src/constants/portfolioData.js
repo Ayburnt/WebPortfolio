@@ -85,12 +85,12 @@ export const CERTIFICATION_ENTRIES = [
 export const PROJECT_ENTRIES = [
   {
     id: '001',
-    title: 'E-Commerce Platform',
+    title: 'Self Tracker',
     category: 'FULL-STACK',
-    description: 'Modern e-commerce solution with real-time inventory management and payment integration.',
-    stack: ['React', 'Node.js', 'PostgreSQL', 'Stripe'],
+    description: 'A Self Tracker is a workout system inspired by Solo Leveling that tracks your progress and motivates you to level up through consistent training.',
+    stack: ['React', 'Tailwind'],
     liveUrl: 'https://example.com/ecommerce-platform',
-    codeUrl: 'https://github.com/Ayburnt/ecommerce-platform',
+    codeUrl: 'https://github.com/Ayburnt/SelfTracker',
     accent: 'coral',
   },
   {
@@ -144,5 +144,45 @@ export const PROJECT_ENTRIES = [
     accent: 'rose',
   },
 ]
+
+export const CONTACT_AVAILABILITY = 'Available for remote opportunities worldwide'
+
+export const CONTACT_CHANNELS = [
+  {
+    id: 'email',
+    label: 'EMAIL',
+    value: 'mark.loque@example.com',
+    href: 'mailto:mark.loque@example.com',
+    tone: 'red',
+  },
+  {
+    id: 'github',
+    label: 'GITHUB',
+    value: '@markloque',
+    href: 'https://github.com/markloque',
+    tone: 'charcoal',
+  },
+  {
+    id: 'linkedin',
+    label: 'LINKEDIN',
+    value: 'Mark Ivanbern Loque',
+    href: 'https://www.linkedin.com',
+    tone: 'blue',
+  },
+  {
+    id: 'twitter',
+    label: 'TWITTER',
+    value: '@markloque',
+    href: 'https://x.com/markloque',
+    tone: 'sky',
+  },
+]
+
+export const CONTACT_CTA = {
+  title: 'Ready to Start a Project?',
+  summary: "I'm always interested in hearing about new opportunities and collaborations.",
+  actionText: 'GET IN TOUCH',
+  actionHref: 'mailto:mark.loque@example.com',
+}
 
 export const FOOTER_COPY = '(c) 2026 Mark Ivanbern Loque. All rights reserved.'

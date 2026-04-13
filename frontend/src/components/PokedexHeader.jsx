@@ -87,14 +87,14 @@ function PokedexHeader() {
     }
   }, [isMenuOpen])
 
-  useEffect(() => {
-    if (isMenuOpen) {
+  function toggleMenu() {
+    const nextMenuOpen = !isMenuOpen
+
+    if (nextMenuOpen) {
       setIsHeaderHidden(false)
     }
-  }, [isMenuOpen])
 
-  function toggleMenu() {
-    setIsMenuOpen((current) => !current)
+    setIsMenuOpen(nextMenuOpen)
   }
 
   function closeMenu() {
