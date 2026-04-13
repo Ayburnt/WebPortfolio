@@ -8,7 +8,12 @@ import pokeballShake03 from '../assets/pokeball-shake-03.png'
 import vfxCaptureBurstRing from '../assets/vfx-capture-burst-ring.png'
 import vfxImpactSmokePoof from '../assets/vfx-impact-smoke-poof.png'
 import vfxThrowSpeedLines from '../assets/vfx-throw-speed-lines.png'
-import { EXPERIENCE_ENTRIES, SKILL_CAROUSEL_ITEMS } from '../constants/portfolioData'
+import {
+  CERTIFICATION_ENTRIES,
+  EXPERIENCE_ENTRIES,
+  PROJECT_ENTRIES,
+  SKILL_CAROUSEL_ITEMS,
+} from '../constants/portfolioData'
 
 const CAPTURE_THROW_DURATION_MS = 920
 const BALL_OPEN_DURATION_MS = 360
@@ -48,7 +53,6 @@ function PortfolioMainSection() {
 
   useEffect(() => {
     if (!isShakingBall) {
-      setShakeFrameIndex(0)
       return
     }
 
@@ -96,6 +100,17 @@ function PortfolioMainSection() {
     setActiveSkillIndex(index)
   }
 
+  function getProjectLinkProps(url) {
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      return {
+        target: '_blank',
+        rel: 'noreferrer',
+      }
+    }
+
+    return {}
+  }
+
   function handlePokeballAction() {
     if (isThrowingBall || isOpeningBall || isShakingBall || isCaptureConfirmed || isReleasingBall || isReturningBall) {
       return
@@ -123,6 +138,7 @@ function PortfolioMainSection() {
 
       openTimeoutRef.current = setTimeout(() => {
         setIsOpeningBall(false)
+        setShakeFrameIndex(0)
         setIsShakingBall(true)
 
         shakeTimeoutRef.current = setTimeout(() => {
@@ -385,9 +401,102 @@ function PortfolioMainSection() {
         </div>
       </section>
 
-      <section className="info-block" id="projects">
-        <h2>Projects</h2>
-        <p>Portfolio experiences, web apps, and interactive tools built for speed.</p>
+      <section className="certifications-shell" id="certifications" aria-labelledby="certifications-title">
+        <header className="certifications-intro">
+          <h2 id="certifications-title">Certifications</h2>
+          <p>Verified Credentials</p>
+        </header>
+
+        <div className="certifications-list" aria-label="Certifications list">
+          {CERTIFICATION_ENTRIES.map((certification) => (
+            <article
+              key={`${certification.id}-${certification.name}`}
+              className="certification-card"
+              aria-label={`${certification.name} certification`}
+            >
+              <div className="certification-head">
+                <p className="certification-id">{certification.id}</p>
+
+                <div className="certification-meta">
+                  <h3>{certification.name}</h3>
+                  <p className="certification-issuer">{certification.issuer}</p>
+                </div>
+
+                <p className="certification-issued">Issued {certification.issued}</p>
+              </div>
+
+              <ul className="certification-skills" aria-label={`${certification.name} covered skills`}>
+                {certification.skills.map((item) => (
+                  <li key={`${certification.id}-${item}`}>{item}</li>
+                ))}
+              </ul>
+
+              <div className="certification-actions">
+                <a
+                  className="certification-action"
+                  href={certification.verifyUrl}
+                  {...getProjectLinkProps(certification.verifyUrl)}
+                >
+                  Verify
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="projects-shell" id="projects" aria-labelledby="projects-title">
+        <header className="projects-intro">
+          <h2 id="projects-title">Captured Projects</h2>
+          <p>Portfolio Entries</p>
+        </header>
+
+        <div className="projects-grid" aria-label="Captured projects list">
+          {PROJECT_ENTRIES.map((project) => (
+            <article
+              key={`${project.id}-${project.title}`}
+              className={`project-card project-card--${project.accent}`}
+              aria-label={`${project.title} project`}
+            >
+              <span className="project-card-dot" aria-hidden="true"></span>
+
+              <div className="project-card-head">
+                <p className="project-index">#{project.id}</p>
+
+                <div className="project-head-copy">
+                  <h3>{project.title}</h3>
+                  <p className="project-category">{project.category}</p>
+                </div>
+              </div>
+
+              <p className="project-summary">{project.description}</p>
+
+              <ul className="project-stack" aria-label={`${project.title} technologies`}>
+                {project.stack.map((technology) => (
+                  <li key={`${project.id}-${technology}`}>{technology}</li>
+                ))}
+              </ul>
+
+              <div className="project-actions">
+                <a
+                  className="project-action project-action--primary"
+                  href={project.liveUrl}
+                  {...getProjectLinkProps(project.liveUrl)}
+                >
+                  View
+                </a>
+
+                <a
+                  className="project-action"
+                  href={project.codeUrl}
+                  {...getProjectLinkProps(project.codeUrl)}
+                >
+                  Code
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="info-block" id="contact">

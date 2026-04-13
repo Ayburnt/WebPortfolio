@@ -4,6 +4,7 @@ const NAV_ITEMS = [
   { href: '#about', label: 'ABOUT' },
   { href: '#skills', label: 'SKILLS' },
   { href: '#experience', label: 'EXPERIENCE' },
+  { href: '#certifications', label: 'CERTIFICATIONS' },
   { href: '#projects', label: 'PROJECTS' },
   { href: '#contact', label: 'CONTACT' },
 ]
