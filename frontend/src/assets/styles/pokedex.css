@@ -43,6 +43,7 @@
   display: flex;
   align-items: center;
   gap: clamp(10px, 1.4vw, 16px);
+  min-width: 0;
 }
 
 .brand-lens-shell {
@@ -90,6 +91,7 @@
 }
 
 .portfolio-title {
+  display: block;
   color: #fff;
   text-decoration: none;
   font: 400 clamp(1.05rem, 2vw, 1.9rem) / 1.15 'Press Start 2P', cursive;
@@ -100,6 +102,42 @@
   display: flex;
   align-items: center;
   gap: clamp(16px, 2.1vw, 42px);
+}
+
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #760000;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ff2d2d 0%, #cc0000 100%);
+  padding: 8px 7px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-direction: column;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.menu-toggle span {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: #fff;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.menu-toggle--open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle--open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle--open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .portfolio-nav a {
@@ -675,11 +713,16 @@
 @media (max-width: 640px) {
   .portfolio-header {
     padding: 14px 12px;
+    min-height: 86px;
+    flex-wrap: wrap;
+    align-items: center;
   }
 
   .portfolio-header-brand {
-    width: 100%;
-    justify-content: center;
+    width: auto;
+    min-width: 0;
+    flex: 1;
+    justify-content: flex-start;
   }
 
   .brand-lights {
@@ -687,14 +730,40 @@
   }
 
   .portfolio-title {
-    text-align: center;
+    text-align: left;
     font-size: 1rem;
+    line-height: 1.1;
+    text-wrap: nowrap;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
   }
 
   .portfolio-nav {
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 14px 16px;
+    display: none;
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px 10px;
+    border: 2px solid #790000;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(236, 14, 14, 0.92) 0%, rgba(188, 0, 0, 0.95) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portfolio-nav--open {
+    display: grid;
+  }
+
+  .portfolio-nav a {
+    text-align: center;
+    font-size: 0.62rem;
+    padding: 8px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 8px;
+    background: rgba(150, 0, 0, 0.32);
   }
 
   .intro-layout {
@@ -727,8 +796,18 @@
     min-height: 260px;
   }
 
+  .pokedex-screen h1 {
+    font-size: clamp(1.15rem, 5.2vw, 1.5rem);
+  }
+
+  .screen-copy {
+    font-size: clamp(1rem, 4.4vw, 1.28rem);
+    line-height: 1.18;
+  }
+
   .screen-start-button {
     width: 100%;
+    min-height: 46px;
   }
 
   .start-transition-overlay::before {
@@ -741,6 +820,32 @@
 
   .profile-card-media {
     min-height: 260px;
+  }
+
+  .profile-kicker {
+    letter-spacing: 0.13em;
+  }
+
+  .profile-card-content h1 {
+    font-size: clamp(2rem, 14vw, 2.8rem);
+    line-height: 0.9;
+  }
+
+  .profile-card-content > p {
+    font-size: clamp(1.05rem, 4.6vw, 1.35rem);
+    line-height: 1.24;
+  }
+
+  .profile-tags span {
+    padding: 7px 14px;
+  }
+
+  .info-block h2 {
+    font-size: clamp(1.35rem, 8vw, 1.8rem);
+  }
+
+  .info-block p {
+    font-size: clamp(1rem, 4.2vw, 1.2rem);
   }
 
   .profile-avatar-head {
@@ -757,6 +862,117 @@
   .profile-id {
     padding: 9px 14px;
     font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-header {
+    padding: 12px 10px;
+  }
+
+  .portfolio-header-brand {
+    gap: 8px;
+  }
+
+  .brand-lens-shell {
+    width: 48px;
+    border-width: 3px;
+  }
+
+  .portfolio-title {
+    font-size: 0.8rem;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+    padding: 7px 6px;
+  }
+
+  .portfolio-nav a {
+    text-align: center;
+    font-size: 0.58rem;
+    padding: 7px 4px;
+  }
+
+  .intro-layout {
+    padding: 16px 8px 22px;
+  }
+
+  .pokedex {
+    padding: 78px 10px 12px;
+  }
+
+  .pokedex-dial-shell {
+    width: 102px;
+    height: 102px;
+    left: 8px;
+  }
+
+  .pokedex-indicator {
+    width: 18px;
+    height: 9px;
+  }
+
+  .screen-start {
+    margin-top: 12px;
+  }
+
+  .screen-start-button {
+    padding: 10px 12px;
+    font-size: 0.58rem;
+  }
+
+  .portfolio-layout {
+    padding: 10px 8px;
+    gap: 12px;
+  }
+
+  .profile-shell {
+    padding: 10px;
+  }
+
+  .profile-card-media {
+    min-height: 208px;
+    border-width: 4px;
+  }
+
+  .profile-id {
+    right: 8px;
+    bottom: 8px;
+    border-width: 1px;
+    padding: 7px 10px;
+    font-size: 0.58rem;
+  }
+
+  .profile-stats article {
+    min-height: 76px;
+  }
+}
+
+@media (max-width: 380px) {
+  .portfolio-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.01em;
+  }
+
+  .menu-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  .portfolio-nav a {
+    font-size: 0.54rem;
+  }
+
+  .pokedex-dial-shell {
+    width: 92px;
+    height: 92px;
+  }
+
+  .profile-card-content h1 {
+    font-size: 1.8rem;
   }
 }
 

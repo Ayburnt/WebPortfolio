@@ -30,7 +30,7 @@ function PortfolioMainSection() {
 
           <div className="profile-stats" aria-label="Project and skills statistics">
             <article>
-              <strong>25+</strong>
+              <strong>7+</strong>
               <span>PROJECTS</span>
             </article>
             <article>
@@ -38,7 +38,7 @@ function PortfolioMainSection() {
               <span>SKILLS</span>
             </article>
             <article>
-              <strong>3Y</strong>
+              <strong>Y</strong>
               <span>EXPERIENCE</span>
             </article>
           </div>
