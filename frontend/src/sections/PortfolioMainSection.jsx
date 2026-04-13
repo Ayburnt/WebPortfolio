@@ -1,11 +1,12 @@
+import profileAvatar from '../assets/Profile.png'
+
 function PortfolioMainSection() {
   return (
     <div className="portfolio-layout">
       <section className="profile-shell" id="about" aria-label="Developer profile">
         <div className="profile-card-media" aria-hidden="true">
           <div className="profile-avatar">
-            <div className="profile-avatar-head"></div>
-            <div className="profile-avatar-body"></div>
+            <img src={profileAvatar} alt="" className="profile-avatar-image" />
           </div>
           <p className="profile-id">ID: #001</p>
         </div>

@@ -12,4 +12,4 @@ export const POKEDEX_ACTIONS = [
   { href: '#', text: 'View Skills' },
 ]
 
-export const FOOTER_COPY = '(c) 2026 Portfolio Dex. All rights reserved.'
+export const FOOTER_COPY = '(c) 2026 Mark Ivanbern Loque. All rights reserved.'
