@@ -13,6 +13,10 @@ function App() {
   const beginTimeoutRef = useRef(null)
 
   useEffect(() => {
+    if (window.location.hash === '#footer-note') {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+    }
+
     return () => {
       if (beginTimeoutRef.current) {
         clearTimeout(beginTimeoutRef.current)
