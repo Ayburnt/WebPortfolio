@@ -1,18 +1,40 @@
 import { useEffect, useRef, useState } from 'react'
 import profileAvatar from '../assets/Profile.png'
+import pokeballClosed from '../assets/pokeball-closed.png'
+import pokeballOpen from '../assets/pokeball-open.png'
+import pokeballShake01 from '../assets/pokeball-shake-01.png'
+import pokeballShake02 from '../assets/pokeball-shake-02.png'
+import pokeballShake03 from '../assets/pokeball-shake-03.png'
+import vfxCaptureBurstRing from '../assets/vfx-capture-burst-ring.png'
+import vfxImpactSmokePoof from '../assets/vfx-impact-smoke-poof.png'
+import vfxThrowSpeedLines from '../assets/vfx-throw-speed-lines.png'
 import { EXPERIENCE_ENTRIES, SKILL_CAROUSEL_ITEMS } from '../constants/portfolioData'
 
 const CAPTURE_THROW_DURATION_MS = 920
+const BALL_OPEN_DURATION_MS = 360
+const BALL_SHAKE_DURATION_MS = 2000
+const BALL_CAPTURE_CONFIRM_DURATION_MS = 520
 const BALL_RETURN_DURATION_MS = 420
+const BALL_RELEASE_DURATION_MS = 560
 
 function PortfolioMainSection() {
   const [activeSkillIndex, setActiveSkillIndex] = useState(0)
   const [isThrowingBall, setIsThrowingBall] = useState(false)
+  const [isOpeningBall, setIsOpeningBall] = useState(false)
+  const [isShakingBall, setIsShakingBall] = useState(false)
+  const [isCaptureConfirmed, setIsCaptureConfirmed] = useState(false)
+  const [isReleasingBall, setIsReleasingBall] = useState(false)
   const [isReturningBall, setIsReturningBall] = useState(false)
   const [isAvatarCaught, setIsAvatarCaught] = useState(false)
+  const [shakeFrameIndex, setShakeFrameIndex] = useState(0)
   const captureTimeoutRef = useRef(null)
+  const openTimeoutRef = useRef(null)
+  const shakeTimeoutRef = useRef(null)
+  const confirmTimeoutRef = useRef(null)
+  const releaseTimeoutRef = useRef(null)
   const ballReturnTimeoutRef = useRef(null)
   const skillsCount = SKILL_CAROUSEL_ITEMS.length
+  const shakeSprites = [pokeballShake01, pokeballShake02, pokeballShake03]
 
   useEffect(() => {
     const autoSlideInterval = setInterval(() => {
@@ -25,9 +47,36 @@ function PortfolioMainSection() {
   }, [skillsCount])
 
   useEffect(() => {
+    if (!isShakingBall) {
+      setShakeFrameIndex(0)
+      return
+    }
+
+    const shakeSpriteInterval = setInterval(() => {
+      setShakeFrameIndex((current) => (current + 1) % shakeSprites.length)
+    }, 110)
+
+    return () => {
+      clearInterval(shakeSpriteInterval)
+    }
+  }, [isShakingBall, shakeSprites.length])
+
+  useEffect(() => {
     return () => {
       if (captureTimeoutRef.current) {
         clearTimeout(captureTimeoutRef.current)
+      }
+      if (openTimeoutRef.current) {
+        clearTimeout(openTimeoutRef.current)
+      }
+      if (shakeTimeoutRef.current) {
+        clearTimeout(shakeTimeoutRef.current)
+      }
+      if (confirmTimeoutRef.current) {
+        clearTimeout(confirmTimeoutRef.current)
+      }
+      if (releaseTimeoutRef.current) {
+        clearTimeout(releaseTimeoutRef.current)
       }
       if (ballReturnTimeoutRef.current) {
         clearTimeout(ballReturnTimeoutRef.current)
@@ -48,28 +97,61 @@ function PortfolioMainSection() {
   }
 
   function handlePokeballAction() {
-    if (isThrowingBall || isReturningBall) {
+    if (isThrowingBall || isOpeningBall || isShakingBall || isCaptureConfirmed || isReleasingBall || isReturningBall) {
       return
     }
 
     if (isAvatarCaught) {
+      setIsReleasingBall(true)
+
+      releaseTimeoutRef.current = setTimeout(() => {
+        setIsReleasingBall(false)
+      }, BALL_RELEASE_DURATION_MS)
+
       setIsAvatarCaught(false)
       return
     }
 
     setIsThrowingBall(true)
+    setIsCaptureConfirmed(false)
     setIsReturningBall(false)
 
     captureTimeoutRef.current = setTimeout(() => {
-      setIsAvatarCaught(true)
       setIsThrowingBall(false)
-      setIsReturningBall(true)
+      setIsAvatarCaught(true)
+      setIsOpeningBall(true)
 
-      ballReturnTimeoutRef.current = setTimeout(() => {
-        setIsReturningBall(false)
-      }, BALL_RETURN_DURATION_MS)
+      openTimeoutRef.current = setTimeout(() => {
+        setIsOpeningBall(false)
+        setIsShakingBall(true)
+
+        shakeTimeoutRef.current = setTimeout(() => {
+          setIsShakingBall(false)
+          setIsCaptureConfirmed(true)
+
+          confirmTimeoutRef.current = setTimeout(() => {
+            setIsCaptureConfirmed(false)
+            setIsReturningBall(true)
+
+            ballReturnTimeoutRef.current = setTimeout(() => {
+              setIsReturningBall(false)
+            }, BALL_RETURN_DURATION_MS)
+          }, BALL_CAPTURE_CONFIRM_DURATION_MS)
+        }, BALL_SHAKE_DURATION_MS)
+      }, BALL_OPEN_DURATION_MS)
     }, CAPTURE_THROW_DURATION_MS)
   }
+
+  const shouldShowThrowVfx = isThrowingBall
+  const shouldShowImpactVfx = isOpeningBall
+  const shouldShowCaptureRingVfx = isOpeningBall || isShakingBall
+  const shouldShowCaptureConfirmVfx = isCaptureConfirmed
+  const shouldShowReleaseVfx = isReleasingBall
+  const currentPokeballSprite = isOpeningBall || isReleasingBall
+    ? pokeballOpen
+    : isShakingBall
+      ? shakeSprites[shakeFrameIndex]
+      : pokeballClosed
 
   return (
     <div className="portfolio-layout">
@@ -80,21 +162,72 @@ function PortfolioMainSection() {
           </div>
 
           <div className="profile-capture-ui">
+            <img
+              src={vfxThrowSpeedLines}
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+              className={`pokeball-vfx pokeball-vfx--speed ${shouldShowThrowVfx ? 'pokeball-vfx--visible' : ''}`}
+            />
+            <img
+              src={vfxImpactSmokePoof}
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+              className={`pokeball-vfx pokeball-vfx--impact ${shouldShowImpactVfx ? 'pokeball-vfx--visible' : ''}`}
+            />
+            <img
+              src={vfxCaptureBurstRing}
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+              className={`pokeball-vfx pokeball-vfx--burst ${shouldShowCaptureRingVfx ? 'pokeball-vfx--visible' : ''}`}
+            />
+            <img
+              src={vfxCaptureBurstRing}
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+              className={`pokeball-vfx pokeball-vfx--confirm ${shouldShowCaptureConfirmVfx ? 'pokeball-vfx--visible' : ''}`}
+            />
+            <img
+              src={vfxCaptureBurstRing}
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+              className={`pokeball-vfx pokeball-vfx--release ${shouldShowReleaseVfx ? 'pokeball-vfx--visible' : ''}`}
+            />
+
             <button
               type="button"
-              className={`pokeball-throw ${isThrowingBall ? 'pokeball-throw--active' : ''} ${isReturningBall ? 'pokeball-throw--returning' : ''}`}
+              className={`pokeball-throw pokeball-throw--with-art ${isThrowingBall ? 'pokeball-throw--active' : ''} ${isOpeningBall || isShakingBall || isCaptureConfirmed ? 'pokeball-throw--caught-position' : ''} ${isOpeningBall ? 'pokeball-throw--opening' : ''} ${isShakingBall ? 'pokeball-throw--shaking' : ''} ${isCaptureConfirmed ? 'pokeball-throw--capture-confirmed' : ''} ${isReleasingBall ? 'pokeball-throw--releasing' : ''} ${isReturningBall ? 'pokeball-throw--returning' : ''}`}
               aria-label={isAvatarCaught ? 'Release captured avatar' : 'Throw Pokeball to capture avatar'}
               onClick={handlePokeballAction}
-              disabled={isThrowingBall || isReturningBall}
+              disabled={isThrowingBall || isOpeningBall || isShakingBall || isCaptureConfirmed || isReleasingBall || isReturningBall}
             >
+              <img
+                src={currentPokeballSprite}
+                alt=""
+                className="pokeball-throw-sprite"
+                aria-hidden="true"
+                draggable="false"
+              />
               <span className="pokeball-throw-core" aria-hidden="true"></span>
             </button>
 
             <p className="capture-status" aria-live="polite">
               {isThrowingBall
                 ? 'Throwing...'
+                : isOpeningBall
+                  ? 'Opened!'
+                  : isShakingBall
+                    ? 'Shake... Shake...'
+                : isCaptureConfirmed
+                  ? 'Gotcha! Captured!'
+                : isReleasingBall
+                  ? 'Released!'
                 : isReturningBall
-                  ? 'Returning...'
+                  ? 'Captured! Returning...'
                   : isAvatarCaught
                     ? 'Click Pokeball to release'
                     : 'Throw Pokeball'}
