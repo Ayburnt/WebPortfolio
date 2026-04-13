@@ -1,9 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import profileAvatar from '../assets/Profile.png'
 import { EXPERIENCE_ENTRIES, SKILL_CAROUSEL_ITEMS } from '../constants/portfolioData'
 
+const CAPTURE_THROW_DURATION_MS = 920
+const BALL_RETURN_DURATION_MS = 420
+
 function PortfolioMainSection() {
   const [activeSkillIndex, setActiveSkillIndex] = useState(0)
+  const [isThrowingBall, setIsThrowingBall] = useState(false)
+  const [isReturningBall, setIsReturningBall] = useState(false)
+  const [isAvatarCaught, setIsAvatarCaught] = useState(false)
+  const captureTimeoutRef = useRef(null)
+  const ballReturnTimeoutRef = useRef(null)
   const skillsCount = SKILL_CAROUSEL_ITEMS.length
 
   useEffect(() => {
@@ -15,6 +23,17 @@ function PortfolioMainSection() {
       clearInterval(autoSlideInterval)
     }
   }, [skillsCount])
+
+  useEffect(() => {
+    return () => {
+      if (captureTimeoutRef.current) {
+        clearTimeout(captureTimeoutRef.current)
+      }
+      if (ballReturnTimeoutRef.current) {
+        clearTimeout(ballReturnTimeoutRef.current)
+      }
+    }
+  }, [])
 
   function showPreviousSkill() {
     setActiveSkillIndex((current) => (current - 1 + skillsCount) % skillsCount)
@@ -28,14 +47,61 @@ function PortfolioMainSection() {
     setActiveSkillIndex(index)
   }
 
+  function handlePokeballAction() {
+    if (isThrowingBall || isReturningBall) {
+      return
+    }
+
+    if (isAvatarCaught) {
+      setIsAvatarCaught(false)
+      return
+    }
+
+    setIsThrowingBall(true)
+    setIsReturningBall(false)
+
+    captureTimeoutRef.current = setTimeout(() => {
+      setIsAvatarCaught(true)
+      setIsThrowingBall(false)
+      setIsReturningBall(true)
+
+      ballReturnTimeoutRef.current = setTimeout(() => {
+        setIsReturningBall(false)
+      }, BALL_RETURN_DURATION_MS)
+    }, CAPTURE_THROW_DURATION_MS)
+  }
+
   return (
     <div className="portfolio-layout">
       <section className="profile-shell" id="about" aria-label="Developer profile">
-        <div className="profile-card-media" aria-hidden="true">
-          <div className="profile-avatar">
+        <div className={`profile-card-media ${isAvatarCaught ? 'profile-card-media--captured' : ''}`}>
+          <div className={`profile-avatar ${isAvatarCaught ? 'profile-avatar--caught' : ''}`}>
             <img src={profileAvatar} alt="" className="profile-avatar-image" />
           </div>
-          <p className="profile-id">ID: #001</p>
+
+          <div className="profile-capture-ui">
+            <button
+              type="button"
+              className={`pokeball-throw ${isThrowingBall ? 'pokeball-throw--active' : ''} ${isReturningBall ? 'pokeball-throw--returning' : ''}`}
+              aria-label={isAvatarCaught ? 'Release captured avatar' : 'Throw Pokeball to capture avatar'}
+              onClick={handlePokeballAction}
+              disabled={isThrowingBall || isReturningBall}
+            >
+              <span className="pokeball-throw-core" aria-hidden="true"></span>
+            </button>
+
+            <p className="capture-status" aria-live="polite">
+              {isThrowingBall
+                ? 'Throwing...'
+                : isReturningBall
+                  ? 'Returning...'
+                  : isAvatarCaught
+                    ? 'Click Pokeball to release'
+                    : 'Throw Pokeball'}
+            </p>
+          </div>
+
+          <p className="profile-id">{isAvatarCaught ? 'STATUS: CAUGHT' : 'ID: #001'}</p>
         </div>
 
         <div className="profile-card-content">

@@ -14,6 +14,9 @@ function PokedexHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isHeaderHidden, setIsHeaderHidden] = useState(false)
   const lastScrollYRef = useRef(0)
+  const pendingScrollYRef = useRef(0)
+  const rafIdRef = useRef(0)
+  const isTickingRef = useRef(false)
 
   useEffect(() => {
     function handleEscapeKey(event) {
@@ -38,8 +41,9 @@ function PokedexHeader() {
   }, [])
 
   useEffect(() => {
-    function handleScroll() {
-      const currentScrollY = Math.max(window.scrollY, 0)
+    lastScrollYRef.current = Math.max(window.scrollY, 0)
+
+    function applyScrollState(currentScrollY) {
       const previousScrollY = lastScrollYRef.current
 
       if (currentScrollY <= 24) {
@@ -57,10 +61,28 @@ function PokedexHeader() {
       lastScrollYRef.current = currentScrollY
     }
 
+    function handleScroll() {
+      pendingScrollYRef.current = Math.max(window.scrollY, 0)
+
+      if (isTickingRef.current) {
+        return
+      }
+
+      isTickingRef.current = true
+      rafIdRef.current = window.requestAnimationFrame(() => {
+        applyScrollState(pendingScrollYRef.current)
+        isTickingRef.current = false
+      })
+    }
+
     window.addEventListener('scroll', handleScroll, { passive: true })
 
     return () => {
       window.removeEventListener('scroll', handleScroll)
+      if (rafIdRef.current) {
+        window.cancelAnimationFrame(rafIdRef.current)
+      }
+      isTickingRef.current = false
     }
   }, [isMenuOpen])
 

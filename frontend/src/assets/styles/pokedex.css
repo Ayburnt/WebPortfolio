@@ -540,7 +540,25 @@
   justify-content: center;
   align-items: flex-end;
   overflow: visible;
+  isolation: isolate;
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2), 0 0 42px rgba(248, 217, 53, 0.24);
+}
+
+.profile-card-media::after {
+  content: '';
+  position: absolute;
+  inset: 18% 24%;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+}
+
+.profile-card-media--captured::after {
+  animation: captureBurst 460ms ease-out forwards;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.92) 0 24%, rgba(134, 228, 255, 0.5) 44%, rgba(134, 228, 255, 0) 70%),
+    repeating-radial-gradient(circle, rgba(255, 255, 255, 0.32) 0 7px, rgba(255, 255, 255, 0) 7px 14px);
 }
 
 .profile-avatar {
@@ -550,6 +568,90 @@
   align-items: flex-end;
   justify-content: center;
   background: transparent;
+  position: relative;
+  z-index: 2;
+  transition: transform 520ms cubic-bezier(0.2, 0.8, 0.25, 1), opacity 380ms ease, filter 320ms ease;
+}
+
+.profile-avatar--caught {
+  opacity: 0;
+  filter: blur(5px) brightness(1.2);
+  transform: translateY(34px) scale(0.3);
+}
+
+.profile-capture-ui {
+  --throw-x1: 36px;
+  --throw-y1: -34px;
+  --throw-x2: 88px;
+  --throw-y2: -124px;
+  --throw-end-x: 134px;
+  --throw-end-y: -150px;
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 5;
+}
+
+.pokeball-throw {
+  width: 58px;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  border: 3px solid #1c1f23;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(180deg, #ff4949 0 47%, #171a1e 47% 53%, #f5f6f8 53% 100%),
+    radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0) 55%);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.34);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.pokeball-throw:not(:disabled):hover,
+.pokeball-throw:not(:disabled):focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28), 0 8px 14px rgba(0, 0, 0, 0.4);
+  outline: none;
+}
+
+.pokeball-throw:not(:disabled):active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.pokeball-throw:disabled {
+  cursor: default;
+}
+
+.pokeball-throw-core {
+  width: 18px;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  border: 3px solid #1f2226;
+  background: #f2f4f7;
+}
+
+.pokeball-throw--active {
+  animation: throwPokeball 920ms cubic-bezier(0.18, 0.72, 0.28, 1) forwards;
+  pointer-events: none;
+}
+
+.pokeball-throw--returning {
+  animation: returnPokeball 420ms cubic-bezier(0.26, 0.73, 0.34, 1) forwards;
+  pointer-events: none;
+}
+
+.capture-status {
+  margin: 8px 0 0;
+  color: #f7f9fb;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+  font: 400 clamp(0.48rem, 0.62vw, 0.58rem) / 1.3 'Press Start 2P', cursive;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 220ms ease, opacity 220ms ease;
+}
+
+.profile-card-media--captured .capture-status {
+  color: #f8dc3f;
 }
 
 .profile-avatar-image {
@@ -568,7 +670,7 @@
   position: absolute;
   right: -20px;
   bottom: -20px;
-  z-index: 3;
+  z-index: 6;
   margin: 0;
   border-radius: 10px;
   border: 2px solid #896d00;
@@ -576,6 +678,46 @@
   color: #222;
   padding: 10px 24px;
   font: 400 clamp(0.8rem, 1vw, 1rem) / 1 'Press Start 2P', cursive;
+}
+
+@keyframes throwPokeball {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate(var(--throw-x1), var(--throw-y1)) rotate(140deg) scale(1);
+  }
+  62% {
+    transform: translate(var(--throw-x2), var(--throw-y2)) rotate(360deg) scale(0.94);
+  }
+  100% {
+    transform: translate(var(--throw-end-x), var(--throw-end-y)) rotate(540deg) scale(0.9);
+  }
+}
+
+@keyframes returnPokeball {
+  0% {
+    transform: translate(var(--throw-end-x), var(--throw-end-y)) rotate(540deg) scale(0.9);
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.4);
+  }
+  100% {
+    transform: translate(0, 0) rotate(720deg) scale(1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.34);
+  }
+}
+
+@keyframes captureBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
 }
 
 .profile-card-content {
@@ -1213,6 +1355,31 @@
     min-height: 260px;
   }
 
+  .profile-capture-ui {
+    --throw-x1: 24px;
+    --throw-y1: -26px;
+    --throw-x2: 58px;
+    --throw-y2: -86px;
+    --throw-end-x: 92px;
+    --throw-end-y: -102px;
+    left: 10px;
+    bottom: 10px;
+  }
+
+  .pokeball-throw {
+    width: 50px;
+  }
+
+  .pokeball-throw-core {
+    width: 16px;
+  }
+
+  .capture-status {
+    max-width: 114px;
+    font-size: 0.45rem;
+    line-height: 1.25;
+  }
+
   .profile-kicker {
     letter-spacing: 0.13em;
   }
@@ -1395,6 +1562,28 @@
   .profile-card-media {
     min-height: 208px;
     border-width: 4px;
+  }
+
+  .profile-capture-ui {
+    --throw-x1: 16px;
+    --throw-y1: -20px;
+    --throw-x2: 40px;
+    --throw-y2: -66px;
+    --throw-end-x: 64px;
+    --throw-end-y: -78px;
+  }
+
+  .pokeball-throw {
+    width: 44px;
+  }
+
+  .pokeball-throw-core {
+    width: 14px;
+  }
+
+  .capture-status {
+    max-width: 96px;
+    font-size: 0.42rem;
   }
 
   .profile-id {
