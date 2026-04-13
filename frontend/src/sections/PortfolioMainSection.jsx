@@ -1,10 +1,20 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import profileAvatar from '../assets/Profile.png'
 import { EXPERIENCE_ENTRIES, SKILL_CAROUSEL_ITEMS } from '../constants/portfolioData'
 
 function PortfolioMainSection() {
   const [activeSkillIndex, setActiveSkillIndex] = useState(0)
   const skillsCount = SKILL_CAROUSEL_ITEMS.length
+
+  useEffect(() => {
+    const autoSlideInterval = setInterval(() => {
+      setActiveSkillIndex((current) => (current + 1) % skillsCount)
+    }, 5000)
+
+    return () => {
+      clearInterval(autoSlideInterval)
+    }
+  }, [skillsCount])
 
   function showPreviousSkill() {
     setActiveSkillIndex((current) => (current - 1 + skillsCount) % skillsCount)
