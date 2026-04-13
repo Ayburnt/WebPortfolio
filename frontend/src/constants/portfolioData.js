@@ -1,6 +1,6 @@
 export const POKEDEX_PROFILE = {
   label: 'Trainer Card',
-  title: 'Mark Leon Portfolio Dex',
+  title: 'Mark Ivanbern Loque',
   description:
     'Frontend developer building playful, fast interfaces with React, Tailwind, and modern web APIs.',
 }

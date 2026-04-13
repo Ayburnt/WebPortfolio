@@ -1,4 +1,4 @@
-function PokedexDevice({ profile, skills, actions }) {
+function PokedexDevice({ profile }) {
   return (
     <article className="pokedex" aria-label="Pokedex themed portfolio panel">
       <div className="pokedex-lid" aria-hidden="true">
@@ -17,18 +17,10 @@ function PokedexDevice({ profile, skills, actions }) {
         <h1>{profile.title}</h1>
         <p className="screen-copy">{profile.description}</p>
 
-        <ul className="screen-badges" aria-label="Core skills">
-          {skills.map((skill) => (
-            <li key={skill}>{skill}</li>
-          ))}
-        </ul>
-
-        <div className="screen-actions">
-          {actions.map((action) => (
-            <a key={action.href} href={action.href}>
-              {action.text}
-            </a>
-          ))}
+        <div className="screen-start" aria-label="Tap to start prompt">
+          <button type="button" className="screen-start-button">
+            Tap to Begin!
+          </button>
         </div>
       </div>
 
