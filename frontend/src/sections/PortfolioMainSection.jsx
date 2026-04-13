@@ -1,7 +1,23 @@
+import { useState } from 'react'
 import profileAvatar from '../assets/Profile.png'
-import { EXPERIENCE_ENTRIES } from '../constants/portfolioData'
+import { EXPERIENCE_ENTRIES, SKILL_CAROUSEL_ITEMS } from '../constants/portfolioData'
 
 function PortfolioMainSection() {
+  const [activeSkillIndex, setActiveSkillIndex] = useState(0)
+  const skillsCount = SKILL_CAROUSEL_ITEMS.length
+
+  function showPreviousSkill() {
+    setActiveSkillIndex((current) => (current - 1 + skillsCount) % skillsCount)
+  }
+
+  function showNextSkill() {
+    setActiveSkillIndex((current) => (current + 1) % skillsCount)
+  }
+
+  function showSkillAtIndex(index) {
+    setActiveSkillIndex(index)
+  }
+
   return (
     <div className="portfolio-layout">
       <section className="profile-shell" id="about" aria-label="Developer profile">
@@ -47,9 +63,71 @@ function PortfolioMainSection() {
         </div>
       </section>
 
-      <section className="info-block" id="skills">
-        <h2>Skills</h2>
-        <p>React, JavaScript, TypeScript, Tailwind, REST APIs, and UI engineering.</p>
+      <section className="skills-shell" id="skills" aria-labelledby="skills-title">
+        <header className="skills-intro">
+          <h2 id="skills-title">Skills</h2>
+          <p>Tech stack and core capabilities</p>
+        </header>
+
+        <div className="skills-carousel" aria-label="Skills carousel" aria-roledescription="carousel">
+          <button
+            type="button"
+            className="skills-control skills-control--prev"
+            onClick={showPreviousSkill}
+            aria-label="Show previous skill"
+          >
+            {'<'}
+          </button>
+
+          <div className="skills-viewport">
+            <div
+              className="skills-track"
+              style={{ transform: `translateX(-${activeSkillIndex * 100}%)` }}
+            >
+              {SKILL_CAROUSEL_ITEMS.map((skill, index) => (
+                <article
+                  className="skills-slide"
+                  key={`${skill.title}-${skill.level}`}
+                  aria-hidden={index !== activeSkillIndex}
+                >
+                  <div className="skills-slide-head">
+                    <h3>{skill.title}</h3>
+                    <p className="skills-slide-level">{skill.level}</p>
+                  </div>
+
+                  <p className="skills-slide-summary">{skill.summary}</p>
+
+                  <ul className="skills-stack" aria-label={`${skill.title} technologies`}>
+                    {skill.stack.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="skills-control skills-control--next"
+            onClick={showNextSkill}
+            aria-label="Show next skill"
+          >
+            {'>'}
+          </button>
+        </div>
+
+        <div className="skills-dots" aria-label="Skills carousel position">
+          {SKILL_CAROUSEL_ITEMS.map((skill, index) => (
+            <button
+              key={`dot-${skill.title}`}
+              type="button"
+              className={`skills-dot ${index === activeSkillIndex ? 'skills-dot--active' : ''}`}
+              onClick={() => showSkillAtIndex(index)}
+              aria-label={`Go to ${skill.title}`}
+            ></button>
+          ))}
+        </div>
       </section>
 
       <section className="experience-shell" id="experience" aria-labelledby="experience-title">
