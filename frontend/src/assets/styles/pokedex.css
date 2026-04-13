@@ -1,16 +1,135 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
 
+:root {
+  --header-red: #d80000;
+  --header-red-dark: #8f0000;
+  --panel-border: #2d333d;
+  --neon-cyan: #17f4c1;
+}
+
 .world {
+  min-height: 100svh;
+  background: #06090f;
+  position: relative;
+  overflow-x: clip;
+}
+
+.world--active {
+  background:
+    radial-gradient(circle at 16% 0%, rgba(215, 0, 0, 0.16), transparent 48%),
+    radial-gradient(circle at 86% 12%, rgba(8, 66, 84, 0.32), transparent 38%),
+    #06090f;
+}
+
+.portfolio-header {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  min-height: 112px;
+  padding: 18px clamp(16px, 3vw, 38px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(16px, 2vw, 28px);
+  background: linear-gradient(180deg, #e50000 0%, var(--header-red) 100%);
+  border-top: 2px solid #7b0000;
+  border-bottom: 4px solid var(--header-red-dark);
+  box-shadow:
+    inset 0 -2px 0 #5e0000,
+    0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+.portfolio-header-brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 16px);
+}
+
+.brand-lens-shell {
+  width: clamp(56px, 5.2vw, 70px);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: #f2f6fc;
+  border: 4px solid #2f3740;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 2px #dae3ef;
+}
+
+.brand-lens {
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #60d5ea 0%, #4ab5d1 100%);
+  border: 3px solid #3c8ea4;
+}
+
+.brand-lights {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brand-light {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+}
+
+.brand-light--red {
+  background: #ff8f88;
+}
+
+.brand-light--amber {
+  background: #ffc940;
+}
+
+.brand-light--green {
+  background: #68e28e;
+}
+
+.portfolio-title {
+  color: #fff;
+  text-decoration: none;
+  font: 400 clamp(1.05rem, 2vw, 1.9rem) / 1.15 'Press Start 2P', cursive;
+  letter-spacing: 0.02em;
+}
+
+.portfolio-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.1vw, 42px);
+}
+
+.portfolio-nav a {
+  color: #fff;
+  text-decoration: none;
+  font: 400 clamp(0.75rem, 1.05vw, 1.18rem) / 1 'Press Start 2P', cursive;
+  letter-spacing: 0.04em;
+  transition: opacity 120ms ease;
+}
+
+.portfolio-nav a:hover,
+.portfolio-nav a:focus-visible {
+  opacity: 0.8;
+  outline: none;
+}
+
+.intro-layout {
   min-height: 100svh;
   padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 32px) 28px;
   background:
     linear-gradient(rgba(9, 23, 38, 0.1), rgba(9, 23, 38, 0.1)),
     url('../Background.svg') center / cover no-repeat;
   position: relative;
-  overflow-x: clip;
 }
 
-.world::before {
+.intro-layout--transitioning {
+  animation: introWarpOut 760ms ease forwards;
+}
+
+.intro-layout::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -23,7 +142,7 @@
 
 .pokedex-stage {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   place-items: center;
   margin-top: clamp(18px, 3vw, 40px);
@@ -194,6 +313,57 @@
   transform: translateY(1px) scale(0.985);
 }
 
+.screen-start-button--engaged {
+  animation: none;
+  background: linear-gradient(180deg, #e4f9ff 0%, #95d8ea 100%);
+  color: #08364d;
+  box-shadow: 0 0 0 2px rgba(19, 117, 155, 0.2), 0 6px 0 #0f3f57;
+}
+
+.screen-start-button:disabled {
+  cursor: wait;
+}
+
+.start-transition-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.start-transition-overlay::before {
+  content: '';
+  position: absolute;
+  width: 110vmax;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.1);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.92) 0 8%, rgba(255, 255, 255, 0.24) 14%, rgba(255, 255, 255, 0) 40%),
+    conic-gradient(from 0deg, rgba(34, 227, 255, 0.28), rgba(255, 246, 157, 0.36), rgba(34, 227, 255, 0.28));
+  animation: startWarpBurst 760ms cubic-bezier(0.16, 0.9, 0.32, 1) forwards;
+}
+
+.start-transition-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.12) 0,
+      rgba(255, 255, 255, 0.12) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    rgba(8, 18, 31, 0.12);
+  mix-blend-mode: screen;
+  animation: startScanFlash 760ms linear forwards;
+}
+
 @keyframes startPromptPulse {
   0%,
   100% {
@@ -210,6 +380,47 @@
   }
   100% {
     transform: translateX(120%);
+  }
+}
+
+@keyframes startWarpBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.1);
+  }
+  25% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
+@keyframes startScanFlash {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes introWarpOut {
+  0% {
+    filter: saturate(1) blur(0);
+  }
+  100% {
+    filter: saturate(1.55) blur(1.2px);
   }
 }
 
@@ -238,9 +449,180 @@
   background: #0ad86e;
 }
 
+#about,
+#skills,
+#projects,
+#contact {
+  scroll-margin-top: 124px;
+}
+
+.portfolio-layout {
+  position: relative;
+  z-index: 2;
+  padding: clamp(20px, 3vw, 34px);
+  display: grid;
+  gap: 16px;
+}
+
+.profile-shell {
+  border-radius: 12px;
+  border: 2px solid var(--panel-border);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.04)),
+    linear-gradient(180deg, #12161c 0%, #0d1117 100%);
+  box-shadow:
+    0 16px 30px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  padding: clamp(16px, 2vw, 28px);
+  display: grid;
+  grid-template-columns: minmax(260px, 44%) 1fr;
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.profile-card-media {
+  position: relative;
+  min-height: clamp(320px, 44vw, 560px);
+  border-radius: 18px;
+  border: 5px solid #f8d935;
+  background: linear-gradient(180deg, #d50000 0%, #b00000 100%);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2), 0 0 42px rgba(248, 217, 53, 0.24);
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+}
+
+.profile-avatar-head {
+  width: 72px;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  border: 8px solid #fff;
+}
+
+.profile-avatar-body {
+  width: 118px;
+  height: 80px;
+  border: 8px solid #fff;
+  border-top-left-radius: 48px;
+  border-top-right-radius: 48px;
+  border-bottom: none;
+}
+
+.profile-id {
+  position: absolute;
+  right: -20px;
+  bottom: -20px;
+  margin: 0;
+  border-radius: 10px;
+  border: 2px solid #896d00;
+  background: #f8dc3f;
+  color: #222;
+  padding: 10px 24px;
+  font: 400 clamp(0.8rem, 1vw, 1rem) / 1 'Press Start 2P', cursive;
+}
+
+.profile-card-content {
+  display: grid;
+  align-content: start;
+  gap: clamp(10px, 1.4vw, 16px);
+}
+
+.profile-kicker {
+  margin: 0;
+  color: var(--neon-cyan);
+  font: 400 clamp(0.7rem, 0.9vw, 0.88rem) / 1.2 'Press Start 2P', cursive;
+  letter-spacing: 0.2em;
+}
+
+.profile-card-content h1 {
+  margin: 0;
+  font: 600 clamp(2.2rem, 5vw, 5rem) / 0.95 'VT323', monospace;
+  color: #f7f9fb;
+}
+
+.profile-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.profile-tags span {
+  border-radius: 999px;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  padding: 8px 18px;
+  font: 400 clamp(0.85rem, 1.1vw, 1.15rem) / 1 'VT323', monospace;
+  color: #f5fbff;
+}
+
+.profile-tags span:first-child {
+  background: #d50000;
+}
+
+.profile-tags span:last-child {
+  background: #4ab5d1;
+}
+
+.profile-card-content > p {
+  margin: 0;
+  max-width: 60ch;
+  color: #b9c3d0;
+  font: 400 clamp(1.45rem, 2vw, 2rem) / 1.28 'VT323', monospace;
+}
+
+.profile-stats {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.profile-stats article {
+  border-radius: 12px;
+  border: 2px solid var(--neon-cyan);
+  background: rgba(7, 10, 16, 0.74);
+  min-height: 92px;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.profile-stats strong {
+  font: 700 clamp(2rem, 2.2vw, 2.7rem) / 1 'VT323', monospace;
+  color: var(--neon-cyan);
+}
+
+.profile-stats span {
+  font: 400 clamp(0.66rem, 0.8vw, 0.78rem) / 1.2 'Press Start 2P', cursive;
+  color: #b1bcc8;
+}
+
+.info-block {
+  border-radius: 10px;
+  border: 1px solid #2b333d;
+  background: linear-gradient(180deg, #0f131a 0%, #0b1016 100%);
+  padding: 14px 18px;
+}
+
+.info-block h2 {
+  margin: 0 0 6px;
+  color: #f4f7fa;
+  font: 400 clamp(1.6rem, 1.9vw, 2rem) / 1 'VT323', monospace;
+}
+
+.info-block p {
+  margin: 0;
+  color: #bcc6d0;
+  font: 400 clamp(1.2rem, 1.4vw, 1.5rem) / 1.3 'VT323', monospace;
+}
+
 .footer-note {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   margin-top: clamp(22px, 4vw, 30px);
   text-align: center;
 }
@@ -252,13 +634,70 @@
 }
 
 @media (max-width: 900px) {
+  .portfolio-header {
+    min-height: auto;
+    flex-wrap: wrap;
+  }
+
+  .portfolio-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .portfolio-nav a {
+    font-size: 0.7rem;
+  }
+
   .pokedex {
     padding-left: clamp(122px, 30vw, 178px);
+  }
+
+  .profile-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card-media {
+    min-height: 320px;
+  }
+
+  .profile-id {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .profile-stats {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  .world {
+  .portfolio-header {
+    padding: 14px 12px;
+  }
+
+  .portfolio-header-brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .brand-lights {
+    display: none;
+  }
+
+  .portfolio-title {
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  .portfolio-nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 16px;
+  }
+
+  .intro-layout {
     padding-inline: 12px;
   }
 
@@ -290,5 +729,43 @@
 
   .screen-start-button {
     width: 100%;
+  }
+
+  .start-transition-overlay::before {
+    width: 145vmax;
+  }
+
+  .portfolio-layout {
+    padding: 12px;
+  }
+
+  .profile-card-media {
+    min-height: 260px;
+  }
+
+  .profile-avatar-head {
+    width: 58px;
+    border-width: 6px;
+  }
+
+  .profile-avatar-body {
+    width: 96px;
+    height: 64px;
+    border-width: 6px;
+  }
+
+  .profile-id {
+    padding: 9px 14px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-start-button,
+  .screen-start-button::before,
+  .intro-layout--transitioning,
+  .start-transition-overlay::before,
+  .start-transition-overlay::after {
+    animation: none;
   }
 }

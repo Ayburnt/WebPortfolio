@@ -1,4 +1,14 @@
-function PokedexDevice({ profile }) {
+function PokedexDevice({ profile, onBegin, isStarting }) {
+  function handleBegin() {
+    if (isStarting) {
+      return
+    }
+
+    if (typeof onBegin === 'function') {
+      onBegin()
+    }
+  }
+
   return (
     <article className="pokedex" aria-label="Pokedex themed portfolio panel">
       <div className="pokedex-lid" aria-hidden="true">
@@ -18,8 +28,13 @@ function PokedexDevice({ profile }) {
         <p className="screen-copy">{profile.description}</p>
 
         <div className="screen-start" aria-label="Tap to start prompt">
-          <button type="button" className="screen-start-button">
-            Tap to Begin!
+          <button
+            type="button"
+            className={`screen-start-button ${isStarting ? 'screen-start-button--engaged' : ''}`}
+            onClick={handleBegin}
+            disabled={isStarting}
+          >
+            {isStarting ? 'Loading Dex...' : 'Tap to Begin!'}
           </button>
         </div>
       </div>
