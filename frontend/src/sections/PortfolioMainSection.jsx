@@ -1,4 +1,5 @@
 import profileAvatar from '../assets/Profile.png'
+import { EXPERIENCE_ENTRIES } from '../constants/portfolioData'
 
 function PortfolioMainSection() {
   return (
@@ -49,6 +50,52 @@ function PortfolioMainSection() {
       <section className="info-block" id="skills">
         <h2>Skills</h2>
         <p>React, JavaScript, TypeScript, Tailwind, REST APIs, and UI engineering.</p>
+      </section>
+
+      <section className="experience-shell" id="experience" aria-labelledby="experience-title">
+        <header className="experience-intro">
+          <h2 id="experience-title">Experience</h2>
+          <p>Work History and Achievements</p>
+        </header>
+
+        <div className="experience-list">
+          {EXPERIENCE_ENTRIES.map((entry) => (
+            <article
+              className="experience-card"
+              key={`${entry.role}-${entry.company}-${entry.period}`}
+              aria-label={`${entry.role} at ${entry.company}`}
+            >
+              <div className="experience-card-head">
+                <div className="experience-icon" aria-hidden="true">
+                  XP
+                </div>
+
+                <div className="experience-meta">
+                  <h3>{entry.role}</h3>
+                  <p className="experience-company">{entry.company}</p>
+                  <p className="experience-details">
+                    {entry.period}
+                    <span aria-hidden="true"> | </span>
+                    {entry.location}
+                  </p>
+                </div>
+
+                <p className="experience-level">{entry.level}</p>
+              </div>
+
+              <p className="experience-summary">{entry.summary}</p>
+
+              <div className="experience-achievements">
+                <h4>Key Achievements:</h4>
+                <ul>
+                  {entry.achievements.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="info-block" id="projects">
