@@ -22,7 +22,8 @@
 }
 
 .portfolio-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 3;
   width: 100%;
   min-height: 112px;
@@ -37,6 +38,17 @@
   box-shadow:
     inset 0 -2px 0 #5e0000,
     0 8px 24px rgba(0, 0, 0, 0.38);
+  transform: translateY(0);
+  transition: transform 220ms ease;
+  will-change: transform;
+}
+
+.portfolio-header--hidden {
+  transform: translateY(calc(-100% + 14px));
+}
+
+.portfolio-header--menu-open {
+  transform: translateY(0);
 }
 
 .portfolio-header-brand {

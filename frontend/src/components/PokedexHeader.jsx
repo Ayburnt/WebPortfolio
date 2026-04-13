@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const NAV_ITEMS = [
   { href: '#about', label: 'ABOUT' },
@@ -12,6 +12,8 @@ const MOBILE_BREAKPOINT_PX = 640
 
 function PokedexHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isHeaderHidden, setIsHeaderHidden] = useState(false)
+  const lastScrollYRef = useRef(0)
 
   useEffect(() => {
     function handleEscapeKey(event) {
@@ -35,6 +37,39 @@ function PokedexHeader() {
     }
   }, [])
 
+  useEffect(() => {
+    function handleScroll() {
+      const currentScrollY = Math.max(window.scrollY, 0)
+      const previousScrollY = lastScrollYRef.current
+
+      if (currentScrollY <= 24) {
+        setIsHeaderHidden(false)
+        lastScrollYRef.current = currentScrollY
+        return
+      }
+
+      if (!isMenuOpen && currentScrollY > previousScrollY + 4) {
+        setIsHeaderHidden(true)
+      } else if (currentScrollY < previousScrollY - 4) {
+        setIsHeaderHidden(false)
+      }
+
+      lastScrollYRef.current = currentScrollY
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [isMenuOpen])
+
+  useEffect(() => {
+    if (isMenuOpen) {
+      setIsHeaderHidden(false)
+    }
+  }, [isMenuOpen])
+
   function toggleMenu() {
     setIsMenuOpen((current) => !current)
   }
@@ -45,7 +80,7 @@ function PokedexHeader() {
 
   return (
     <header
-      className={`portfolio-header ${isMenuOpen ? 'portfolio-header--menu-open' : ''}`}
+      className={`portfolio-header ${isMenuOpen ? 'portfolio-header--menu-open' : ''} ${isHeaderHidden ? 'portfolio-header--hidden' : ''}`}
       aria-label="Portfolio navigation"
     >
       <div className="portfolio-header-brand">
