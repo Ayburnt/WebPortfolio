@@ -111,7 +111,7 @@ function PortfolioMainSection() {
   }
 
   function getProjectLinkProps(url) {
-    if (url.startsWith('http://') || url.startsWith('https://')) {
+    if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
       return {
         target: '_blank',
         rel: 'noreferrer',
@@ -119,6 +119,30 @@ function PortfolioMainSection() {
     }
 
     return {}
+  }
+
+  function renderProjectAction(url, label, isPrimary = false) {
+    const isUnavailable = !url || url === 'null'
+    if (isUnavailable) {
+      return (
+        <span
+          className={`project-action project-action--locked ${isPrimary ? 'project-action--primary-locked' : ''}`}
+          aria-label={`${label} not available`}
+          title={`${label} not available`}
+        >
+          🔒 {label}
+        </span>
+      )
+    }
+    return (
+      <a
+        className={`project-action ${isPrimary ? 'project-action--primary' : ''}`}
+        href={url}
+        {...getProjectLinkProps(url)}
+      >
+        {label}
+      </a>
+    )
   }
 
   function handlePokeballAction() {
@@ -479,6 +503,18 @@ function PortfolioMainSection() {
             >
               <span className="project-card-dot" aria-hidden="true"></span>
 
+              {project.image && (
+                <div className="project-card-image">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} preview`}
+                    className="project-card-img"
+                    loading="lazy"
+                    draggable="false"
+                  />
+                </div>
+              )}
+
               <div className="project-card-head">
                 <p className="project-index">#{project.id}</p>
 
@@ -497,21 +533,8 @@ function PortfolioMainSection() {
               </ul>
 
               <div className="project-actions">
-                <a
-                  className="project-action project-action--primary"
-                  href={project.liveUrl}
-                  {...getProjectLinkProps(project.liveUrl)}
-                >
-                  View
-                </a>
-
-                <a
-                  className="project-action"
-                  href={project.codeUrl}
-                  {...getProjectLinkProps(project.codeUrl)}
-                >
-                  Code
-                </a>
+                {renderProjectAction(project.liveUrl, 'View', true)}
+                {renderProjectAction(project.codeUrl, 'Code', false)}
               </div>
             </article>
           ))}
