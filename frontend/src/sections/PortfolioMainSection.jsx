@@ -12,6 +12,7 @@ import ContactSection from './ContactSection'
 import useRevealOnScroll from '../hooks/useRevealOnScroll'
 import {
   CERTIFICATION_ENTRIES,
+  EMPTY_BADGE_SLOTS,
   EXPERIENCE_ENTRIES,
   PROJECT_ENTRIES,
   RESUME_URL,
@@ -450,40 +451,21 @@ function PortfolioMainSection() {
           <p>Verified Credentials</p>
         </header>
 
-        <div className="certifications-list" aria-label="Certifications list">
-          {CERTIFICATION_ENTRIES.map((certification) => (
-            <article
-              key={`${certification.id}-${certification.name}`}
-              className="certification-card"
-              aria-label={`${certification.name} certification`}
-            >
-              <div className="certification-head">
-                <p className="certification-id">{certification.id}</p>
-
-                <div className="certification-meta">
-                  <h3>{certification.name}</h3>
-                  <p className="certification-issuer">{certification.issuer}</p>
-                </div>
-
-                <p className="certification-issued">Issued {certification.issued}</p>
+        <div className="badge-case-grid" aria-label="Gym Badges">
+          {CERTIFICATION_ENTRIES.map((cert) => (
+            <div key={cert.id} className="badge-slot earned" style={{ '--badge-glow': cert.badge?.glow, '--badge-color': cert.badge?.color }}>
+              <div className="badge-icon" dangerouslySetInnerHTML={{ __html: cert.badge?.iconSvg }} />
+              <div className="badge-tooltip">
+                <h4>{cert.name}</h4>
+                <p>{cert.issuer} • {cert.issued}</p>
+                <a href={cert.verifyUrl} {...getProjectLinkProps(cert.verifyUrl)}>Verify</a>
               </div>
-
-              <ul className="certification-skills" aria-label={`${certification.name} covered skills`}>
-                {certification.skills.map((item) => (
-                  <li key={`${certification.id}-${item}`}>{item}</li>
-                ))}
-              </ul>
-
-              <div className="certification-actions">
-                <a
-                  className="certification-action"
-                  href={certification.verifyUrl}
-                  {...getProjectLinkProps(certification.verifyUrl)}
-                >
-                  Verify
-                </a>
-              </div>
-            </article>
+            </div>
+          ))}
+          {[...Array(EMPTY_BADGE_SLOTS)].map((_, i) => (
+            <div key={`empty-${i}`} className="badge-slot empty">
+              <span>?</span>
+            </div>
           ))}
         </div>
       </section>

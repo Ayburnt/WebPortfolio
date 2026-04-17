@@ -67,6 +67,12 @@ export const CERTIFICATION_ENTRIES = [
     issued: 'Dec 2025',
     skills: ['Cloud Fundamentals', 'AWS Core Services', 'Security Basics'],
     verifyUrl: 'https://www.udemy.com/certificate/UC-142b0a9b-ee2b-40a4-beff-2349f9e14f13/',
+    badge: {
+      color: 'linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%)',
+      glow: 'rgba(58, 123, 213, 0.6)',
+      badgeName: 'Cloud Badge',
+      iconSvg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" /></svg>'
+    }
   },
   {
     id: 'C02',
@@ -75,6 +81,12 @@ export const CERTIFICATION_ENTRIES = [
     issued: '2024',
     skills: ['Cybersecurity Fundamentals', 'Network Security', 'Incident Response'],
     verifyUrl: 'https://www.credly.com/badges/6bd3bc8f-c9fd-4e7a-8518-79a6b23c98da/public_url',
+    badge: {
+      color: 'linear-gradient(135deg, #bc4e9c 0%, #f80759 100%)',
+      glow: 'rgba(248, 7, 89, 0.6)',
+      badgeName: 'Cyber Badge',
+      iconSvg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" /></svg>'
+    }
   },
   {
     id: 'C03',
@@ -83,8 +95,16 @@ export const CERTIFICATION_ENTRIES = [
     issued: '2024',
     skills: ['Routing', 'Switching', 'Network Security'],
     verifyUrl: 'https://www.credly.com/badges/68cee455-70c3-41d5-8896-44203754a87a/public_url',
+    badge: {
+      color: 'linear-gradient(135deg, #f12711 0%, #f5af19 100%)',
+      glow: 'rgba(245, 175, 25, 0.6)',
+      badgeName: 'Network Badge',
+      iconSvg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" /></svg>'
+    }
   },
 ]
+
+export const EMPTY_BADGE_SLOTS = 5
 
 export const PROJECT_ENTRIES = [
   {

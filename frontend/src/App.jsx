@@ -4,6 +4,7 @@ import PokedexHeader from './components/PokedexHeader'
 import FooterSection from './sections/FooterSection'
 import PokedexHeroSection from './sections/PokedexHeroSection'
 import PortfolioMainSection from './sections/PortfolioMainSection'
+import WildEncounterIntro from './components/WildEncounterIntro'
 import usePokedexSound from './hooks/usePokedexSound'
 
 const START_EFFECT_DURATION_MS = 760
@@ -11,6 +12,7 @@ const START_EFFECT_DURATION_MS = 760
 function App() {
   const [hasStarted, setHasStarted] = useState(false)
   const [isStarting, setIsStarting] = useState(false)
+  const [showWildEncounter, setShowWildEncounter] = useState(false)
   const beginTimeoutRef = useRef(null)
   const { playClick, playBegin, isMuted, toggleMute } = usePokedexSound()
 
@@ -39,16 +41,23 @@ function App() {
       setHasStarted(true)
       setIsStarting(false)
       window.scrollTo({ top: 0, behavior: 'auto' })
+      if (!sessionStorage.getItem('pokemonIntroPlayed')) {
+        setShowWildEncounter(true)
+      }
     }, START_EFFECT_DURATION_MS)
   }
 
   return (
     <main className={`world ${hasStarted ? 'world--active' : ''}`}>
       {hasStarted ? (
-        <>
-          <PokedexHeader />
-          <PortfolioMainSection />
-        </>
+        showWildEncounter ? (
+          <WildEncounterIntro onComplete={() => setShowWildEncounter(false)} />
+        ) : (
+          <>
+            <PokedexHeader />
+            <PortfolioMainSection />
+          </>
+        )
       ) : (
         <div className={`intro-layout ${isStarting ? 'intro-layout--transitioning' : ''}`}>
           <PokedexHeroSection onBegin={handleBegin} isStarting={isStarting} onButtonClick={playClick} />
