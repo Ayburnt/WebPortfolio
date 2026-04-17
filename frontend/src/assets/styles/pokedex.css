@@ -7,6 +7,11 @@
   --neon-cyan: #17f4c1;
 }
 
+/* Smooth animated scroll for header nav links */
+html {
+  scroll-behavior: smooth;
+}
+
 .world {
   min-height: 100svh;
   background: #06090f;
@@ -188,6 +193,39 @@
     linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
   background-size: 3px 3px;
   pointer-events: none;
+}
+
+/* Sound mute/unmute toggle — positioned in intro screen corner */
+.sound-toggle {
+  position: absolute;
+  top: clamp(12px, 2vw, 20px);
+  right: clamp(12px, 2vw, 20px);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 2px solid #3c4450;
+  background: rgba(6, 9, 15, 0.72);
+  backdrop-filter: blur(8px);
+  color: #e0e8f0;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.sound-toggle:hover,
+.sound-toggle:focus-visible {
+  transform: scale(1.1);
+  border-color: var(--neon-cyan);
+  background: rgba(23, 244, 193, 0.1);
+  outline: none;
+}
+
+.sound-toggle:active {
+  transform: scale(0.96);
 }
 
 .pokedex-stage {
@@ -506,6 +544,18 @@
 #projects,
 #contact {
   scroll-margin-top: 124px;
+}
+
+/* === Scroll Reveal === */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 520ms ease, transform 520ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.reveal-block--visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .portfolio-layout {
@@ -1124,6 +1174,37 @@
 .profile-stats span {
   font: 400 clamp(0.66rem, 0.8vw, 0.78rem) / 1.2 'Press Start 2P', cursive;
   color: #b1bcc8;
+}
+
+/* Resume / CV download button — sits below the profile stats */
+.resume-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  border-radius: 10px;
+  border: 2px solid var(--neon-cyan);
+  background: transparent;
+  color: var(--neon-cyan);
+  text-decoration: none;
+  padding: 11px 24px;
+  font: 400 clamp(0.62rem, 0.82vw, 0.74rem) / 1 'Press Start 2P', cursive;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.resume-download-btn:hover,
+.resume-download-btn:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(23, 244, 193, 0.08);
+  box-shadow: 0 0 0 3px rgba(23, 244, 193, 0.18), 0 8px 18px rgba(0, 0, 0, 0.3);
+  outline: none;
+}
+
+.resume-download-btn:active {
+  transform: translateY(0);
 }
 
 .projects-shell {
@@ -2023,6 +2104,184 @@
   outline: none;
 }
 
+/* === Education Section === */
+.education-shell {
+  border-radius: 14px;
+  border: 2px solid #2d333d;
+  padding: clamp(16px, 2vw, 28px);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03)),
+    linear-gradient(180deg, #0f131a 0%, #090d13 100%);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.education-intro {
+  margin-bottom: clamp(12px, 1.5vw, 18px);
+  text-align: center;
+}
+
+.education-intro h2 {
+  margin: 0;
+  color: #f4f7fa;
+  font: 700 clamp(2.1rem, 5vw, 3.2rem) / 1 'VT323', monospace;
+}
+
+.education-intro p {
+  margin: 8px 0 0;
+  color: var(--neon-cyan);
+  font: 400 clamp(0.62rem, 0.8vw, 0.76rem) / 1.3 'Press Start 2P', cursive;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.education-list {
+  display: grid;
+  gap: 14px;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.education-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2px solid #2c323c;
+  background: #070b10;
+  padding: clamp(14px, 1.7vw, 20px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition:
+    transform 190ms ease,
+    border-color 190ms ease,
+    box-shadow 190ms ease,
+    background 190ms ease;
+}
+
+.education-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(74, 181, 209, 0.08) 50%, transparent 100%);
+  transform: translateX(-120%);
+  transition: transform 360ms ease;
+  pointer-events: none;
+}
+
+.education-card:hover,
+.education-card:focus-within {
+  transform: translateY(-4px);
+  border-color: #4ab5d1;
+  background: #080f15;
+  box-shadow:
+    inset 0 0 0 1px rgba(74, 181, 209, 0.28),
+    0 12px 24px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(74, 181, 209, 0.18);
+}
+
+.education-card:hover::before,
+.education-card:focus-within::before {
+  transform: translateX(120%);
+}
+
+.education-card-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.education-icon {
+  width: clamp(48px, 4.8vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 2px solid #136a8a;
+  background: linear-gradient(180deg, #1a8deb 0%, #0070c7 100%);
+  color: #fff;
+  font: 400 clamp(0.56rem, 0.78vw, 0.68rem) / 1 'Press Start 2P', cursive;
+  display: grid;
+  place-items: center;
+  transition: transform 190ms ease, box-shadow 190ms ease;
+}
+
+.education-card:hover .education-icon,
+.education-card:focus-within .education-icon {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 2px rgba(26, 141, 235, 0.2), 0 8px 14px rgba(0, 112, 199, 0.35);
+}
+
+.education-meta h3 {
+  margin: 0;
+  color: #f7f9fb;
+  font: 700 clamp(1.7rem, 2.1vw, 2.2rem) / 1 'VT323', monospace;
+}
+
+.education-school {
+  margin: 2px 0 0;
+  color: #4ab5d1;
+  font: 700 clamp(1.3rem, 1.6vw, 1.6rem) / 1.1 'VT323', monospace;
+}
+
+.education-card:hover .education-school,
+.education-card:focus-within .education-school {
+  text-shadow: 0 0 10px rgba(74, 181, 209, 0.3);
+}
+
+.education-details {
+  margin: 6px 0 0;
+  color: #9aa6b4;
+  font: 400 clamp(1.15rem, 1.35vw, 1.35rem) / 1.25 'VT323', monospace;
+}
+
+.education-badge {
+  margin: 0;
+  align-self: center;
+  border-radius: 999px;
+  border: 2px solid #136a8a;
+  color: #4ab5d1;
+  padding: 8px 16px;
+  text-transform: uppercase;
+  font: 400 clamp(0.54rem, 0.75vw, 0.62rem) / 1 'Press Start 2P', cursive;
+  white-space: nowrap;
+  transition: border-color 190ms ease, color 190ms ease, box-shadow 190ms ease;
+}
+
+.education-card:hover .education-badge,
+.education-card:focus-within .education-badge {
+  border-color: #4ab5d1;
+  box-shadow: 0 0 0 3px rgba(74, 181, 209, 0.12);
+}
+
+.education-highlights {
+  margin-top: 14px;
+}
+
+.education-highlights h4 {
+  margin: 0;
+  color: #f8dc3f;
+  font: 400 clamp(0.6rem, 0.85vw, 0.72rem) / 1.2 'Press Start 2P', cursive;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.education-highlights ul {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.education-highlights li {
+  border-radius: 999px;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  padding: 7px 12px;
+  background: rgba(74, 181, 209, 0.08);
+  color: #dff7ff;
+  font: 400 clamp(0.85rem, 1vw, 1rem) / 1 'VT323', monospace;
+}
+
 .footer-note {
   position: relative;
   z-index: 2;
@@ -2094,6 +2353,16 @@
   }
 
   .certification-issued {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 2px;
+  }
+
+  .education-card-head {
+    grid-template-columns: auto 1fr;
+  }
+
+  .education-badge {
     grid-column: 1 / -1;
     justify-self: start;
     margin-top: 2px;
@@ -2302,6 +2571,39 @@
 
   .skills-stack li {
     font-size: clamp(0.82rem, 3.8vw, 0.92rem);
+  }
+
+  .education-shell {
+    padding: 12px;
+  }
+
+  .education-intro h2 {
+    font-size: clamp(1.9rem, 12vw, 2.6rem);
+  }
+
+  .education-intro p {
+    letter-spacing: 0.12em;
+  }
+
+  .education-card {
+    padding: 12px;
+  }
+
+  .education-meta h3 {
+    font-size: clamp(1.35rem, 6.2vw, 1.7rem);
+  }
+
+  .education-school {
+    font-size: clamp(1.1rem, 4.8vw, 1.3rem);
+  }
+
+  .education-highlights li {
+    font-size: clamp(0.82rem, 3.8vw, 0.92rem);
+  }
+
+  .resume-download-btn {
+    width: 100%;
+    min-width: 0;
   }
 
   .experience-shell {
@@ -2613,6 +2915,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   .screen-start-button,
   .screen-start-button::before,
   .intro-layout--transitioning,

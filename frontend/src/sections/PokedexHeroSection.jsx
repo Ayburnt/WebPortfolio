@@ -3,10 +3,10 @@ import {
   POKEDEX_PROFILE,
 } from '../constants/portfolioData'
 
-function PokedexHeroSection({ onBegin, isStarting }) {
+function PokedexHeroSection({ onBegin, isStarting, onButtonClick }) {
   return (
     <section className="pokedex-stage">
-      <PokedexDevice profile={POKEDEX_PROFILE} onBegin={onBegin} isStarting={isStarting} />
+      <PokedexDevice profile={POKEDEX_PROFILE} onBegin={onBegin} isStarting={isStarting} onButtonClick={onButtonClick} />
     </section>
   )
 }

@@ -39,6 +39,10 @@ export const POKEDEX_ACTIONS = [
   { href: '#', text: 'View Skills' },
 ]
 
+// Replace '#' with a shareable Google Drive or direct link to your CV PDF
+export const RESUME_URL = '#'
+
+
 export const EXPERIENCE_ENTRIES = [
   {
     role: 'Full-Stack Developer',
@@ -58,7 +62,7 @@ export const EXPERIENCE_ENTRIES = [
 export const CERTIFICATION_ENTRIES = [
   {
     id: 'C01',
-    name: 'AWS Essential: A Complete Beginer’s Guide',
+    name: 'AWS Essential: A Complete Beginner’s Guide',
     issuer: 'Udemy',
     issued: 'Dec 2025',
     skills: ['Cloud Fundamentals', 'AWS Core Services', 'Security Basics'],
@@ -95,7 +99,7 @@ export const PROJECT_ENTRIES = [
   },
   {
     id: '002',
-    title: 'Task Management App',
+    title: 'Cvsu Enrollment System',
     category: 'SAAS',
     description: 'Collaborative task manager with real-time updates and team workspace features.',
     stack: ['Next.js', 'Firebase', 'Tailwind'],
@@ -113,36 +117,6 @@ export const PROJECT_ENTRIES = [
     codeUrl: 'https://github.com/Ayburnt/ai-content-generator',
     accent: 'mint',
   },
-  {
-    id: '004',
-    title: 'Analytics Dashboard',
-    category: 'DATA VIZ',
-    description: 'Interactive analytics dashboard with KPI tracking, export tools, and role-based reporting.',
-    stack: ['React', 'D3.js', 'Express'],
-    liveUrl: 'https://example.com/analytics-dashboard',
-    codeUrl: 'https://github.com/Ayburnt/analytics-dashboard',
-    accent: 'salmon',
-  },
-  {
-    id: '005',
-    title: 'Social Media App',
-    category: 'MOBILE',
-    description: 'Content-first social feed with post scheduling, live notifications, and profile customization.',
-    stack: ['React Native', 'Supabase', 'Socket.IO'],
-    liveUrl: 'https://example.com/social-media-app',
-    codeUrl: 'https://github.com/Ayburnt/social-media-app',
-    accent: 'violet',
-  },
-  {
-    id: '006',
-    title: 'Portfolio Builder',
-    category: 'WEB APP',
-    description: 'Drag-and-drop portfolio builder with theme controls and one-click static deployment.',
-    stack: ['Vite', 'TypeScript', 'Netlify'],
-    liveUrl: 'https://example.com/portfolio-builder',
-    codeUrl: 'https://github.com/Ayburnt/portfolio-builder',
-    accent: 'rose',
-  },
 ]
 
 export const CONTACT_AVAILABILITY = 'Available for remote opportunities worldwide'
@@ -151,30 +125,23 @@ export const CONTACT_CHANNELS = [
   {
     id: 'email',
     label: 'EMAIL',
-    value: 'mark.loque@example.com',
-    href: 'mailto:mark.loque@example.com',
+    value: 'ivanbern024@gmail.com',
+    href: 'mailto:ivanbern024@gmail.com',
     tone: 'red',
   },
   {
     id: 'github',
     label: 'GITHUB',
-    value: '@markloque',
-    href: 'https://github.com/markloque',
+    value: '@ayburnt',
+    href: 'https://github.com/Ayburnt',
     tone: 'charcoal',
   },
   {
     id: 'linkedin',
     label: 'LINKEDIN',
     value: 'Mark Ivanbern Loque',
-    href: 'https://www.linkedin.com',
+    href: 'https://www.linkedin.com/in/markivanloque/',
     tone: 'blue',
-  },
-  {
-    id: 'twitter',
-    label: 'TWITTER',
-    value: '@markloque',
-    href: 'https://x.com/markloque',
-    tone: 'sky',
   },
 ]
 
@@ -182,7 +149,7 @@ export const CONTACT_CTA = {
   title: 'Ready to Start a Project?',
   summary: "I'm always interested in hearing about new opportunities and collaborations.",
   actionText: 'GET IN TOUCH',
-  actionHref: 'mailto:mark.loque@example.com',
+  actionHref: 'mailto:ivanber024@gmail.com',
 }
 
 export const FOOTER_COPY = '(c) 2026 Mark Ivanbern Loque. All rights reserved.'

@@ -9,10 +9,12 @@ import vfxCaptureBurstRing from '../assets/vfx-capture-burst-ring.png'
 import vfxImpactSmokePoof from '../assets/vfx-impact-smoke-poof.png'
 import vfxThrowSpeedLines from '../assets/vfx-throw-speed-lines.png'
 import ContactSection from './ContactSection'
+import useRevealOnScroll from '../hooks/useRevealOnScroll'
 import {
   CERTIFICATION_ENTRIES,
   EXPERIENCE_ENTRIES,
   PROJECT_ENTRIES,
+  RESUME_URL,
   SKILL_CAROUSEL_ITEMS,
 } from '../constants/portfolioData'
 
@@ -41,6 +43,13 @@ function PortfolioMainSection() {
   const ballReturnTimeoutRef = useRef(null)
   const skillsCount = SKILL_CAROUSEL_ITEMS.length
   const shakeSprites = [pokeballShake01, pokeballShake02, pokeballShake03]
+
+  const [profileRef, profileVisible] = useRevealOnScroll()
+  const [skillsRef, skillsVisible] = useRevealOnScroll()
+  const [experienceRef, experienceVisible] = useRevealOnScroll()
+  const [certificationsRef, certificationsVisible] = useRevealOnScroll()
+  const [projectsRef, projectsVisible] = useRevealOnScroll()
+  const [contactRef, contactVisible] = useRevealOnScroll()
 
   useEffect(() => {
     const autoSlideInterval = setInterval(() => {
@@ -172,7 +181,7 @@ function PortfolioMainSection() {
 
   return (
     <div className="portfolio-layout">
-      <section className="profile-shell" id="about" aria-label="Developer profile">
+      <section ref={profileRef} className={`profile-shell reveal-block ${profileVisible ? 'reveal-block--visible' : ''}`} id="about" aria-label="Developer profile">
         <div className={`profile-card-media ${isAvatarCaught ? 'profile-card-media--captured' : ''}`}>
           <div className={`profile-avatar ${isAvatarCaught ? 'profile-avatar--caught' : ''}`}>
             <img src={profileAvatar} alt="" className="profile-avatar-image" />
@@ -286,10 +295,19 @@ function PortfolioMainSection() {
               <span>EXPERIENCE</span>
             </article>
           </div>
+
+          <a
+            href={RESUME_URL}
+            className="resume-download-btn"
+            aria-label="Download CV"
+            {...(RESUME_URL !== '#' ? { download: true } : {})}
+          >
+            ↓ DOWNLOAD CV
+          </a>
         </div>
       </section>
 
-      <section className="skills-shell" id="skills" aria-labelledby="skills-title">
+      <section ref={skillsRef} className={`skills-shell reveal-block ${skillsVisible ? 'reveal-block--visible' : ''}`} id="skills" aria-labelledby="skills-title">
         <header className="skills-intro">
           <h2 id="skills-title">Skills</h2>
           <p>Tech stack and core capabilities</p>
@@ -356,7 +374,7 @@ function PortfolioMainSection() {
         </div>
       </section>
 
-      <section className="experience-shell" id="experience" aria-labelledby="experience-title">
+      <section ref={experienceRef} className={`experience-shell reveal-block ${experienceVisible ? 'reveal-block--visible' : ''}`} id="experience" aria-labelledby="experience-title">
         <header className="experience-intro">
           <h2 id="experience-title">Experience</h2>
           <p>Work History and Achievements</p>
@@ -402,7 +420,7 @@ function PortfolioMainSection() {
         </div>
       </section>
 
-      <section className="certifications-shell" id="certifications" aria-labelledby="certifications-title">
+      <section ref={certificationsRef} className={`certifications-shell reveal-block ${certificationsVisible ? 'reveal-block--visible' : ''}`} id="certifications" aria-labelledby="certifications-title">
         <header className="certifications-intro">
           <h2 id="certifications-title">Certifications</h2>
           <p>Verified Credentials</p>
@@ -446,7 +464,7 @@ function PortfolioMainSection() {
         </div>
       </section>
 
-      <section className="projects-shell" id="projects" aria-labelledby="projects-title">
+      <section ref={projectsRef} className={`projects-shell reveal-block ${projectsVisible ? 'reveal-block--visible' : ''}`} id="projects" aria-labelledby="projects-title">
         <header className="projects-intro">
           <h2 id="projects-title">Captured Projects</h2>
           <p>Portfolio Entries</p>
@@ -500,7 +518,9 @@ function PortfolioMainSection() {
         </div>
       </section>
 
-      <ContactSection />
+      <div ref={contactRef} className={`reveal-block ${contactVisible ? 'reveal-block--visible' : ''}`}>
+        <ContactSection />
+      </div>
     </div>
   )
 }

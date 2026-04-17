@@ -1,7 +1,11 @@
-function PokedexDevice({ profile, onBegin, isStarting }) {
+function PokedexDevice({ profile, onBegin, isStarting, onButtonClick }) {
   function handleBegin() {
     if (isStarting) {
       return
+    }
+
+    if (typeof onButtonClick === 'function') {
+      onButtonClick()
     }
 
     if (typeof onBegin === 'function') {

@@ -4,6 +4,7 @@ import PokedexHeader from './components/PokedexHeader'
 import FooterSection from './sections/FooterSection'
 import PokedexHeroSection from './sections/PokedexHeroSection'
 import PortfolioMainSection from './sections/PortfolioMainSection'
+import usePokedexSound from './hooks/usePokedexSound'
 
 const START_EFFECT_DURATION_MS = 760
 
@@ -11,6 +12,7 @@ function App() {
   const [hasStarted, setHasStarted] = useState(false)
   const [isStarting, setIsStarting] = useState(false)
   const beginTimeoutRef = useRef(null)
+  const { playClick, playBegin, isMuted, toggleMute } = usePokedexSound()
 
   useEffect(() => {
     if (window.location.hash === '#footer-note') {
@@ -29,6 +31,7 @@ function App() {
       return
     }
 
+    playBegin()
     setIsStarting(true)
     window.scrollTo({ top: 0, behavior: 'smooth' })
 
@@ -48,8 +51,18 @@ function App() {
         </>
       ) : (
         <div className={`intro-layout ${isStarting ? 'intro-layout--transitioning' : ''}`}>
-          <PokedexHeroSection onBegin={handleBegin} isStarting={isStarting} />
+          <PokedexHeroSection onBegin={handleBegin} isStarting={isStarting} onButtonClick={playClick} />
           <FooterSection />
+
+          <button
+            type="button"
+            className="sound-toggle"
+            onClick={toggleMute}
+            aria-label={isMuted ? 'Unmute Pokédex sounds' : 'Mute Pokédex sounds'}
+            title={isMuted ? 'Sounds off' : 'Sounds on'}
+          >
+            {isMuted ? '🔇' : '🔊'}
+          </button>
 
           {isStarting ? <div className="start-transition-overlay" aria-hidden="true"></div> : null}
         </div>
