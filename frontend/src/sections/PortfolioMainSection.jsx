@@ -9,6 +9,7 @@ import vfxCaptureBurstRing from '../assets/vfx-capture-burst-ring.png'
 import vfxImpactSmokePoof from '../assets/vfx-impact-smoke-poof.png'
 import vfxThrowSpeedLines from '../assets/vfx-throw-speed-lines.png'
 import ContactSection from './ContactSection'
+import ProjectPokedexModal from '../components/ProjectPokedexModal'
 import useRevealOnScroll from '../hooks/useRevealOnScroll'
 import {
   CERTIFICATION_ENTRIES,
@@ -28,6 +29,7 @@ const BALL_RELEASE_DURATION_MS = 560
 
 function PortfolioMainSection() {
   const [activeSkillIndex, setActiveSkillIndex] = useState(0)
+  const [selectedProject, setSelectedProject] = useState(null)
   const [isThrowingBall, setIsThrowingBall] = useState(false)
   const [isOpeningBall, setIsOpeningBall] = useState(false)
   const [isShakingBall, setIsShakingBall] = useState(false)
@@ -488,6 +490,8 @@ function PortfolioMainSection() {
               key={`${project.id}-${project.title}`}
               className={`project-card project-card--${project.accent}`}
               aria-label={`${project.title} project`}
+              onClick={() => setSelectedProject(project)}
+              style={{ cursor: 'pointer' }}
             >
               <span className="project-card-dot" aria-hidden="true"></span>
 
@@ -520,7 +524,7 @@ function PortfolioMainSection() {
                 ))}
               </ul>
 
-              <div className="project-actions">
+              <div className="project-actions" onClick={(e) => e.stopPropagation()}>
                 {renderProjectAction(project.liveUrl, 'View', true)}
                 {renderProjectAction(project.codeUrl, 'Code', false)}
               </div>
@@ -532,6 +536,11 @@ function PortfolioMainSection() {
       <div ref={contactRef} className={`reveal-block ${contactVisible ? 'reveal-block--visible' : ''}`}>
         <ContactSection />
       </div>
+
+      <ProjectPokedexModal 
+        project={selectedProject} 
+        onClose={() => setSelectedProject(null)} 
+      />
     </div>
   )
 }

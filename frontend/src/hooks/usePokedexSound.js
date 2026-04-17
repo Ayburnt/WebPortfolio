@@ -78,6 +78,44 @@ function usePokedexSound() {
     scheduleTone(ctx, { frequency: 784, type: 'square', duration: 0.18, gain: 0.15, startDelay: 0.24 })
   }, [getCtx])
 
+  /** Pokemon "Cry" - a descending digital sweep */
+  const playCry = useCallback(() => {
+    if (isMutedRef.current) return
+    const ctx = getCtx()
+    if (!ctx) return
+    if (ctx.state === 'suspended') ctx.resume()
+
+    const duration = 0.5;
+    const osc1 = ctx.createOscillator();
+    const gain1 = ctx.createGain();
+    osc1.type = 'sawtooth';
+    osc1.frequency.setValueAtTime(350, ctx.currentTime);
+    osc1.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + duration);
+    
+    gain1.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain1.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
+    
+    osc1.connect(gain1);
+    gain1.connect(ctx.destination);
+    
+    const osc2 = ctx.createOscillator();
+    const gain2 = ctx.createGain();
+    osc2.type = 'square';
+    osc2.frequency.setValueAtTime(600, ctx.currentTime);
+    osc2.frequency.linearRampToValueAtTime(200, ctx.currentTime + duration);
+    
+    gain2.gain.setValueAtTime(0.1, ctx.currentTime);
+    gain2.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
+    
+    osc2.connect(gain2);
+    gain2.connect(ctx.destination);
+    
+    osc1.start(ctx.currentTime);
+    osc2.start(ctx.currentTime);
+    osc1.stop(ctx.currentTime + duration);
+    osc2.stop(ctx.currentTime + duration);
+  }, [getCtx])
+
   const toggleMute = useCallback(() => {
     setIsMuted((prev) => {
       const next = !prev
@@ -90,7 +128,7 @@ function usePokedexSound() {
     })
   }, [])
 
-  return { playClick, playBegin, isMuted, toggleMute }
+  return { playClick, playBegin, playCry, isMuted, toggleMute }
 }
 
 export default usePokedexSound
