@@ -1,3 +1,6 @@
+import selfTrackerImg from '../assets/SelfTracker.png'
+import petsosAdminImg from '../assets/Petsos-Admin.png'
+
 export const POKEDEX_PROFILE = {
   label: 'Trainer Card',
   title: 'Mark Ivanbern Loque',
@@ -116,7 +119,7 @@ export const PROJECT_ENTRIES = [
     liveUrl: 'https://example.com/ecommerce-platform',
     codeUrl: 'https://github.com/Ayburnt/SelfTracker',
     accent: 'coral',
-    image: '/src/assets/SelfTracker.png',
+    image: selfTrackerImg,
   },
   {
     id: '002',
@@ -127,7 +130,7 @@ export const PROJECT_ENTRIES = [
     liveUrl: null,
     codeUrl: 'https://adminpetsos-frontend.vercel.app/',
     accent: 'aqua',
-    image: '/src/assets/Petsos-Admin.png',
+    image: petsosAdminImg,
   },
   {
     id: '003',
