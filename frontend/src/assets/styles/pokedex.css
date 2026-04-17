@@ -2054,6 +2054,7 @@ html {
   display: grid;
   place-items: center;
   position: relative;
+  text-decoration: none;
 }
 
 .badge-slot.earned {
@@ -2118,7 +2119,7 @@ html {
   font: 400 0.9rem/1.2 'VT323', monospace;
 }
 
-.badge-tooltip a {
+.badge-tooltip .verify-text {
   display: inline-block;
   color: var(--neon-cyan);
   font: 400 0.6rem/1 'Press Start 2P', cursive;
@@ -2129,7 +2130,7 @@ html {
   transition: background 150ms ease;
 }
 
-.badge-tooltip a:hover {
+.badge-slot.earned:hover .badge-tooltip .verify-text {
   background: rgba(23, 244, 193, 0.1);
 }
 

@@ -9,11 +9,6 @@ export default function WildEncounterIntro({ onComplete }) {
   const typingIntervalRef = useRef(null)
 
   useEffect(() => {
-    // Check if we've already shown the intro this session
-    if (sessionStorage.getItem('pokemonIntroPlayed')) {
-      onComplete()
-      return
-    }
 
     const sequence = [
       { p: 'flash', t: 0 },
@@ -32,7 +27,6 @@ export default function WildEncounterIntro({ onComplete }) {
           startTyping()
         }
         if (p === 'done') {
-          sessionStorage.setItem('pokemonIntroPlayed', 'true')
           onComplete()
         }
       }, t)
@@ -56,11 +50,10 @@ export default function WildEncounterIntro({ onComplete }) {
   }
 
   const handleSkip = () => {
-    sessionStorage.setItem('pokemonIntroPlayed', 'true')
     onComplete()
   }
 
-  if (phase === 'done' || sessionStorage.getItem('pokemonIntroPlayed')) {
+  if (phase === 'done') {
     return null
   }
 

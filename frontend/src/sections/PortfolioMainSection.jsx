@@ -453,14 +453,20 @@ function PortfolioMainSection() {
 
         <div className="badge-case-grid" aria-label="Gym Badges">
           {CERTIFICATION_ENTRIES.map((cert) => (
-            <div key={cert.id} className="badge-slot earned" style={{ '--badge-glow': cert.badge?.glow, '--badge-color': cert.badge?.color }}>
+            <a 
+              key={cert.id} 
+              href={cert.verifyUrl}
+              className="badge-slot earned" 
+              style={{ '--badge-glow': cert.badge?.glow, '--badge-color': cert.badge?.color }}
+              {...getProjectLinkProps(cert.verifyUrl)}
+            >
               <div className="badge-icon" dangerouslySetInnerHTML={{ __html: cert.badge?.iconSvg }} />
               <div className="badge-tooltip">
                 <h4>{cert.name}</h4>
                 <p>{cert.issuer} • {cert.issued}</p>
-                <a href={cert.verifyUrl} {...getProjectLinkProps(cert.verifyUrl)}>Verify</a>
+                <span className="verify-text">Click to Verify</span>
               </div>
-            </div>
+            </a>
           ))}
           {[...Array(EMPTY_BADGE_SLOTS)].map((_, i) => (
             <div key={`empty-${i}`} className="badge-slot empty">

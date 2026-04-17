@@ -11,7 +11,7 @@ const NAV_ITEMS = [
 
 const MOBILE_BREAKPOINT_PX = 640
 
-function PokedexHeader() {
+function PokedexHeader({ onReset }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isHeaderHidden, setIsHeaderHidden] = useState(false)
   const lastScrollYRef = useRef(0)
@@ -107,7 +107,15 @@ function PokedexHeader() {
       aria-label="Portfolio navigation"
     >
       <div className="portfolio-header-brand">
-        <div className="brand-lens-shell" aria-hidden="true">
+        <div 
+          className="brand-lens-shell" 
+          role="button" 
+          tabIndex={0} 
+          onClick={onReset} 
+          onKeyDown={(e) => e.key === 'Enter' && onReset?.()}
+          aria-label="Restart Portfolio"
+          style={{ cursor: 'pointer' }}
+        >
           <div className="brand-lens"></div>
         </div>
 

@@ -41,10 +41,15 @@ function App() {
       setHasStarted(true)
       setIsStarting(false)
       window.scrollTo({ top: 0, behavior: 'auto' })
-      if (!sessionStorage.getItem('pokemonIntroPlayed')) {
-        setShowWildEncounter(true)
-      }
+      setShowWildEncounter(true)
     }, START_EFFECT_DURATION_MS)
+  }
+
+  function handleReset() {
+    setHasStarted(false)
+    setShowWildEncounter(false)
+    setIsStarting(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
@@ -54,7 +59,7 @@ function App() {
           <WildEncounterIntro onComplete={() => setShowWildEncounter(false)} />
         ) : (
           <>
-            <PokedexHeader />
+            <PokedexHeader onReset={handleReset} />
             <PortfolioMainSection />
           </>
         )
