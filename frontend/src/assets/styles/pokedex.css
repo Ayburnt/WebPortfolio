@@ -2843,7 +2843,7 @@ html {
   }
 
   .intro-layout {
-    padding: 16px 8px 22px;
+    padding: 64px 8px 22px; /* Increased top padding from 16px */
   }
 
   .pokedex {
@@ -3064,17 +3064,53 @@ html {
   opacity: 1;
 }
 
-.encounter-arena {
+.encounter-vignette {
   position: absolute;
-  bottom: 30%;
+  inset: 0;
+  background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.encounter-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.particle {
+  position: absolute;
+  top: var(--p-y);
+  left: var(--p-x);
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  animation: floatUp var(--p-duration) infinite ease-in-out;
+  animation-delay: var(--p-delay);
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0); opacity: 0; }
+  20% { opacity: 0.8; scale: 1; }
+  80% { opacity: 0.8; scale: 1; }
+  100% { transform: translateY(-100px) scale(0); opacity: 0; }
+}
+
+.encounter-sprite-shadow {
+  position: absolute;
+  bottom: 5%;
   left: 50%;
   transform: translateX(-50%);
-  width: 60%;
-  height: 120px;
-  background: #2a4030;
+  width: 70%;
+  height: 20px;
+  background: rgba(0,0,0,0.4);
+  filter: blur(8px);
   border-radius: 50%;
-  border: 4px solid #1f3024;
-  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+  z-index: -1;
 }
 
 .encounter-sprite-wrapper {
@@ -3087,12 +3123,6 @@ html {
 }
 
 @media (min-width: 768px) {
-  .encounter-arena {
-    width: 50%;
-    height: 160px;
-    bottom: 25%;
-  }
-  
   .encounter-sprite-wrapper {
     width: 280px;
     height: 280px;

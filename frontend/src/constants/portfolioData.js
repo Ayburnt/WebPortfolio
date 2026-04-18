@@ -1,5 +1,5 @@
-import selfTrackerImg from '../assets/SelfTracker.png'
-import petsosAdminImg from '../assets/Petsos-Admin.png'
+import selfTrackerImg from '../assets/projects/SelfTracker.png'
+import petsosAdminImg from '../assets/projects/Petsos-Admin.png'
 
 // Import Badge Assets
 import cloudBadgeImg from '../assets/badges/cloud-badge.png'

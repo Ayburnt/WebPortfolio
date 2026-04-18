@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
 import profileAvatar from '../assets/Profile.png'
+import encounterBg from '../assets/Encounter_Background.jpg'
 
 export default function WildEncounterIntro({ onComplete }) {
   const [phase, setPhase] = useState('flash')
@@ -75,14 +76,33 @@ export default function WildEncounterIntro({ onComplete }) {
       </div>
 
       {/* Battle Scene */}
-      <div className="encounter-battle-scene">
-        {/* Arena floor */}
-        <div className="encounter-arena">
-          <div className="arena-base" />
+      <div 
+        className="encounter-battle-scene"
+        style={{ 
+          backgroundImage: `url(${encounterBg})`, 
+          backgroundSize: 'cover', 
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      >
+        {/* Vignette for focus */}
+        <div className="encounter-vignette" />
+
+        {/* Ambient Particles */}
+        <div className="encounter-particles">
+          {[...Array(20)].map((_, i) => (
+            <div key={i} className="particle" style={{ 
+              '--p-x': `${Math.random() * 100}%`,
+              '--p-y': `${Math.random() * 100}%`,
+              '--p-delay': `${Math.random() * 5}s`,
+              '--p-duration': `${3 + Math.random() * 4}s`
+            }} />
+          ))}
         </div>
 
         {/* Enemy Sprite (Mark) */}
         <div className="encounter-sprite-wrapper">
+          <div className="encounter-sprite-shadow" />
           <img src={profileAvatar} alt="Wild Mark" className="encounter-sprite" />
         </div>
 
