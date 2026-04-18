@@ -1,4 +1,29 @@
+import { useState, useRef, useEffect } from 'react'
+import dragoniteSpritesheet from '../animation/Dragonite_Flying.png'
+
 function PokedexDevice({ profile, onBegin, isStarting, onButtonClick }) {
+  const [showSpeech, setShowSpeech] = useState(false)
+  const speechTimeoutRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (speechTimeoutRef.current) {
+        clearTimeout(speechTimeoutRef.current)
+      }
+    }
+  }, [])
+
+  function handleDragoniteClick(e) {
+    e.stopPropagation()
+    setShowSpeech(true)
+    if (speechTimeoutRef.current) {
+      clearTimeout(speechTimeoutRef.current)
+    }
+    speechTimeoutRef.current = setTimeout(() => {
+      setShowSpeech(false)
+    }, 3000)
+  }
+
   function handleBegin() {
     if (isStarting) {
       return
@@ -27,6 +52,20 @@ function PokedexDevice({ profile, onBegin, isStarting, onButtonClick }) {
       </div>
 
       <div className="pokedex-screen">
+        {/* Flying Dragonite inside the screen */}
+        <div className="dragonite-flight-path" aria-hidden="true">
+          <div
+            className="dragonite-sprite"
+            style={{ backgroundImage: `url(${dragoniteSpritesheet})` }}
+            onClick={handleDragoniteClick}
+          />
+          {showSpeech && (
+            <div className="dragonite-speech-bubble">
+              (⩺_⩹)
+            </div>
+          )}
+        </div>
+
         <p className="screen-label">{profile.label}</p>
         <h1>{profile.title}</h1>
         <p className="screen-copy">{profile.description}</p>
