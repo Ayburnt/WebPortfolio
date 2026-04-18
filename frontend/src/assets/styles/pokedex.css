@@ -236,91 +236,124 @@ html {
   margin-top: clamp(18px, 3vw, 40px);
 }
 
-/* === Flying Dragonite ambient animation === */
+/* === Flying Ho-oh ambient animation === */
 
-.dragonite-flight-path {
+.hooh-flight-path {
   position: absolute;
-  top: 18%;
+  top: 12%;
   left: 0;
   width: 100%;
-  height: 56px;
+  height: 80px;
   pointer-events: none;
   z-index: 0;
   animation:
-    dragoniteFlyX 8s linear infinite,
-    dragoniteBob 2s ease-in-out infinite;
+    hoohFlyX 8s linear infinite,
+    hoohBob 2s ease-in-out infinite;
 }
 
-.dragonite-sprite {
-  width: 56px;
-  height: 56px;
-  background-size: calc(56px * 11) 56px;
+.hooh-sprite {
+  width: 48px;
+  height: 80px;
+  background-size: calc(48px * 5) 80px;
   background-repeat: no-repeat;
   background-position: 0 0;
   image-rendering: pixelated;
-  animation: dragoniteSpriteFrames 0.9s steps(11) infinite;
+  animation: hoohSpriteFrames 0.5s steps(5) infinite;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
   pointer-events: auto;
   cursor: pointer;
   position: relative;
 }
 
-.dragonite-speech-bubble {
+.hooh-feather-group {
   position: absolute;
-  top: -24px;
-  left: 28px;
-  transform: translateX(-50%);
-  background: white;
-  border: 2px solid #273442;
-  border-radius: 8px;
-  padding: 4px 8px;
-  font: 400 0.8rem 'VT323', monospace;
-  color: #000;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  white-space: nowrap;
+  top: 40px;
+  left: 24px;
   pointer-events: none;
-  animation: speechPop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  animation: featherDrop 2.4s ease-in-out forwards;
 }
 
-.dragonite-speech-bubble::after {
-  content: '';
+.hooh-feather {
+  filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.7))
+          drop-shadow(0 0 8px rgba(255, 165, 0, 0.4));
+  animation: featherGlow 0.6s ease-in-out infinite alternate;
+}
+
+.hooh-sparkle {
   position: absolute;
-  bottom: -6px;
-  left: 50%;
-  transform: translateX(-50%);
-  border-width: 6px 6px 0;
-  border-style: solid;
-  border-color: #273442 transparent transparent transparent;
+  top: calc(10px + var(--sp-y));
+  left: calc(10px + var(--sp-x));
+  width: var(--sp-size);
+  height: var(--sp-size);
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF7A0 0%, #FFD700 40%, transparent 70%);
+  box-shadow: 0 0 3px #FFD700, 0 0 6px rgba(255, 215, 0, 0.5);
+  animation: sparkleFall 2.4s ease-in-out var(--sp-delay) forwards,
+             sparkleTwinkle 0.4s ease-in-out var(--sp-delay) infinite alternate;
+  opacity: 0;
 }
 
-.dragonite-speech-bubble::before {
-  content: '';
-  position: absolute;
-  bottom: -3px;
-  left: 50%;
-  transform: translateX(-50%);
-  border-width: 4px 4px 0;
-  border-style: solid;
-  border-color: white transparent transparent transparent;
-  z-index: 1;
+@keyframes featherGlow {
+  from { filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.7)) drop-shadow(0 0 8px rgba(255, 165, 0, 0.4)); }
+  to   { filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.9)) drop-shadow(0 0 12px rgba(255, 165, 0, 0.6)); }
 }
 
-@keyframes speechPop {
-  from { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
-  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+@keyframes sparkleFall {
+  0% {
+    transform: translate(0, 0) scale(0);
+    opacity: 0;
+  }
+  8% {
+    transform: translate(0, 2px) scale(1.2);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(calc(var(--sp-x) * 0.5), 40px) scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(var(--sp-x), 90px) scale(0.3);
+    opacity: 0;
+  }
 }
 
-@keyframes dragoniteSpriteFrames {
+@keyframes sparkleTwinkle {
+  from { opacity: 0.4; }
+  to   { opacity: 1; }
+}
+
+@keyframes featherDrop {
+  0% { 
+    transform: translate(var(--offset), 0) rotate(0deg) scale(0.5); 
+    opacity: 0; 
+  }
+  10% {
+    opacity: 1;
+    transform: translate(var(--offset), 10px) rotate(var(--rot, 15deg)) scale(1);
+  }
+  30% { 
+    transform: translate(calc(var(--offset) - 15px), 35px) rotate(calc(var(--rot, 15deg) * -1)) scale(1); 
+  }
+  70% { 
+    transform: translate(calc(var(--offset) + 15px), 75px) rotate(var(--rot, 15deg)) scale(1); 
+  }
+  100% { 
+    transform: translate(var(--offset), 130px) rotate(calc(var(--rot, 15deg) * -1)) scale(0.8); 
+    opacity: 0; 
+  }
+}
+
+@keyframes hoohSpriteFrames {
   from { background-position: 0 0; }
-  to { background-position: calc(-56px * 11) 0; }
+  to { background-position: calc(-48px * 5) 0; }
 }
 
-@keyframes dragoniteFlyX {
+@keyframes hoohFlyX {
   0%   { transform: translateX(-70px); }
   100% { transform: translateX(calc(100% + 70px)); }
 }
 
-@keyframes dragoniteBob {
+@keyframes hoohBob {
   0%, 100% { margin-top: 0; }
   50%      { margin-top: -10px; }
 }

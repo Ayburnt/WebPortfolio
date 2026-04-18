@@ -1,27 +1,34 @@
-import { useState, useRef, useEffect } from 'react'
-import dragoniteSpritesheet from '../animation/Dragonite_Flying.png'
+import { useState, useRef } from 'react'
+import hoohSpritesheet from '../animation/Hooh.png'
 
 function PokedexDevice({ profile, onBegin, isStarting, onButtonClick }) {
-  const [showSpeech, setShowSpeech] = useState(false)
-  const speechTimeoutRef = useRef(null)
+  const [feathers, setFeathers] = useState([])
+  const featherIdRef = useRef(0)
 
-  useEffect(() => {
-    return () => {
-      if (speechTimeoutRef.current) {
-        clearTimeout(speechTimeoutRef.current)
-      }
-    }
-  }, [])
 
-  function handleDragoniteClick(e) {
+
+  function handleHoohClick(e) {
     e.stopPropagation()
-    setShowSpeech(true)
-    if (speechTimeoutRef.current) {
-      clearTimeout(speechTimeoutRef.current)
+    const sparkleCount = 3 + Math.floor(Math.random() * 3) // 3-5 sparkles
+    const sparkles = Array.from({ length: sparkleCount }, (_, i) => ({
+      id: i,
+      x: Math.random() * 40 - 20,
+      y: Math.random() * 10,
+      delay: Math.random() * 0.3,
+      size: 3 + Math.random() * 4,
+    }))
+    const newFeather = {
+      id: featherIdRef.current++,
+      left: Math.random() * 30 - 15,
+      rotation: Math.random() * 30 - 15,
+      sparkles,
     }
-    speechTimeoutRef.current = setTimeout(() => {
-      setShowSpeech(false)
-    }, 3000)
+    setFeathers((prev) => [...prev, newFeather])
+
+    // Remove feather after animation completes
+    setTimeout(() => {
+      setFeathers((prev) => prev.filter(f => f.id !== newFeather.id))
+    }, 2500)
   }
 
   function handleBegin() {
@@ -52,18 +59,48 @@ function PokedexDevice({ profile, onBegin, isStarting, onButtonClick }) {
       </div>
 
       <div className="pokedex-screen">
-        {/* Flying Dragonite inside the screen */}
-        <div className="dragonite-flight-path" aria-hidden="true">
+        {/* Flying Ho-oh inside the screen */}
+        <div className="hooh-flight-path" aria-hidden="true">
           <div
-            className="dragonite-sprite"
-            style={{ backgroundImage: `url(${dragoniteSpritesheet})` }}
-            onClick={handleDragoniteClick}
+            className="hooh-sprite"
+            style={{ backgroundImage: `url(${hoohSpritesheet})` }}
+            onClick={handleHoohClick}
           />
-          {showSpeech && (
-            <div className="dragonite-speech-bubble">
-              (⩺_⩹)
+          {feathers.map(feather => (
+            <div
+              key={feather.id}
+              className="hooh-feather-group"
+              style={{ '--offset': `${feather.left}px`, '--rot': `${feather.rotation}deg` }}
+            >
+              <div className="hooh-feather">
+                <svg width="20" height="20" viewBox="0 0 24 24" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round">
+                  <defs>
+                    <linearGradient id={`featherGold-${feather.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#FFF7A0" />
+                      <stop offset="30%" stopColor="#FFD700" />
+                      <stop offset="60%" stopColor="#FFA500" />
+                      <stop offset="100%" stopColor="#FF6B00" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" fill={`url(#featherGold-${feather.id})`} stroke="#CC7700" />
+                  <line x1="16" y1="8" x2="2" y2="22" stroke="#CC7700" />
+                  <line x1="17.5" y1="15" x2="9" y2="15" stroke="#CC7700" />
+                </svg>
+              </div>
+              {feather.sparkles.map(sp => (
+                <div
+                  key={sp.id}
+                  className="hooh-sparkle"
+                  style={{
+                    '--sp-x': `${sp.x}px`,
+                    '--sp-y': `${sp.y}px`,
+                    '--sp-delay': `${sp.delay}s`,
+                    '--sp-size': `${sp.size}px`,
+                  }}
+                />
+              ))}
             </div>
-          )}
+          ))}
         </div>
 
         <p className="screen-label">{profile.label}</p>
