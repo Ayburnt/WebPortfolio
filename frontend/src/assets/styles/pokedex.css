@@ -1763,7 +1763,7 @@ html {
 .skills-shell {
   border-radius: 14px;
   border: 2px solid #2d333d;
-  padding: clamp(16px, 2vw, 28px);
+  padding: clamp(14px, 1.8vw, 24px);
   background:
     linear-gradient(rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03)),
     linear-gradient(180deg, #0f131a 0%, #090d13 100%);
@@ -1773,7 +1773,7 @@ html {
 }
 
 .skills-intro {
-  margin-bottom: clamp(12px, 1.5vw, 18px);
+  margin-bottom: clamp(10px, 1.2vw, 14px);
   text-align: center;
 }
 
@@ -1826,6 +1826,13 @@ html {
 
 .skills-viewport {
   overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.skills-viewport:active {
+  cursor: grabbing;
 }
 
 .skills-track {
@@ -1838,7 +1845,7 @@ html {
   border-radius: 12px;
   border: 2px solid #2c323c;
   background: #070b10;
-  padding: clamp(14px, 1.7vw, 20px);
+  padding: clamp(12px, 1.5vw, 18px);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
@@ -1866,40 +1873,59 @@ html {
 .skills-slide-level {
   margin: 0;
   border-radius: 999px;
-  border: 2px solid #b30000;
+  border: 1px solid #ff4a4a;
+  background: rgba(179, 0, 0, 0.1);
   color: #ff4a4a;
-  padding: 6px 14px;
+  padding: 5px 12px;
   text-transform: uppercase;
-  font: 400 clamp(0.5rem, 0.7vw, 0.6rem) / 1 'Press Start 2P', cursive;
+  font: 400 clamp(0.55rem, 0.7vw, 0.7rem) / 1 'Press Start 2P', cursive;
   white-space: nowrap;
+  letter-spacing: 0.05em;
 }
 
 .skills-slide-summary {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   color: #b9c3d0;
-  font: 400 clamp(1.2rem, 1.45vw, 1.45rem) / 1.3 'VT323', monospace;
+  font: 400 clamp(1.15rem, 1.35vw, 1.35rem) / 1.3 'VT323', monospace;
 }
 
 .skills-stack {
-  margin: 14px 0 0;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
   display: flex;
-  gap: 8px;
+  gap: 6px 8px;
   flex-wrap: wrap;
 }
 
 .skills-stack li {
   border-radius: 999px;
-  border: 2px solid rgba(0, 0, 0, 0.35);
-  padding: 7px 12px;
-  background: rgba(23, 244, 193, 0.08);
-  color: #dff7ff;
-  font: 400 clamp(0.85rem, 1vw, 1rem) / 1 'VT323', monospace;
+  border: 1px solid rgba(23, 244, 193, 0.15);
+  padding: 6px 12px;
+  background: rgba(13, 27, 30, 0.9);
+  color: #e0f2f1;
+  font: 400 clamp(0.8rem, 1vw, 1rem) / 1 'VT323', monospace;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .skills-stack li {
+    padding: 4px 10px;
+    font-size: 0.85rem;
+  }
+}
+
+.skills-stack li:hover {
+  background: rgba(23, 244, 193, 0.12);
+  border-color: var(--neon-cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(23, 244, 193, 0.15);
 }
 
 .skills-dots {
-  margin-top: 12px;
+  margin-top: 8px;
   display: flex;
   justify-content: center;
   gap: 8px;

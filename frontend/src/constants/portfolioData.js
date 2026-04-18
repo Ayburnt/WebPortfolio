@@ -10,7 +10,7 @@ export const POKEDEX_PROFILE = {
   label: 'Trainer Card',
   title: 'Mark Ivanbern Loque',
   description:
-    'Frontend developer building playful, fast interfaces with React, Tailwind, and modern web APIs.',
+    'Full-Stack Developer specializing in React, FastAPI, and modern web technologies. Available for remote opportunities worldwide.',
 }
 
 export const POKEDEX_SKILLS = ['React', 'Tailwind', 'TypeScript']
@@ -28,11 +28,24 @@ export const SKILL_CAROUSEL_ITEMS = [
     stack: ['Node.js', 'FastAPI', 'REST APIs', 'SQL'],
     summary: 'Designing scalable APIs, handling business rules, and integrating secure data workflows.',
   },
+
+  {
+    title: 'Database & Data Modeling',
+    level: 'Intermediate',
+    stack: ['PostgreSQL', 'Supabase', 'Schema Design', 'Indexing', 'Query Optimization'],
+    summary: 'Designing efficient data structures, optimizing queries, and ensuring data integrity at scale.',
+  },
   {
     title: 'DevOps and Deployment',
     level: 'Intermediate',
-    stack: ['CI/CD', 'Docker', 'Cloud Deployments', 'Monitoring'],
+    stack: ['CI/CD', 'Docker', 'Cloud Deployments', 'Monitoring', 'AWS'],
     summary: 'Shipping features faster with automated pipelines and deployment processes that stay reliable.',
+  },
+  {
+    title: 'AI Integration',
+    level: 'Beginner',
+    stack: ['OpenAI APIs', 'Prompt Engineering', 'Automation'],
+    summary: 'Integrating AI capabilities into applications to enhance user experience and productivity.',
   },
   {
     title: 'Testing and Quality',

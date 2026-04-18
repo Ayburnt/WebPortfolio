@@ -46,6 +46,11 @@ function PortfolioMainSection() {
   const ballReturnTimeoutRef = useRef(null)
   const skillsCount = SKILL_CAROUSEL_ITEMS.length
   const shakeSprites = [pokeballShake01, pokeballShake02, pokeballShake03]
+  
+  // Swipe State
+  const [touchStart, setTouchStart] = useState(null)
+  const [touchEnd, setTouchEnd] = useState(null)
+  const minSwipeDistance = 50
 
   const [profileRef, profileVisible] = useRevealOnScroll()
   const [skillsRef, skillsVisible] = useRevealOnScroll()
@@ -111,6 +116,56 @@ function PortfolioMainSection() {
 
   function showSkillAtIndex(index) {
     setActiveSkillIndex(index)
+  }
+
+  const handleTouchStart = (e) => {
+    setTouchEnd(null)
+    setTouchStart(e.targetTouches[0].clientX)
+  }
+
+  const handleTouchMove = (e) => {
+    setTouchEnd(e.targetTouches[0].clientX)
+  }
+
+  const handleTouchEnd = () => {
+    if (touchStart === null || touchEnd === null) {
+      setTouchStart(null)
+      setTouchEnd(null)
+      return
+    }
+    
+    const distance = touchStart - touchEnd
+    const isLeftSwipe = distance > minSwipeDistance
+    const isRightSwipe = distance < -minSwipeDistance
+    
+    if (isLeftSwipe) showNextSkill()
+    if (isRightSwipe) showPreviousSkill()
+    
+    setTouchStart(null)
+    setTouchEnd(null)
+  }
+
+  const handleMouseDown = (e) => {
+    setTouchEnd(null)
+    setTouchStart(e.clientX)
+  }
+
+  const handleMouseMove = (e) => {
+    if (touchStart !== null) {
+      setTouchEnd(e.clientX)
+    }
+  }
+
+  const handleMouseUp = () => {
+    handleTouchEnd()
+    setTouchStart(null)
+  }
+
+  const handleMouseLeave = () => {
+    if (touchStart !== null) {
+      handleTouchEnd()
+      setTouchStart(null)
+    }
   }
 
   function getProjectLinkProps(url) {
@@ -350,7 +405,16 @@ function PortfolioMainSection() {
             {'<'}
           </button>
 
-          <div className="skills-viewport">
+          <div 
+            className="skills-viewport"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
+            onMouseLeave={handleMouseLeave}
+          >
             <div
               className="skills-track"
               style={{ transform: `translateX(-${activeSkillIndex * 100}%)` }}
