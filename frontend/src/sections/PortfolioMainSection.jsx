@@ -462,7 +462,13 @@ function PortfolioMainSection() {
               style={{ '--badge-glow': cert.badge?.glow, '--badge-color': cert.badge?.color }}
               {...getProjectLinkProps(cert.verifyUrl)}
             >
-              <div className="badge-icon" dangerouslySetInnerHTML={{ __html: cert.badge?.iconSvg }} />
+              <div className="badge-icon">
+                {cert.badge?.image ? (
+                  <img src={cert.badge.image} alt={cert.badge.badgeName} className="badge-sprite" />
+                ) : (
+                  <div dangerouslySetInnerHTML={{ __html: cert.badge?.iconSvg }} />
+                )}
+              </div>
               <div className="badge-tooltip">
                 <h4>{cert.name}</h4>
                 <p>{cert.issuer} • {cert.issued}</p>
