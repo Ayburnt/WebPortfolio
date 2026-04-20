@@ -3,13 +3,13 @@ import usePokedexSound from '../hooks/usePokedexSound';
 import '../assets/styles/saveDialog.css';
 
 function SaveGameDialog({ isOpen, onClose, fileUrl, fileName = 'MarkIvanbern_CV.pdf' }) {
-  const [isSaving, setIsSaving] = useState(false);
+  const [dialogState, setDialogState] = useState('idle'); // 'idle', 'loading', 'done'
   const [progress, setProgress] = useState(0);
   const { playClick, playSave } = usePokedexSound();
 
   useEffect(() => {
     if (!isOpen) {
-      setIsSaving(false);
+      setDialogState('idle');
       setProgress(0);
     }
   }, [isOpen]);
@@ -18,7 +18,7 @@ function SaveGameDialog({ isOpen, onClose, fileUrl, fileName = 'MarkIvanbern_CV.
 
   const handleYes = () => {
     playSave();
-    setIsSaving(true);
+    setDialogState('loading');
     setProgress(0);
 
     let currentProgress = 0;
@@ -32,12 +32,10 @@ function SaveGameDialog({ isOpen, onClose, fileUrl, fileName = 'MarkIvanbern_CV.
       if (currentProgress === 100) {
         clearInterval(interval);
         setTimeout(() => {
-          // Open in new tab
-          window.open(fileUrl, '_blank');
-          onClose(); // Close dialog after opening
+          setDialogState('done');
         }, 500);
       }
-    }, 150); // Total save time around 1.2s to match the sound
+    }, 150);
   };
 
   const handleNo = () => {
@@ -45,15 +43,38 @@ function SaveGameDialog({ isOpen, onClose, fileUrl, fileName = 'MarkIvanbern_CV.
     onClose();
   };
 
+  const handleFinish = () => {
+    playClick();
+    onClose();
+  };
+
   return (
-    <div className="save-dialog-overlay" onClick={isSaving ? undefined : handleNo}>
+    <div className="save-dialog-overlay" onClick={dialogState === 'idle' ? handleNo : undefined}>
       <div className="save-dialog-box" onClick={(e) => e.stopPropagation()}>
         <div className="save-dialog-content">
-          {isSaving ? (
+          {dialogState === 'loading' ? (
             <div className="save-progress-container">
               <p>Accessing data... Please wait.</p>
               <div className="save-progress-bar">
                 <div className="save-progress-fill" style={{ width: `${progress}%` }}></div>
+              </div>
+            </div>
+          ) : dialogState === 'done' ? (
+            <div className="save-prompt">
+              <div className="save-prompt-text">
+                <p>Data successfully retrieved!</p>
+              </div>
+              <div className="save-dialog-choices">
+                <a 
+                  href={fileUrl} 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="save-choice-btn"
+                  onClick={handleFinish}
+                  style={{ textDecoration: 'none' }}
+                >
+                  OPEN LOG
+                </a>
               </div>
             </div>
           ) : (

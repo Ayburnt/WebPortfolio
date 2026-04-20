@@ -149,9 +149,26 @@
 /* Make it responsive for mobile */
 @media (max-width: 600px) {
   .save-dialog-box {
-    width: 95%;
+    width: 92%;
+    margin-bottom: 20px;
+  }
+  .save-dialog-content {
+    padding: 14px 14px;
+  }
+  .save-dialog-content p {
+    font-size: 0.75rem;
+    line-height: 1.5;
   }
   .save-dialog-choices {
     justify-content: center;
+    gap: 12px;
+  }
+  .save-choice-btn {
+    min-width: 80px;
+    padding: 10px 12px;
+    font-size: 0.7rem;
+  }
+  .save-choice-btn::before {
+    display: none; /* Hide cursor on very small screens to save space */
   }
 }
