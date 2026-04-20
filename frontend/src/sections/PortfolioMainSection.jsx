@@ -10,6 +10,7 @@ import vfxImpactSmokePoof from '../assets/vfx-impact-smoke-poof.png'
 import vfxThrowSpeedLines from '../assets/vfx-throw-speed-lines.png'
 import ContactSection from './ContactSection'
 import ProjectPokedexModal from '../components/ProjectPokedexModal'
+import SaveGameDialog from '../components/SaveGameDialog'
 import useRevealOnScroll from '../hooks/useRevealOnScroll'
 import {
   CERTIFICATION_ENTRIES,
@@ -30,6 +31,7 @@ const BALL_RELEASE_DURATION_MS = 560
 function PortfolioMainSection() {
   const [activeSkillIndex, setActiveSkillIndex] = useState(0)
   const [selectedProject, setSelectedProject] = useState(null)
+  const [isSaveDialogOpen, setIsSaveDialogOpen] = useState(false)
   const [isThrowingBall, setIsThrowingBall] = useState(false)
   const [isOpeningBall, setIsOpeningBall] = useState(false)
   const [isShakingBall, setIsShakingBall] = useState(false)
@@ -46,7 +48,7 @@ function PortfolioMainSection() {
   const ballReturnTimeoutRef = useRef(null)
   const skillsCount = SKILL_CAROUSEL_ITEMS.length
   const shakeSprites = [pokeballShake01, pokeballShake02, pokeballShake03]
-  
+
   // Swipe State
   const [touchStart, setTouchStart] = useState(null)
   const [touchEnd, setTouchEnd] = useState(null)
@@ -133,14 +135,14 @@ function PortfolioMainSection() {
       setTouchEnd(null)
       return
     }
-    
+
     const distance = touchStart - touchEnd
     const isLeftSwipe = distance > minSwipeDistance
     const isRightSwipe = distance < -minSwipeDistance
-    
+
     if (isLeftSwipe) showNextSkill()
     if (isRightSwipe) showPreviousSkill()
-    
+
     setTouchStart(null)
     setTouchEnd(null)
   }
@@ -330,15 +332,15 @@ function PortfolioMainSection() {
                   ? 'Opened!'
                   : isShakingBall
                     ? 'Shake... Shake...'
-                : isCaptureConfirmed
-                  ? 'Gotcha! Captured!'
-                : isReleasingBall
-                  ? 'Released!'
-                : isReturningBall
-                  ? 'Captured! Returning...'
-                  : isAvatarCaught
-                    ? 'Click Pokeball to release'
-                    : 'Throw Pokeball'}
+                    : isCaptureConfirmed
+                      ? 'Gotcha! Captured!'
+                      : isReleasingBall
+                        ? 'Released!'
+                        : isReturningBall
+                          ? 'Captured! Returning...'
+                          : isAvatarCaught
+                            ? 'Click Pokeball to release'
+                            : 'Throw Pokeball'}
             </p>
           </div>
 
@@ -373,19 +375,22 @@ function PortfolioMainSection() {
               <span>SKILLS</span>
             </article>
             <article>
-              <strong>1Y</strong>
+              <strong>1Y+</strong>
               <span>EXPERIENCE</span>
             </article>
           </div>
 
-          <a
-            href={RESUME_URL}
+          <button
+            type="button"
             className="resume-download-btn"
-            aria-label="Download CV"
-            {...(RESUME_URL !== '#' ? { download: true } : {})}
+            aria-label="View Trainer Data"
+            onClick={(e) => {
+              e.preventDefault();
+              setIsSaveDialogOpen(true);
+            }}
           >
-            ↓ DOWNLOAD CV
-          </a>
+            ↓ TRAINER DATA
+          </button>
         </div>
       </section>
 
@@ -405,7 +410,7 @@ function PortfolioMainSection() {
             {'<'}
           </button>
 
-          <div 
+          <div
             className="skills-viewport"
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
@@ -519,10 +524,10 @@ function PortfolioMainSection() {
 
         <div className="badge-case-grid" aria-label="Gym Badges">
           {CERTIFICATION_ENTRIES.map((cert) => (
-            <a 
-              key={cert.id} 
+            <a
+              key={cert.id}
               href={cert.verifyUrl}
-              className="badge-slot earned" 
+              className="badge-slot earned"
               style={{ '--badge-glow': cert.badge?.glow, '--badge-color': cert.badge?.color }}
               {...getProjectLinkProps(cert.verifyUrl)}
             >
@@ -607,9 +612,15 @@ function PortfolioMainSection() {
         <ContactSection />
       </div>
 
-      <ProjectPokedexModal 
-        project={selectedProject} 
-        onClose={() => setSelectedProject(null)} 
+      <ProjectPokedexModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
+
+      <SaveGameDialog
+        isOpen={isSaveDialogOpen}
+        onClose={() => setIsSaveDialogOpen(false)}
+        fileUrl={RESUME_URL}
       />
     </div>
   )

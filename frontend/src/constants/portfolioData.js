@@ -10,6 +10,7 @@ import eventmanagementImg from '../assets/projects/Event.png'
 import cloudBadgeImg from '../assets/badges/cloud-badge.png'
 import cyberBadgeImg from '../assets/badges/cyber-badge.png'
 import networkBadgeImg from '../assets/badges/network-badge.png'
+import resumePdf from '../assets/cv/MarkIvanbern_CV.pdf'
 
 export const POKEDEX_PROFILE = {
   label: 'Trainer Card',
@@ -66,7 +67,7 @@ export const POKEDEX_ACTIONS = [
 ]
 
 // Replace '#' with a shareable Google Drive or direct link to your CV PDF
-export const RESUME_URL = '#'
+export const RESUME_URL = resumePdf
 
 
 export const EXPERIENCE_ENTRIES = [

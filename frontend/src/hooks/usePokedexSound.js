@@ -116,6 +116,26 @@ function usePokedexSound() {
     osc2.stop(ctx.currentTime + duration);
   }, [getCtx])
 
+  const playSave = useCallback(() => {
+    if (isMutedRef.current) return
+    const ctx = getCtx()
+    if (!ctx) return
+    if (ctx.state === 'suspended') ctx.resume()
+
+    // Series of rapid beeps
+    const beepDuration = 0.08
+    const interval = 0.12
+    for (let i = 0; i < 6; i++) {
+      scheduleTone(ctx, { 
+        frequency: 880 + (i * 110), // Rising pitch
+        type: 'square', 
+        duration: beepDuration, 
+        gain: 0.08, 
+        startDelay: i * interval 
+      })
+    }
+  }, [getCtx])
+
   const toggleMute = useCallback(() => {
     setIsMuted((prev) => {
       const next = !prev
@@ -128,7 +148,7 @@ function usePokedexSound() {
     })
   }, [])
 
-  return { playClick, playBegin, playCry, isMuted, toggleMute }
+  return { playClick, playBegin, playCry, playSave, isMuted, toggleMute }
 }
 
 export default usePokedexSound
