@@ -1397,7 +1397,7 @@ html {
   object-position: top center;
   display: block;
   transition: transform 280ms ease, filter 280ms ease;
-  filter: brightness(0.92) saturate(0.95);
+  filter: contrast(1.05) brightness(1);
 }
 
 .project-card:hover .project-card-img,

@@ -1,5 +1,10 @@
 import selfTrackerImg from '../assets/projects/SelfTracker.png'
 import petsosAdminImg from '../assets/projects/Petsos-Admin.png'
+import petsosMobileImg from '../assets/projects/Petsos-Mobile.png'
+import herkingsImg from '../assets/projects/Herkings.png'
+import pcciLasPiñasImg from '../assets/projects/PCCI.png'
+import eventmanagementImg from '../assets/projects/Event.png'
+
 
 // Import Badge Assets
 import cloudBadgeImg from '../assets/badges/cloud-badge.png'
@@ -134,7 +139,7 @@ export const PROJECT_ENTRIES = [
     category: 'Web Application',
     description: 'A Self Tracker is a workout system inspired by Solo Leveling that tracks your progress and motivates you to level up through consistent training.',
     stack: ['React', 'Tailwind'],
-    liveUrl: 'https://example.com/ecommerce-platform',
+    liveUrl: null,
     codeUrl: 'https://github.com/Ayburnt/SelfTracker',
     accent: 'coral',
     image: selfTrackerImg,
@@ -145,8 +150,8 @@ export const PROJECT_ENTRIES = [
     category: 'Web Application',
     description: 'Petsos Admin is a thesis project that monitors and manages animal data through interactive graphs and analytics. It helps track animal status and condition, supports rescue efforts, and ensures proper care through organized and efficient data management.',
     stack: ['Typescript', 'Supabase', 'Tailwind', 'FastAPI'],
-    liveUrl: null,
-    codeUrl: 'https://adminpetsos-frontend.vercel.app/',
+    liveUrl: 'https://adminpetsos-frontend.vercel.app/',
+    codeUrl: null,
     accent: 'aqua',
     image: petsosAdminImg,
   },
@@ -170,7 +175,7 @@ export const PROJECT_ENTRIES = [
     liveUrl: 'https://www.pccilaspinas.org/',
     codeUrl: null,
     accent: 'coral',
-    image: null,
+    image: pcciLasPiñasImg,
   },
   {
     id: '005',
@@ -181,7 +186,7 @@ export const PROJECT_ENTRIES = [
     liveUrl: 'https://www.herkings.com/',
     codeUrl: null,
     accent: 'aqua',
-    image: null,
+    image: herkingsImg,
   },
   {
     id: '006',
@@ -192,7 +197,7 @@ export const PROJECT_ENTRIES = [
     liveUrl: 'https://event.sari-sari.com/',
     codeUrl: null,
     accent: 'mint',
-    image: null,
+    image: eventmanagementImg,
   }
 ]
 
