@@ -16,7 +16,7 @@ function useRevealOnScroll() {
     // If already in viewport on mount, reveal immediately with no flash
     const rect = element.getBoundingClientRect()
     if (rect.top < window.innerHeight && rect.bottom > 0) {
-      setIsVisible(true)
+      requestAnimationFrame(() => setIsVisible(true))
       return
     }
 
