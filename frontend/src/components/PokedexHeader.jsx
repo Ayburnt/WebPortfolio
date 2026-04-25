@@ -11,7 +11,7 @@ const NAV_ITEMS = [
 
 const MOBILE_BREAKPOINT_PX = 640
 
-function PokedexHeader({ onReset, isNightMode, onToggleNightMode }) {
+function PokedexHeader({ onReset }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isHeaderHidden, setIsHeaderHidden] = useState(false)
   const lastScrollYRef = useRef(0)

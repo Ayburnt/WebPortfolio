@@ -75,46 +75,49 @@ function App() {
     setIsNightMode(prev => !prev)
   }
 
+  const isIntroOrEncounter = !hasStarted || showWildEncounter;
+
   return (
-    <main className={`world ${hasStarted ? 'world--active' : ''} ${isNightMode ? 'world--night' : ''}`}>
-      <div className="world-stars"></div>
+    <main className={`world ${hasStarted ? 'world--active' : ''} ${(isNightMode && isIntroOrEncounter) ? 'world--night' : ''}`}>
       
-      <div className="world-particles" aria-hidden="true">
-        {isNightMode && fireflies.map(ff => (
-          <div 
-            key={`ff-${ff.id}`} 
-            className="firefly" 
-            style={{ 
-              top: ff.top, 
-              left: ff.left, 
-              animationDelay: ff.delay, 
-              '--drift-duration': ff.dur 
-            }} 
-          />
-        ))}
-        {!isNightMode && leaves.map(leaf => (
-          <div
-            key={`leaf-${leaf.id}`}
-            className={`leaf ${leaf.type}`}
-            style={{
-              left: leaf.left,
-              animationDelay: leaf.delay,
-              '--fall-duration': leaf.dur
-            }}
-          />
-        ))}
-      </div>
+      {isIntroOrEncounter && (
+        <>
+          <div className="world-stars"></div>
+          
+          <div className="world-particles" aria-hidden="true">
+            {isNightMode && fireflies.map(ff => (
+              <div 
+                key={`ff-${ff.id}`} 
+                className="firefly" 
+                style={{ 
+                  top: ff.top, 
+                  left: ff.left, 
+                  animationDelay: ff.delay, 
+                  '--drift-duration': ff.dur 
+                }} 
+              />
+            ))}
+            {!isNightMode && leaves.map(leaf => (
+              <div
+                key={`leaf-${leaf.id}`}
+                className={`leaf ${leaf.type}`}
+                style={{
+                  left: leaf.left,
+                  animationDelay: leaf.delay,
+                  '--fall-duration': leaf.dur
+                }}
+              />
+            ))}
+          </div>
+        </>
+      )}
 
       {hasStarted ? (
         showWildEncounter ? (
           <WildEncounterIntro onComplete={() => setShowWildEncounter(false)} isNightMode={isNightMode} />
         ) : (
           <>
-            <PokedexHeader 
-              onReset={handleReset} 
-              isNightMode={isNightMode} 
-              onToggleNightMode={handleToggleNightMode} 
-            />
+            <PokedexHeader onReset={handleReset} />
             <PortfolioMainSection />
           </>
         )
