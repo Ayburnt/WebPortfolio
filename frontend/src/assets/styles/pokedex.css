@@ -3471,6 +3471,14 @@ html {
   color: #ffffff;
 }
 
+.world-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
 .world-stars {
   position: absolute;
   inset: 0;
@@ -3528,4 +3536,54 @@ html {
   50% { transform: translate(-10px, -60px); }
   75% { transform: translate(-30px, -20px); }
   100% { transform: translate(0, 0); }
+}
+
+/* === Daytime Leaves Effects === */
+.leaf {
+  position: absolute;
+  top: -10%;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 0 100% 0 100%;
+  transform-origin: center;
+}
+
+.leaf-green {
+  background: #73c854;
+  box-shadow: inset -2px -2px 0 #57983c;
+}
+
+.leaf-pink {
+  background: #ffa8d6;
+  box-shadow: inset -2px -2px 0 #df80b3;
+  border-radius: 100% 0 100% 0;
+}
+
+.world:not(.world--night) .leaf {
+  animation: 
+    leafFall var(--fall-duration, 15s) linear infinite,
+    leafSpin 3s ease-in-out infinite alternate;
+}
+
+@keyframes leafFall {
+  0% { 
+    top: -10%;
+    margin-left: 0;
+    opacity: 0;
+  }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { 
+    top: 110%;
+    margin-left: 30vw;
+    opacity: 0;
+  }
+}
+
+@keyframes leafSpin {
+  0% { transform: rotate(0deg) scale(0.8); }
+  100% { transform: rotate(180deg) scale(1.2); }
 }

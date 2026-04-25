@@ -26,6 +26,14 @@ function App() {
     dur: `${10 + Math.random() * 15}s`
   })), [])
 
+  const leaves = useMemo(() => Array.from({ length: 20 }).map((_, i) => ({
+    id: i,
+    left: `${Math.random() * 120 - 20}%`, // Start randomly across the top edge
+    delay: `${Math.random() * 15}s`, 
+    dur: `${12 + Math.random() * 10}s`, // Drift duration
+    type: Math.random() > 0.4 ? 'leaf-green' : 'leaf-pink' 
+  })), [])
+
   useEffect(() => {
     if (window.location.hash === '#footer-note') {
       window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
@@ -70,18 +78,32 @@ function App() {
   return (
     <main className={`world ${hasStarted ? 'world--active' : ''} ${isNightMode ? 'world--night' : ''}`}>
       <div className="world-stars"></div>
-      {isNightMode && fireflies.map(ff => (
-        <div 
-          key={ff.id} 
-          className="firefly" 
-          style={{ 
-            top: ff.top, 
-            left: ff.left, 
-            animationDelay: ff.delay, 
-            '--drift-duration': ff.dur 
-          }} 
-        />
-      ))}
+      
+      <div className="world-particles" aria-hidden="true">
+        {isNightMode && fireflies.map(ff => (
+          <div 
+            key={`ff-${ff.id}`} 
+            className="firefly" 
+            style={{ 
+              top: ff.top, 
+              left: ff.left, 
+              animationDelay: ff.delay, 
+              '--drift-duration': ff.dur 
+            }} 
+          />
+        ))}
+        {!isNightMode && leaves.map(leaf => (
+          <div
+            key={`leaf-${leaf.id}`}
+            className={`leaf ${leaf.type}`}
+            style={{
+              left: leaf.left,
+              animationDelay: leaf.delay,
+              '--fall-duration': leaf.dur
+            }}
+          />
+        ))}
+      </div>
 
       {hasStarted ? (
         showWildEncounter ? (
