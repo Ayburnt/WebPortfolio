@@ -1,13 +1,16 @@
 import { useEffect, useState, useRef } from 'react'
 import profileAvatar from '../assets/Profile.png'
-import encounterBg from '../assets/Encounter_Background.jpg'
+import encounterBgNight from '../assets/Encounter_Background.jpg'
+import encounterBgDay from '../assets/Encounter_Background_Day.png'
+import usePokedexSound from '../hooks/usePokedexSound'
 
-export default function WildEncounterIntro({ onComplete }) {
+export default function WildEncounterIntro({ onComplete, isNightMode }) {
   const [phase, setPhase] = useState('flash')
   const [typedText, setTypedText] = useState('')
   const fullText = 'Wild MARK appeared!'
   const textIndex = useRef(0)
   const typingIntervalRef = useRef(null)
+  const { playCry } = usePokedexSound()
 
   useEffect(() => {
 
@@ -24,6 +27,10 @@ export default function WildEncounterIntro({ onComplete }) {
     const timeouts = sequence.map(({ p, t }) =>
       setTimeout(() => {
         setPhase(p)
+        if (p === 'battle') {
+          // Add a slight delay for the cry to sync with sprite appearance
+          setTimeout(() => playCry(), 300)
+        }
         if (p === 'text') {
           startTyping()
         }
@@ -77,9 +84,9 @@ export default function WildEncounterIntro({ onComplete }) {
 
       {/* Battle Scene */}
       <div 
-        className="encounter-battle-scene"
+        className={`encounter-battle-scene ${isNightMode ? 'is-night' : 'is-day'}`}
         style={{ 
-          backgroundImage: `url(${encounterBg})`, 
+          backgroundImage: `url(${isNightMode ? encounterBgNight : encounterBgDay})`, 
           backgroundSize: 'cover', 
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat'

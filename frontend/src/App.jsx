@@ -85,7 +85,7 @@ function App() {
 
       {hasStarted ? (
         showWildEncounter ? (
-          <WildEncounterIntro onComplete={() => setShowWildEncounter(false)} />
+          <WildEncounterIntro onComplete={() => setShowWildEncounter(false)} isNightMode={isNightMode} />
         ) : (
           <>
             <PokedexHeader 
