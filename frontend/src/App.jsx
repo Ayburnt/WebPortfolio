@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useMemo } from 'react'
 import './assets/styles/pokedex.css'
 import PokedexHeader from './components/PokedexHeader'
 import FooterSection from './sections/FooterSection'
@@ -13,8 +13,18 @@ function App() {
   const [hasStarted, setHasStarted] = useState(false)
   const [isStarting, setIsStarting] = useState(false)
   const [showWildEncounter, setShowWildEncounter] = useState(false)
+  const [isNightMode, setIsNightMode] = useState(false)
+  
   const beginTimeoutRef = useRef(null)
   const { playClick, playBegin, isMuted, toggleMute } = usePokedexSound()
+
+  const fireflies = useMemo(() => Array.from({ length: 25 }).map((_, i) => ({
+    id: i,
+    top: `${Math.random() * 100}%`,
+    left: `${Math.random() * 100}%`,
+    delay: `${Math.random() * 5}s`,
+    dur: `${10 + Math.random() * 15}s`
+  })), [])
 
   useEffect(() => {
     if (window.location.hash === '#footer-note') {
@@ -52,14 +62,37 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  function handleToggleNightMode() {
+    playClick()
+    setIsNightMode(prev => !prev)
+  }
+
   return (
-    <main className={`world ${hasStarted ? 'world--active' : ''}`}>
+    <main className={`world ${hasStarted ? 'world--active' : ''} ${isNightMode ? 'world--night' : ''}`}>
+      <div className="world-stars"></div>
+      {isNightMode && fireflies.map(ff => (
+        <div 
+          key={ff.id} 
+          className="firefly" 
+          style={{ 
+            top: ff.top, 
+            left: ff.left, 
+            animationDelay: ff.delay, 
+            '--drift-duration': ff.dur 
+          }} 
+        />
+      ))}
+
       {hasStarted ? (
         showWildEncounter ? (
           <WildEncounterIntro onComplete={() => setShowWildEncounter(false)} />
         ) : (
           <>
-            <PokedexHeader onReset={handleReset} />
+            <PokedexHeader 
+              onReset={handleReset} 
+              isNightMode={isNightMode} 
+              onToggleNightMode={handleToggleNightMode} 
+            />
             <PortfolioMainSection />
           </>
         )
@@ -76,6 +109,18 @@ function App() {
             title={isMuted ? 'Sounds off' : 'Sounds on'}
           >
             {isMuted ? '🔇' : '🔊'}
+          </button>
+
+          <button
+            type="button"
+            className={`theme-toggle theme-toggle--intro ${isNightMode ? 'theme-toggle--night' : 'theme-toggle--day'}`}
+            onClick={handleToggleNightMode}
+            aria-label="Toggle Day/Night Mode"
+            title={isNightMode ? "Switch to Day Route" : "Switch to Night Route"}
+          >
+            <div className="theme-toggle-slider">
+              <div className="theme-toggle-icon"></div>
+            </div>
           </button>
 
           {isStarting ? <div className="start-transition-overlay" aria-hidden="true"></div> : null}

@@ -3379,3 +3379,153 @@ html {
   transition: opacity 600ms ease;
   pointer-events: none;
 }
+
+/* === Day/Night Theme Toggle === */
+.theme-toggle {
+  width: 52px;
+  height: 28px;
+  border-radius: 999px;
+  border: 2px solid #2f3740;
+  background: #f2f6fc;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+  transition: background-color 300ms ease, border-color 300ms ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle--intro {
+  position: absolute;
+  top: clamp(12px, 2vw, 20px);
+  right: calc(clamp(12px, 2vw, 20px) + 60px);
+  z-index: 10;
+}
+
+.theme-toggle--day {
+  background: #4ab5d1;
+  border-color: #3c8ea4;
+}
+
+.theme-toggle--night {
+  background: #242938;
+  border-color: #1a1e28;
+}
+
+.theme-toggle-slider {
+  width: 20px;
+  height: 20px;
+  background: #ffcc00;
+  border-radius: 50%;
+  position: absolute;
+  left: 3px;
+  transition: transform 300ms cubic-bezier(0.4, 0.0, 0.2, 1), background 300ms ease, box-shadow 300ms ease;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 6px #ffcc00;
+}
+
+.theme-toggle--night .theme-toggle-slider {
+  transform: translateX(23px);
+  background: #f4f6f0;
+  box-shadow: 0 0 6px #f4f6f0, inset -3px -1px 0 rgba(0,0,0,0.15);
+}
+
+.theme-toggle-icon {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+}
+
+.theme-toggle--night .theme-toggle-icon::before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(0,0,0,0.1);
+  border-radius: 50%;
+  top: 4px;
+  left: 4px;
+  box-shadow: 6px 3px 0 -1px rgba(0,0,0,0.1), 3px 8px 0 -1.5px rgba(0,0,0,0.1);
+}
+
+/* === Night Mode Effects === */
+
+.world--night.world--active {
+  background: 
+    radial-gradient(circle at 16% 0%, rgba(3, 10, 20, 0.5), transparent 48%),
+    radial-gradient(circle at 86% 12%, rgba(2, 30, 48, 0.4), transparent 38%),
+    #020610;
+}
+
+.world--night .intro-layout {
+  background:
+    linear-gradient(rgba(9, 23, 38, 0.1), rgba(9, 23, 38, 0.1)),
+    url('../Background-night.svg') center / cover no-repeat;
+}
+
+.world--night .footer-note p {
+  color: #ffffff;
+}
+
+.world-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 130px 80px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 160px 120px, #ffffff, rgba(0,0,0,0));
+  background-size: 200px 200px;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.world--night .world-stars {
+  opacity: 0.7;
+  animation: starsTwinkle 4s infinite alternate;
+}
+
+@keyframes starsTwinkle {
+  0% { opacity: 0.4; }
+  100% { opacity: 0.9; }
+}
+
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #cddc39;
+  border-radius: 50%;
+  box-shadow: 0 0 6px 2px #cddc39, 0 0 12px 4px #8bc34a;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 1s ease;
+}
+
+.world--night .firefly {
+  animation: 
+    fireflyGlow 3s ease-in-out infinite alternate, 
+    fireflyDrift var(--drift-duration, 15s) linear infinite;
+}
+
+@keyframes fireflyGlow {
+  0% { opacity: 0.2; transform: scale(0.8); }
+  100% { opacity: 0.9; transform: scale(1.2); }
+}
+
+@keyframes fireflyDrift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(20px, -30px); }
+  50% { transform: translate(-10px, -60px); }
+  75% { transform: translate(-30px, -20px); }
+  100% { transform: translate(0, 0); }
+}
