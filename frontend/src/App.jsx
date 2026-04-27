@@ -16,6 +16,7 @@ function App() {
   const [isNightMode, setIsNightMode] = useState(false)
   
   const beginTimeoutRef = useRef(null)
+  const bgmRef = useRef(null)
   const { playClick, playBegin, isMuted, toggleMute } = usePokedexSound()
 
   const fireflies = useMemo(() => Array.from({ length: 25 }).map((_, i) => ({
@@ -35,6 +36,10 @@ function App() {
   })), [])
 
   useEffect(() => {
+    bgmRef.current = new Audio('/littleroot.webm')
+    bgmRef.current.loop = true
+    bgmRef.current.volume = 0.15
+
     if (window.location.hash === '#footer-note') {
       window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
     }
@@ -43,8 +48,41 @@ function App() {
       if (beginTimeoutRef.current) {
         clearTimeout(beginTimeoutRef.current)
       }
+      if (bgmRef.current) {
+        bgmRef.current.pause()
+      }
     }
   }, [])
+
+  useEffect(() => {
+    if (bgmRef.current) {
+      bgmRef.current.muted = isMuted
+    }
+  }, [isMuted])
+
+  useEffect(() => {
+    if (bgmRef.current) {
+      if (!hasStarted && !isStarting) {
+        bgmRef.current.play().catch(e => console.warn('BGM autoplay blocked', e))
+      } else {
+        bgmRef.current.pause()
+      }
+    }
+  }, [hasStarted, isStarting])
+
+  useEffect(() => {
+    const handleInteraction = () => {
+      if (bgmRef.current && !hasStarted && !isStarting && !bgmRef.current.muted) {
+        bgmRef.current.play().catch(() => {})
+      }
+    }
+    window.addEventListener('click', handleInteraction, { once: true })
+    window.addEventListener('keydown', handleInteraction, { once: true })
+    return () => {
+      window.removeEventListener('click', handleInteraction)
+      window.removeEventListener('keydown', handleInteraction)
+    }
+  }, [hasStarted, isStarting])
 
   function handleBegin() {
     if (isStarting || hasStarted) {
