@@ -19,3 +19,26 @@ body {
 a {
   color: inherit;
 }
+
+.dancing-pokemon-container {
+  position: fixed;
+  bottom: clamp(10px, 2vw, 20px);
+  width: 100%;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 clamp(10px, 5vw, 60px);
+  pointer-events: none;
+  z-index: 50;
+}
+
+.dancer {
+  width: clamp(60px, 12vw, 120px);
+  image-rendering: pixelated;
+  opacity: 0.85;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+}
+
+.dancer-right {
+  transform: scaleX(-1);
+}

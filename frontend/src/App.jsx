@@ -6,6 +6,7 @@ import PokedexHeroSection from './sections/PokedexHeroSection'
 import PortfolioMainSection from './sections/PortfolioMainSection'
 import WildEncounterIntro from './components/WildEncounterIntro'
 import usePokedexSound from './hooks/usePokedexSound'
+import littlerootBgm from './assets/littleroot.webm'
 
 const START_EFFECT_DURATION_MS = 760
 
@@ -36,7 +37,7 @@ function App() {
   })), [])
 
   useEffect(() => {
-    bgmRef.current = new Audio('/littleroot.webm')
+    bgmRef.current = new Audio(littlerootBgm)
     bgmRef.current.loop = true
     bgmRef.current.volume = 0.15
 
@@ -60,10 +61,18 @@ function App() {
     }
   }, [isMuted])
 
+  const appStateRef = useRef({ hasStarted: false, isStarting: false });
+  appStateRef.current = { hasStarted, isStarting };
+
   useEffect(() => {
     if (bgmRef.current) {
       if (!hasStarted && !isStarting) {
-        bgmRef.current.play().catch(e => console.warn('BGM autoplay blocked', e))
+        const playPromise = bgmRef.current.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(e => {
+            if (e.name !== 'AbortError') console.warn('BGM autoplay blocked', e);
+          });
+        }
       } else {
         bgmRef.current.pause()
       }
@@ -72,17 +81,21 @@ function App() {
 
   useEffect(() => {
     const handleInteraction = () => {
-      if (bgmRef.current && !hasStarted && !isStarting && !bgmRef.current.muted) {
-        bgmRef.current.play().catch(() => {})
+      const { hasStarted, isStarting } = appStateRef.current;
+      if (bgmRef.current && bgmRef.current.paused && !hasStarted && !isStarting) {
+        const playPromise = bgmRef.current.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {});
+        }
       }
     }
-    window.addEventListener('click', handleInteraction, { once: true })
-    window.addEventListener('keydown', handleInteraction, { once: true })
+    window.addEventListener('click', handleInteraction)
+    window.addEventListener('keydown', handleInteraction)
     return () => {
       window.removeEventListener('click', handleInteraction)
       window.removeEventListener('keydown', handleInteraction)
     }
-  }, [hasStarted, isStarting])
+  }, [])
 
   function handleBegin() {
     if (isStarting || hasStarted) {
@@ -161,6 +174,19 @@ function App() {
         )
       ) : (
         <div className={`intro-layout ${isStarting ? 'intro-layout--transitioning' : ''}`}>
+          <div className="dancing-pokemon-container" aria-hidden="true">
+            {isNightMode ? (
+              <>
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/35.gif" alt="Clefairy" className="dancer dancer-left" />
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/302.gif" alt="Sableye" className="dancer dancer-right" />
+              </>
+            ) : (
+              <>
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/272.gif" alt="Ludicolo" className="dancer dancer-left" />
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/182.gif" alt="Bellossom" className="dancer dancer-right" />
+              </>
+            )}
+          </div>
           <PokedexHeroSection onBegin={handleBegin} isStarting={isStarting} onButtonClick={playClick} />
           <FooterSection />
 
