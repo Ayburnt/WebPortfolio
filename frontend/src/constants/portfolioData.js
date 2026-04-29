@@ -10,6 +10,7 @@ import eventmanagementImg from '../assets/projects/Event.png'
 import cloudBadgeImg from '../assets/badges/cloud-badge.png'
 import cyberBadgeImg from '../assets/badges/cyber-badge.png'
 import networkBadgeImg from '../assets/badges/network-badge.png'
+import chatGptBadgeImg from '../assets/badges/ChatGPT-badge.png'
 import resumePdf from '../assets/cv/MarkIvanbern_CV.pdf'
 
 export const POKEDEX_PROFILE = {
@@ -89,7 +90,21 @@ export const EXPERIENCE_ENTRIES = [
 export const CERTIFICATION_ENTRIES = [
   {
     id: 'C01',
-    name: 'AWS Essential: A Complete Beginner’s Guide',
+    name: 'ThatGPT Unleashed: Smart Prompting for Smarter Work',
+    issuer: 'DICT',
+    issued: '2026',
+    skills: ['Prompt Engineering', 'AI Productivity', 'Generative AI'],
+    verifyUrl: 'https://drive.google.com/file/d/1mFf_6XRtKStp32xkLGXHmJDfmz1rMcSC/view?usp=drive_link',
+    badge: {
+      color: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)',
+      glow: 'rgba(56, 239, 125, 0.6)',
+      badgeName: 'ThatGPT Badge',
+      image: chatGptBadgeImg
+    }
+  },
+  {
+    id: 'C02',
+    name: 'AWS Essential: A Complete Beginner\u2019s Guide',
     issuer: 'Udemy',
     issued: 'Dec 2025',
     skills: ['Cloud Fundamentals', 'AWS Core Services', 'Security Basics'],
@@ -102,8 +117,8 @@ export const CERTIFICATION_ENTRIES = [
     }
   },
   {
-    id: 'C02',
-    name: 'introduction to Cybersecurity',
+    id: 'C03',
+    name: 'Introduction to Cybersecurity',
     issuer: 'Cisco',
     issued: '2024',
     skills: ['Cybersecurity Fundamentals', 'Network Security', 'Incident Response'],
@@ -116,7 +131,7 @@ export const CERTIFICATION_ENTRIES = [
     }
   },
   {
-    id: 'C03',
+    id: 'C04',
     name: 'Networking Basics',
     issuer: 'Cisco',
     issued: '2024',
@@ -131,7 +146,7 @@ export const CERTIFICATION_ENTRIES = [
   },
 ]
 
-export const EMPTY_BADGE_SLOTS = 5
+export const EMPTY_BADGE_SLOTS = 4
 
 export const PROJECT_ENTRIES = [
   {
