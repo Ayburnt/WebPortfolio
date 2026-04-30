@@ -214,7 +214,40 @@ export const PROJECT_ENTRIES = [
     codeUrl: null,
     accent: 'mint',
     image: eventmanagementImg,
-  }
+  },
+  {
+    id: '007',
+    title: 'Garage Opener App',
+    category: 'Mobile Application',
+    description: 'The Garage Opener App is a school project built using React Native that demonstrates the integration of mobile development with Internet of Things (IoT) technology. The app allows users to remotely open and close a garage door through their smartphone, providing a convenient and modern solution for home automation.',
+    stack: ['Typescript', 'React Native', 'Expo Go'],
+    liveUrl: null,
+    codeUrl: 'https://github.com/Ayburnt/GarageApp',
+    accent: 'coral',
+    image: null,
+  },
+  {
+    id: '008',
+    title: 'Sari-sari Web Development',
+    category: 'Web Application',
+    description: 'Sari-Sari Web is a collaborative web-based platform that serves as a centralized landing page for users looking to explore or request different types of web projects. Inspired by the idea of a “sari-sari” store offering a variety of options, the platform allows users to easily navigate through available services and project ideas in one place.',
+    stack: ['React', 'Tailwind'],
+    liveUrl: 'https://web.sari-sari.com/',
+    codeUrl: null,
+    accent: 'aqua',
+    image: null,
+  },
+  {
+    id: '009',
+    title: 'Laro, Ano Tara?',
+    category: 'Web Application',
+    description: 'Laro, Ano Tara? is a collaborative web application project designed to bring entertainment through classic Filipino fun games in a digital format. The platform allows 2–4 players to join and play together, recreating the excitement and social interaction of traditional group games.',
+    stack: ['NextJs', 'Tailwind', 'PostgreSQL', 'FastAPI'],
+    liveUrl: 'https://laro-ano-tara.vercel.app/',
+    codeUrl: null,
+    accent: 'aqua',
+    image: null,
+  },
 ]
 
 export const CONTACT_AVAILABILITY = 'Available for remote opportunities worldwide'
