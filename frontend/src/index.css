@@ -42,3 +42,64 @@ a {
 .dancer-right {
   transform: scaleX(-1);
 }
+
+/* Fly Animation Styles */
+.interactive-fly {
+  position: absolute;
+  bottom: -20px;
+  right: 20px;
+  cursor: pointer;
+  z-index: 100;
+  transition: transform 0.2s ease;
+  animation: flyHover 3s ease-in-out infinite;
+}
+
+.interactive-fly:hover {
+  transform: scale(1.1) rotate(5deg);
+  filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.8));
+}
+
+.interactive-fly:active {
+  transform: scale(0.95);
+}
+
+.fly-idle {
+  color: #4a5568;
+  filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5));
+  transition: color 0.3s ease;
+}
+
+.interactive-fly:hover .fly-idle {
+  color: #fbd38d;
+}
+
+.fly-active {
+  width: 140px;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 15px 30px rgba(0,0,0,0.6));
+}
+
+.is-flying {
+  animation: flyAway 2.5s cubic-bezier(0.5, 0, 0.2, 1) forwards !important;
+  pointer-events: none;
+}
+
+@keyframes flyHover {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes flyAway {
+  0% {
+    transform: scale(1) translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  20% {
+    transform: scale(1.4) translate(-30px, -30px) rotate(-15deg);
+  }
+  100% {
+    transform: scale(3) translate(-80vw, -120vh) rotate(-35deg);
+    opacity: 0;
+  }
+}

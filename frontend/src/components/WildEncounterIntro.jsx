@@ -95,17 +95,7 @@ export default function WildEncounterIntro({ onComplete, isNightMode }) {
         {/* Vignette for focus */}
         <div className="encounter-vignette" />
 
-        {/* Ambient Particles */}
-        <div className="encounter-particles">
-          {[...Array(20)].map((_, i) => (
-            <div key={i} className="particle" style={{ 
-              '--p-x': `${Math.random() * 100}%`,
-              '--p-y': `${Math.random() * 100}%`,
-              '--p-delay': `${Math.random() * 5}s`,
-              '--p-duration': `${3 + Math.random() * 4}s`
-            }} />
-          ))}
-        </div>
+
 
         {/* Enemy Sprite (Mark) */}
         <div className="encounter-sprite-wrapper">
