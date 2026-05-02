@@ -448,6 +448,11 @@
   cursor: grabbing;
 }
 
+.pc-slot--touch-dragging {
+  opacity: 0.5;
+  transform: scale(0.9);
+}
+
 /* Withdraw & Release Buttons */
 .pc-btn-withdraw {
   background: var(--pc-accent-red);

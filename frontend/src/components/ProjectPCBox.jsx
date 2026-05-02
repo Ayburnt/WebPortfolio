@@ -46,6 +46,11 @@ function ProjectPCBox({ projects, onWithdraw }) {
   const [releaseMessage, setReleaseMessage] = useState('');
   const [releasingSlot, setReleasingSlot] = useState(null); // { boxIndex, slotIndex }
 
+  // Touch Drag State
+  const [touchDraggedInfo, setTouchDraggedInfo] = useState(null);
+  const [touchPos, setTouchPos] = useState({ x: 0, y: 0 });
+  const [isTouchMoving, setIsTouchMoving] = useState(false);
+
   // Assets Mapping
   const boxAssets = [
     { bg: box1Bg, header: box1Header, name: 'BOX 1' },
@@ -261,6 +266,104 @@ function ProjectPCBox({ projects, onWithdraw }) {
     setDropTargetIndex(null);
   };
 
+  // Touch Handlers for Mobile Drag and Drop
+  const handleTouchStart = (e, slotIndex) => {
+    const project = boxes[currentBox][slotIndex];
+    if (!project) return;
+
+    // Prevent default to stop scrolling while dragging
+    // e.preventDefault(); // Might interfere with clicks, handled in touchMove
+
+    setTouchDraggedInfo({ boxIndex: currentBox, slotIndex, project });
+    setTouchPos({ x: e.touches[0].clientX, y: e.touches[0].clientY });
+    setIsTouchMoving(false);
+  };
+
+  const handleTouchMove = (e) => {
+    if (!touchDraggedInfo) return;
+
+    if (e.cancelable) e.preventDefault(); // Stop scrolling
+    setIsTouchMoving(true);
+    const x = e.touches[0].clientX;
+    const y = e.touches[0].clientY;
+    setTouchPos({ x, y });
+
+    // Check if hovering over navigation buttons
+    const element = document.elementFromPoint(x, y);
+    if (element && element.classList.contains('pc-box-btn')) {
+      if (!boxSwitchTimerRef.current) {
+        const isNext = element.innerText === '>';
+        boxSwitchTimerRef.current = setTimeout(() => {
+          if (isNext) handleNextBox();
+          else handlePrevBox();
+        }, 800);
+      }
+    } else {
+      if (boxSwitchTimerRef.current) {
+        clearTimeout(boxSwitchTimerRef.current);
+        boxSwitchTimerRef.current = null;
+      }
+    }
+
+    // Update drop target highlight
+    const slotElement = element?.closest('.pc-slot');
+    if (slotElement) {
+      const allSlots = Array.from(document.querySelectorAll('.pc-slot'));
+      const targetIndex = allSlots.indexOf(slotElement);
+      if (targetIndex !== -1 && targetIndex < BOX_SIZE) {
+        setDropTargetIndex(targetIndex);
+      }
+    } else {
+      setDropTargetIndex(null);
+    }
+  };
+
+  const handleTouchEnd = (e) => {
+    if (!touchDraggedInfo) return;
+
+    if (boxSwitchTimerRef.current) {
+      clearTimeout(boxSwitchTimerRef.current);
+      boxSwitchTimerRef.current = null;
+    }
+
+    if (!isTouchMoving) {
+      // Just a tap: select the project
+      handleSelect(touchDraggedInfo.project);
+      setTouchDraggedInfo(null);
+      return;
+    }
+
+    const x = touchPos.x;
+    const y = touchPos.y;
+    const element = document.elementFromPoint(x, y);
+
+    // Drop on slot
+    const slotElement = element?.closest('.pc-slot');
+    if (slotElement) {
+      const allSlots = Array.from(document.querySelectorAll('.pc-slot'));
+      const targetIndex = allSlots.indexOf(slotElement);
+      if (targetIndex !== -1 && targetIndex < BOX_SIZE) {
+        // Use the common draggedInfo logic
+        setDraggedInfo({ boxIndex: touchDraggedInfo.boxIndex, slotIndex: touchDraggedInfo.slotIndex });
+        handleDrop(e, targetIndex);
+      }
+    } 
+    // Drop on navigation buttons
+    else if (element && (element.classList.contains('pc-box-btn') || element.classList.contains('pc-box-name'))) {
+      const isNext = element.innerText === '>' || element.classList.contains('pc-box-name');
+      const targetBoxIndex = isNext 
+        ? (currentBox + 1) % boxes.length 
+        : (currentBox - 1 + boxes.length) % boxes.length;
+      
+      setDraggedInfo({ boxIndex: touchDraggedInfo.boxIndex, slotIndex: touchDraggedInfo.slotIndex });
+      handleMoveToBox(targetBoxIndex);
+    }
+
+    setTouchDraggedInfo(null);
+    setIsTouchMoving(false);
+    setDropTargetIndex(null);
+  };
+
   const currentSlots = boxes[currentBox];
   const activeBoxAsset = boxAssets[currentBox] || boxAssets[0];
 
@@ -372,11 +475,13 @@ function ProjectPCBox({ projects, onWithdraw }) {
               backgroundSize: 'cover',
               backgroundPosition: 'center'
             }}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
           >
             {currentSlots.map((project, index) => (
               <div
                 key={project ? project.id : `empty-${currentBox}-${index}`}
-                className={`pc-slot ${!project ? 'pc-slot--empty' : ''} ${selectedProject?.id === project?.id ? 'pc-slot--active' : ''} ${dropTargetIndex === index ? 'pc-slot--drop-target' : ''} ${releasingSlot?.boxIndex === currentBox && releasingSlot?.slotIndex === index ? 'pc-slot--releasing' : ''}`}
+                className={`pc-slot ${!project ? 'pc-slot--empty' : ''} ${selectedProject?.id === project?.id ? 'pc-slot--active' : ''} ${dropTargetIndex === index ? 'pc-slot--drop-target' : ''} ${releasingSlot?.boxIndex === currentBox && releasingSlot?.slotIndex === index ? 'pc-slot--releasing' : ''} ${touchDraggedInfo?.slotIndex === index && touchDraggedInfo?.boxIndex === currentBox ? 'pc-slot--touch-dragging' : ''}`}
                 onClick={() => handleSelect(project)}
                 onMouseEnter={() => project && setHoveredProject(project)}
                 onMouseLeave={() => setHoveredProject(null)}
@@ -387,6 +492,7 @@ function ProjectPCBox({ projects, onWithdraw }) {
                 onDragLeave={handleDragLeave}
                 onDrop={(e) => handleDrop(e, index)}
                 onDragEnd={handleDragEnd}
+                onTouchStart={(e) => handleTouchStart(e, index)}
               >
                 {project ? (
                   project.image ? (
@@ -402,6 +508,36 @@ function ProjectPCBox({ projects, onWithdraw }) {
               </div>
             ))}
           </div>
+
+          {/* Touch Drag Ghost Icon */}
+          {touchDraggedInfo && isTouchMoving && (
+            <div 
+              className="pc-touch-ghost"
+              style={{ 
+                position: 'fixed',
+                left: touchPos.x,
+                top: touchPos.y,
+                transform: 'translate(-50%, -50%)',
+                pointerEvents: 'none',
+                zIndex: 1000,
+                width: '60px',
+                height: '60px',
+                background: 'rgba(255, 255, 255, 0.8)',
+                border: '2px solid var(--pc-blue)',
+                borderRadius: '4px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                boxShadow: '0 5px 15px rgba(0,0,0,0.3)'
+              }}
+            >
+              {touchDraggedInfo.project.image ? (
+                <img src={touchDraggedInfo.project.image} alt="" style={{ width: '80%', height: '80%', objectFit: 'contain' }} />
+              ) : (
+                <span className="pc-project-initial">{touchDraggedInfo.project.title.charAt(0)}</span>
+              )}
+            </div>
+          )}
 
           {/* Right Side: Details Panel */}
           <div className={`pc-details-panel ${isSwitching ? 'pc-details-switching' : ''}`}>
