@@ -2,15 +2,33 @@ import React, { useState, useEffect } from 'react';
 import '../assets/styles/projectPCBox.css';
 import usePokedexSound from '../hooks/usePokedexSound';
 
+// Import Box Assets
+import box1Bg from '../assets/mypc/Box1-Background.png';
+import box1Header from '../assets/mypc/Box1-Header.png';
+import box2Bg from '../assets/mypc/Box2-Background.png';
+import box2Header from '../assets/mypc/Box2-Header.png';
+
 const BOX_SIZE = 30; // 6x5 grid
+const NUM_BOXES = 2;
 
 function ProjectPCBox({ projects, onWithdraw }) {
-  const [slots, setSlots] = useState(() => {
-    return Array.from({ length: BOX_SIZE }, (_, i) => projects[i] || null);
+  const [currentBox, setCurrentBox] = useState(0);
+  const [boxes, setBoxes] = useState(() => {
+    const initialBoxes = Array.from({ length: NUM_BOXES }, () => Array(BOX_SIZE).fill(null));
+    // Initial distribution of projects into boxes
+    projects.forEach((p, i) => {
+      const boxIdx = Math.floor(i / BOX_SIZE);
+      const slotIdx = i % BOX_SIZE;
+      if (boxIdx < NUM_BOXES) {
+        initialBoxes[boxIdx][slotIdx] = p;
+      }
+    });
+    return initialBoxes;
   });
-  const [selectedProject, setSelectedProject] = useState(slots[0] || null);
+
+  const [selectedProject, setSelectedProject] = useState(null);
   const [hoveredProject, setHoveredProject] = useState(null);
-  const [draggedIndex, setDraggedIndex] = useState(null);
+  const [draggedInfo, setDraggedInfo] = useState(null); // { boxIndex, slotIndex }
   const [dropTargetIndex, setDropTargetIndex] = useState(null);
   const { playClick, playCry } = usePokedexSound();
 
@@ -21,11 +39,18 @@ function ProjectPCBox({ projects, onWithdraw }) {
   const [hasBooted, setHasBooted] = useState(false);
   const [bootStep, setBootStep] = useState(0);
   const containerRef = React.useRef(null);
+  const boxSwitchTimerRef = React.useRef(null);
 
   // Release State
   const [showReleasePrompt, setShowReleasePrompt] = useState(false);
   const [releaseMessage, setReleaseMessage] = useState('');
-  const [releasingIndex, setReleasingIndex] = useState(null);
+  const [releasingSlot, setReleasingSlot] = useState(null); // { boxIndex, slotIndex }
+
+  // Assets Mapping
+  const boxAssets = [
+    { bg: box1Bg, header: box1Header, name: 'BOX 1' },
+    { bg: box2Bg, header: box2Header, name: 'BOX 2' },
+  ];
 
   // Boot-up Effect
   useEffect(() => {
@@ -56,6 +81,9 @@ function ProjectPCBox({ projects, onWithdraw }) {
       const timer4 = setTimeout(() => {
         setIsBooting(false);
         setHasBooted(true);
+        // Select first project in first box if exists
+        const firstProject = boxes[0].find(p => p !== null);
+        if (firstProject) setSelectedProject(firstProject);
       }, 2400);
 
       return () => {
@@ -65,7 +93,7 @@ function ProjectPCBox({ projects, onWithdraw }) {
         clearTimeout(timer4);
       };
     }
-  }, [isBooting]);
+  }, [isBooting, boxes]);
 
   // Release Handlers
   const handleReleaseClick = () => {
@@ -76,18 +104,29 @@ function ProjectPCBox({ projects, onWithdraw }) {
     setShowReleasePrompt(false);
     if (!selectedProject) return;
 
-    const indexToRelease = slots.findIndex(p => p && p.id === selectedProject.id);
-    if (indexToRelease !== -1) {
-      setReleasingIndex(indexToRelease);
-      // Play a sound if available, otherwise just rely on animation
+    let targetBoxIdx = -1;
+    let targetSlotIdx = -1;
+
+    boxes.forEach((box, bIdx) => {
+      const sIdx = box.findIndex(p => p && p.id === selectedProject.id);
+      if (sIdx !== -1) {
+        targetBoxIdx = bIdx;
+        targetSlotIdx = sIdx;
+      }
+    });
+
+    if (targetBoxIdx !== -1) {
+      setReleasingSlot({ boxIndex: targetBoxIdx, slotIndex: targetSlotIdx });
       
       setTimeout(() => {
         setReleaseMessage(`Bye-bye ${selectedProject.title}!`);
-        const newSlots = [...slots];
-        newSlots[indexToRelease] = null;
-        setSlots(newSlots);
+        const newBoxes = [...boxes];
+        newBoxes[targetBoxIdx] = [...newBoxes[targetBoxIdx]];
+        newBoxes[targetBoxIdx][targetSlotIdx] = null;
+        
+        setBoxes(newBoxes);
         setSelectedProject(null);
-        setReleasingIndex(null);
+        setReleasingSlot(null);
         
         setTimeout(() => setReleaseMessage(''), 3000);
       }, 1000);
@@ -98,6 +137,60 @@ function ProjectPCBox({ projects, onWithdraw }) {
     setShowReleasePrompt(false);
   };
 
+  // Box Navigation
+  const handleNextBox = () => {
+    try { if (playClick) playClick(); } catch (e) {}
+    setIsSwitching(true);
+    setTimeout(() => {
+      setCurrentBox((prev) => (prev + 1) % boxes.length);
+      setIsSwitching(false);
+    }, 150);
+  };
+
+  const handlePrevBox = () => {
+    try { if (playClick) playClick(); } catch (e) {}
+    setIsSwitching(true);
+    setTimeout(() => {
+      setCurrentBox((prev) => (prev - 1 + boxes.length) % boxes.length);
+      setIsSwitching(false);
+    }, 150);
+  };
+
+  // Move Project to another Box
+  const handleMoveToBox = (targetBoxIndex) => {
+    if (!draggedInfo) return;
+    
+    const { boxIndex: sourceBoxIndex, slotIndex: sourceSlotIndex } = draggedInfo;
+    if (sourceBoxIndex === targetBoxIndex) return;
+
+    const newBoxes = [...boxes];
+    newBoxes[sourceBoxIndex] = [...newBoxes[sourceBoxIndex]];
+    newBoxes[targetBoxIndex] = [...newBoxes[targetBoxIndex]];
+
+    const project = newBoxes[sourceBoxIndex][sourceSlotIndex];
+    
+    // Find first empty slot in target box
+    const emptySlotIndex = newBoxes[targetBoxIndex].findIndex(slot => slot === null);
+    
+    if (emptySlotIndex !== -1) {
+      newBoxes[sourceBoxIndex][sourceSlotIndex] = null;
+      newBoxes[targetBoxIndex][emptySlotIndex] = project;
+      setBoxes(newBoxes);
+      try { if (playClick) playClick(); } catch (err) {}
+      
+      // Visual feedback: switch to the box the item was moved to
+      setIsSwitching(true);
+      setTimeout(() => {
+        setCurrentBox(targetBoxIndex);
+        setIsSwitching(false);
+      }, 150);
+    } else {
+      // Box is full - maybe show a status message instead of alert for better UX
+      console.log("Box is full!");
+    }
+    
+    setDraggedInfo(null);
+  };
 
   // Handle selection
   const handleSelect = (project) => {
@@ -116,21 +209,20 @@ function ProjectPCBox({ projects, onWithdraw }) {
   };
 
   // Drag and Drop Handlers
-  const handleDragStart = (e, index) => {
-    if (!slots[index]) {
+  const handleDragStart = (e, slotIndex) => {
+    if (!boxes[currentBox][slotIndex]) {
       e.preventDefault();
       return;
     }
-    setDraggedIndex(index);
-    // Use setTimeout so the dragged element itself doesn't become invisible immediately
+    setDraggedInfo({ boxIndex: currentBox, slotIndex });
     setTimeout(() => {
       e.target.classList.add('pc-slot-dragging');
     }, 0);
   };
 
   const handleDragOver = (e, index) => {
-    e.preventDefault(); // Necessary to allow dropping
-    if (draggedIndex === null || draggedIndex === index) return;
+    e.preventDefault();
+    if (!draggedInfo || (draggedInfo.boxIndex === currentBox && draggedInfo.slotIndex === index)) return;
     setDropTargetIndex(index);
   };
 
@@ -140,29 +232,37 @@ function ProjectPCBox({ projects, onWithdraw }) {
 
   const handleDrop = (e, index) => {
     e.preventDefault();
-    if (draggedIndex === null || draggedIndex === index) {
+    if (!draggedInfo) return;
+
+    if (draggedInfo.boxIndex === currentBox && draggedInfo.slotIndex === index) {
       setDropTargetIndex(null);
       return;
     }
 
     try { if (playClick) playClick(); } catch (err) {}
 
-    const newSlots = [...slots];
-    // Swap the items
-    const temp = newSlots[draggedIndex];
-    newSlots[draggedIndex] = newSlots[index];
-    newSlots[index] = temp;
+    const newBoxes = [...boxes];
+    newBoxes[draggedInfo.boxIndex] = [...newBoxes[draggedInfo.boxIndex]];
+    newBoxes[currentBox] = [...newBoxes[currentBox]];
 
-    setSlots(newSlots);
-    setDraggedIndex(null);
+    // Swap items between boxes/slots
+    const temp = newBoxes[draggedInfo.boxIndex][draggedInfo.slotIndex];
+    newBoxes[draggedInfo.boxIndex][draggedInfo.slotIndex] = newBoxes[currentBox][index];
+    newBoxes[currentBox][index] = temp;
+
+    setBoxes(newBoxes);
+    setDraggedInfo(null);
     setDropTargetIndex(null);
   };
 
   const handleDragEnd = (e) => {
     e.target.classList.remove('pc-slot-dragging');
-    setDraggedIndex(null);
+    setDraggedInfo(null);
     setDropTargetIndex(null);
   };
+
+  const currentSlots = boxes[currentBox];
+  const activeBoxAsset = boxAssets[currentBox] || boxAssets[0];
 
   return (
     <div className="pc-storage-container" ref={containerRef}>
@@ -193,21 +293,90 @@ function ProjectPCBox({ projects, onWithdraw }) {
           )}
 
           {/* Header */}
-          <div className="pc-header">
-            <h2>MARK'S PC: PROJECTS</h2>
+          <div 
+            className="pc-header" 
+            style={{ 
+              backgroundImage: `url(${activeBoxAsset.header})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center'
+            }}
+          >
+            <h2>PROJECTS</h2>
             <div className="pc-box-nav">
-              <button className="pc-box-btn">{'<'}</button>
-              <span>BOX 1</span>
-              <button className="pc-box-btn">{'>'}</button>
+              <button 
+                className="pc-box-btn" 
+                onClick={handlePrevBox}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  if (!boxSwitchTimerRef.current && draggedInfo) {
+                    boxSwitchTimerRef.current = setTimeout(handlePrevBox, 800);
+                  }
+                }}
+                onDragLeave={() => {
+                  if (boxSwitchTimerRef.current) {
+                    clearTimeout(boxSwitchTimerRef.current);
+                    boxSwitchTimerRef.current = null;
+                  }
+                }}
+                onDrop={() => {
+                  if (boxSwitchTimerRef.current) {
+                    clearTimeout(boxSwitchTimerRef.current);
+                    boxSwitchTimerRef.current = null;
+                  }
+                  handleMoveToBox((currentBox - 1 + boxes.length) % boxes.length);
+                }}
+              >
+                {'<'}
+              </button>
+              <span 
+                className="pc-box-name"
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={() => handleMoveToBox((currentBox + 1) % boxes.length)}
+                style={{ cursor: draggedInfo ? 'copy' : 'default' }}
+              >
+                {activeBoxAsset.name}
+              </span>
+              <button 
+                className="pc-box-btn" 
+                onClick={handleNextBox}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  if (!boxSwitchTimerRef.current && draggedInfo) {
+                    boxSwitchTimerRef.current = setTimeout(handleNextBox, 800);
+                  }
+                }}
+                onDragLeave={() => {
+                  if (boxSwitchTimerRef.current) {
+                    clearTimeout(boxSwitchTimerRef.current);
+                    boxSwitchTimerRef.current = null;
+                  }
+                }}
+                onDrop={() => {
+                  if (boxSwitchTimerRef.current) {
+                    clearTimeout(boxSwitchTimerRef.current);
+                    boxSwitchTimerRef.current = null;
+                  }
+                  handleMoveToBox((currentBox + 1) % boxes.length);
+                }}
+              >
+                {'>'}
+              </button>
             </div>
           </div>
 
           {/* Left Side: Storage Grid */}
-          <div className="pc-storage-grid">
-            {slots.map((project, index) => (
+          <div 
+            className={`pc-storage-grid ${isSwitching ? 'box-switching' : ''}`}
+            style={{ 
+              backgroundImage: `url(${activeBoxAsset.bg})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center'
+            }}
+          >
+            {currentSlots.map((project, index) => (
               <div
-                key={project ? project.id : `empty-${index}`}
-                className={`pc-slot ${!project ? 'pc-slot--empty' : ''} ${selectedProject?.id === project?.id ? 'pc-slot--active' : ''} ${dropTargetIndex === index ? 'pc-slot--drop-target' : ''} ${releasingIndex === index ? 'pc-slot--releasing' : ''}`}
+                key={project ? project.id : `empty-${currentBox}-${index}`}
+                className={`pc-slot ${!project ? 'pc-slot--empty' : ''} ${selectedProject?.id === project?.id ? 'pc-slot--active' : ''} ${dropTargetIndex === index ? 'pc-slot--drop-target' : ''} ${releasingSlot?.boxIndex === currentBox && releasingSlot?.slotIndex === index ? 'pc-slot--releasing' : ''}`}
                 onClick={() => handleSelect(project)}
                 onMouseEnter={() => project && setHoveredProject(project)}
                 onMouseLeave={() => setHoveredProject(null)}
