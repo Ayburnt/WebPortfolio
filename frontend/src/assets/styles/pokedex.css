@@ -1003,7 +1003,7 @@ html {
 }
 
 .pokeball-throw--shaking .pokeball-throw-core {
-  animation: pokeballCoreBlink 2000ms ease-in-out both;
+  /* Animation removed to stop blinking */
 }
 
 .pokeball-throw--returning {
@@ -1121,24 +1121,6 @@ html {
   }
 }
 
-@keyframes pokeballCoreBlink {
-
-  0%,
-  22%,
-  45%,
-  70%,
-  100% {
-    background: #f2f4f7;
-    box-shadow: none;
-  }
-
-  14%,
-  38%,
-  62% {
-    background: #fff6bf;
-    box-shadow: 0 0 0 4px rgba(255, 244, 173, 0.24), 0 0 14px rgba(255, 228, 120, 0.6);
-  }
-}
 
 @keyframes pokeballArtOpenFlash {
   0% {

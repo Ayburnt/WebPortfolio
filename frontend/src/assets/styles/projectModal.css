@@ -271,12 +271,7 @@
 .pdex-cursor {
   display: inline-block;
   margin-left: 8px;
-  animation: pdexBlink 1s step-end infinite;
-}
-
-@keyframes pdexBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+  /* Animation removed to stop blinking */
 }
 
 .pdex-actions {

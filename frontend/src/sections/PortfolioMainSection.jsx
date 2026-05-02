@@ -8,6 +8,7 @@ import pokeballShake03 from '../assets/pokeball-shake-03.png'
 import vfxCaptureBurstRing from '../assets/vfx-capture-burst-ring.png'
 import vfxImpactSmokePoof from '../assets/vfx-impact-smoke-poof.png'
 import vfxThrowSpeedLines from '../assets/vfx-throw-speed-lines.png'
+import ProjectPCBox from '../components/ProjectPCBox'
 import ContactSection from './ContactSection'
 import ProjectPokedexModal from '../components/ProjectPokedexModal'
 import SaveGameDialog from '../components/SaveGameDialog'
@@ -556,56 +557,10 @@ function PortfolioMainSection() {
       <section ref={projectsRef} className={`projects-shell reveal-block ${projectsVisible ? 'reveal-block--visible' : ''}`} id="projects" aria-labelledby="projects-title">
         <header className="projects-intro">
           <h2 id="projects-title">Captured Projects</h2>
-          <p>Portfolio Entries</p>
+          <p>Projects (PC Storage System)</p>
         </header>
 
-        <div className="projects-grid" aria-label="Captured projects list">
-          {PROJECT_ENTRIES.map((project) => (
-            <article
-              key={`${project.id}-${project.title}`}
-              className={`project-card project-card--${project.accent}`}
-              aria-label={`${project.title} project`}
-              onClick={() => setSelectedProject(project)}
-              style={{ cursor: 'pointer' }}
-            >
-              <span className="project-card-dot" aria-hidden="true"></span>
-
-              {project.image && (
-                <div className="project-card-image">
-                  <img
-                    src={project.image}
-                    alt={`${project.title} preview`}
-                    className="project-card-img"
-                    loading="lazy"
-                    draggable="false"
-                  />
-                </div>
-              )}
-
-              <div className="project-card-head">
-                <p className="project-index">#{project.id}</p>
-
-                <div className="project-head-copy">
-                  <h3>{project.title}</h3>
-                  <p className="project-category">{project.category}</p>
-                </div>
-              </div>
-
-              <p className="project-summary">{project.description}</p>
-
-              <ul className="project-stack" aria-label={`${project.title} technologies`}>
-                {project.stack.map((technology) => (
-                  <li key={`${project.id}-${technology}`}>{technology}</li>
-                ))}
-              </ul>
-
-              <div className="project-actions" onClick={(e) => e.stopPropagation()}>
-                {renderProjectAction(project.liveUrl, 'View', true)}
-                {renderProjectAction(project.codeUrl, 'Code', false)}
-              </div>
-            </article>
-          ))}
-        </div>
+        <ProjectPCBox projects={PROJECT_ENTRIES} onWithdraw={setSelectedProject} />
       </section>
 
       <div ref={contactRef} className={`reveal-block ${contactVisible ? 'reveal-block--visible' : ''}`}>
