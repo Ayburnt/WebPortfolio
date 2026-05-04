@@ -72,6 +72,13 @@
   border-bottom: 2px solid #4b5563;
 }
 
+.pokenav-signal {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+}
+
 .pokenav-screen {
   flex: 1;
   background-color: #8be1ab;
@@ -140,7 +147,17 @@
 
 .pokenav-link-icon {
   margin-right: 10px;
-  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+}
+
+.pokenav-contact-icon {
+  width: 24px;
+  height: 24px;
 }
 
 .radio-display {
