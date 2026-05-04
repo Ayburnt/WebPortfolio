@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import usePokedexSound from '../hooks/usePokedexSound';
 import '../assets/styles/pokeNav.css';
 
@@ -13,6 +13,15 @@ const NAV_ITEMS = [
 function PokeNav({ isOpen, onClose }) {
   const [activeApp, setActiveApp] = useState('map'); // 'map', 'radio', 'phone'
   const { isMuted, toggleMute, playClick } = usePokedexSound();
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [isOpen]);
 
   const handleAppClick = (app) => {
     try { if (playClick) playClick(); } catch(e){}
@@ -32,6 +41,9 @@ function PokeNav({ isOpen, onClose }) {
         <div className="pokenav-screen-bezel">
           <div className="pokenav-header">
             <div className="pokenav-brand">PokéNav</div>
+            <div className="pokenav-time">
+              {currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            </div>
             <div className="pokenav-signal">📶 100%</div>
           </div>
           
