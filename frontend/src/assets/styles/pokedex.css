@@ -122,7 +122,7 @@ html {
 }
 
 .menu-toggle {
-  display: none;
+  display: flex;
   width: 44px;
   height: 44px;
   border: 2px solid #760000;

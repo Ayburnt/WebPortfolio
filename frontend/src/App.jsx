@@ -4,6 +4,7 @@ import PokedexHeader from './components/PokedexHeader'
 import FooterSection from './sections/FooterSection'
 import PokedexHeroSection from './sections/PokedexHeroSection'
 import PortfolioMainSection from './sections/PortfolioMainSection'
+import PokeNav from './components/PokeNav'
 import WildEncounterIntro from './components/WildEncounterIntro'
 import usePokedexSound from './hooks/usePokedexSound'
 import littlerootBgm from './assets/littleroot.webm'
@@ -14,6 +15,7 @@ function App() {
   const [hasStarted, setHasStarted] = useState(false)
   const [isStarting, setIsStarting] = useState(false)
   const [showWildEncounter, setShowWildEncounter] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isNightMode, setIsNightMode] = useState(false)
   
   const beginTimeoutRef = useRef(null)
@@ -168,7 +170,12 @@ function App() {
           <WildEncounterIntro onComplete={() => setShowWildEncounter(false)} isNightMode={isNightMode} />
         ) : (
           <>
-            <PokedexHeader onReset={handleReset} />
+            <PokedexHeader 
+              onReset={handleReset} 
+              isMenuOpen={isMenuOpen} 
+              toggleMenu={() => setIsMenuOpen(!isMenuOpen)} 
+            />
+            <PokeNav isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
             <PortfolioMainSection />
           </>
         )

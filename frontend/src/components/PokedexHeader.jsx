@@ -11,8 +11,7 @@ const NAV_ITEMS = [
 
 const MOBILE_BREAKPOINT_PX = 640
 
-function PokedexHeader({ onReset }) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+function PokedexHeader({ onReset, isMenuOpen, toggleMenu }) {
   const [isHeaderHidden, setIsHeaderHidden] = useState(false)
   const lastScrollYRef = useRef(0)
   const pendingScrollYRef = useRef(0)
@@ -21,14 +20,14 @@ function PokedexHeader({ onReset }) {
 
   useEffect(() => {
     function handleEscapeKey(event) {
-      if (event.key === 'Escape') {
-        setIsMenuOpen(false)
+      if (event.key === 'Escape' && isMenuOpen) {
+        toggleMenu()
       }
     }
 
     function handleResize() {
-      if (window.innerWidth > MOBILE_BREAKPOINT_PX) {
-        setIsMenuOpen(false)
+      if (window.innerWidth > 640 && isMenuOpen) {
+        toggleMenu()
       }
     }
 
@@ -39,7 +38,7 @@ function PokedexHeader({ onReset }) {
       window.removeEventListener('keydown', handleEscapeKey)
       window.removeEventListener('resize', handleResize)
     }
-  }, [])
+  }, [isMenuOpen, toggleMenu])
 
   useEffect(() => {
     lastScrollYRef.current = Math.max(window.scrollY, 0)
@@ -87,19 +86,7 @@ function PokedexHeader({ onReset }) {
     }
   }, [isMenuOpen])
 
-  function toggleMenu() {
-    const nextMenuOpen = !isMenuOpen
 
-    if (nextMenuOpen) {
-      setIsHeaderHidden(false)
-    }
-
-    setIsMenuOpen(nextMenuOpen)
-  }
-
-  function closeMenu() {
-    setIsMenuOpen(false)
-  }
 
   return (
     <header
@@ -136,24 +123,15 @@ function PokedexHeader({ onReset }) {
         aria-expanded={isMenuOpen}
         aria-controls="mobile-main-nav"
         aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-        onClick={toggleMenu}
+        onClick={() => {
+          setIsHeaderHidden(false)
+          toggleMenu()
+        }}
       >
         <span></span>
         <span></span>
         <span></span>
       </button>
-
-      <nav
-        id="mobile-main-nav"
-        className={`portfolio-nav ${isMenuOpen ? 'portfolio-nav--open' : ''}`}
-        aria-label="Main sections"
-      >
-        {NAV_ITEMS.map((item) => (
-          <a key={item.label} href={item.href} onClick={closeMenu}>
-            {item.label}
-          </a>
-        ))}
-      </nav>
     </header>
   )
 }

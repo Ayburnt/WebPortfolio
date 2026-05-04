@@ -1,0 +1,265 @@
+.pokenav-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pokenav-container.pokenav-open {
+  pointer-events: auto;
+}
+
+.pokenav-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pokenav-open .pokenav-overlay {
+  opacity: 1;
+}
+
+.pokenav-device {
+  position: relative;
+  width: 320px;
+  height: 100%;
+  background-color: #2b78a0;
+  border-left: 6px solid #1a4d69;
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 15px;
+}
+
+.pokenav-open .pokenav-device {
+  transform: translateX(0);
+}
+
+.pokenav-screen-bezel {
+  background-color: #d1d5db;
+  border-radius: 12px;
+  border: 4px solid #4b5563;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.pokenav-header {
+  background-color: #1f2937;
+  color: #10b981;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 0.9rem;
+  border-bottom: 2px solid #4b5563;
+}
+
+.pokenav-screen {
+  flex: 1;
+  background-color: #8be1ab;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.pokenav-screen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.05) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+.pokenav-app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  color: #1a4d69;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.pokenav-app h3 {
+  margin-top: 0;
+  border-bottom: 2px dashed #1a4d69;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.pokenav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pokenav-link {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: rgba(255, 255, 255, 0.3);
+  color: #1a4d69;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.pokenav-link:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+  border-color: #1a4d69;
+  transform: translateX(5px);
+}
+
+.pokenav-link-icon {
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+.radio-display {
+  background-color: #fff;
+  border: 2px solid #1a4d69;
+  border-radius: 4px;
+  padding: 15px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.radio-display p {
+  margin: 10px 0 0 0;
+  font-weight: bold;
+}
+
+.radio-wave {
+  height: 20px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #1a4d69,
+    #1a4d69 2px,
+    transparent 2px,
+    transparent 8px
+  );
+  opacity: 0.2;
+}
+
+.radio-wave.active {
+  opacity: 1;
+  animation: wave 1s linear infinite;
+}
+
+@keyframes wave {
+  0% { background-position: 0 0; }
+  100% { background-position: 24px 0; }
+}
+
+.pokenav-btn {
+  background-color: #1a4d69;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background-color 0.2s;
+}
+
+.pokenav-btn:hover {
+  background-color: #11364b;
+}
+
+.phone-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.call-btn {
+  background-color: #10b981;
+  color: white;
+}
+.call-btn:hover {
+  background-color: #059669;
+  border-color: #047857;
+  color: white;
+}
+
+.pokenav-controls {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+  padding-bottom: 10px;
+}
+
+.pokenav-app-btn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: #d1d5db;
+  border: 4px solid #4b5563;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #4b5563;
+  transition: all 0.1s;
+  color: #374151;
+}
+
+.pokenav-app-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #4b5563;
+}
+
+.pokenav-app-btn.active {
+  background-color: #ef4444;
+  color: white;
+  border-color: #7f1d1d;
+  box-shadow: 0 4px 0 #7f1d1d;
+}
+
+.pokenav-app-btn.active span {
+  color: white;
+}
+
+.pokenav-app-btn span {
+  font-size: 0.6rem;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .pokenav-device {
+    width: 280px;
+  }
+}
