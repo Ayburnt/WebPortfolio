@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import usePokedexSound from '../hooks/usePokedexSound';
+import usePokeRadio from '../hooks/usePokeRadio';
 import '../assets/styles/pokeNav.css';
 import {
   TrainerCardIcon,
@@ -23,7 +24,8 @@ const NAV_ITEMS = [
 
 function PokeNav({ isOpen, onClose }) {
   const [activeApp, setActiveApp] = useState('map'); // 'map', 'radio', 'phone'
-  const { isMuted, toggleMute, playClick } = usePokedexSound();
+  const { playClick } = usePokedexSound();
+  const radio = usePokeRadio();
   const [currentTime, setCurrentTime] = useState(new Date());
 
   useEffect(() => {
@@ -81,13 +83,44 @@ function PokeNav({ isOpen, onClose }) {
             {activeApp === 'radio' && (
               <div className="pokenav-app pokenav-radio">
                 <h3>Poké-Radio</h3>
+
+                {/* Track display */}
                 <div className="radio-display">
-                  <div className={`radio-wave ${!isMuted ? 'active' : ''}`}></div>
-                  <p>{!isMuted ? '▶ Playing: Littleroot Town' : '⏸ Radio is OFF'}</p>
+                  <div className={`radio-wave ${radio.isPlaying ? 'active' : ''}`}></div>
+                  <div className="radio-track-info">
+                    <span className="radio-track-num">
+                      {radio.trackIndex + 1} / {radio.totalTracks}
+                    </span>
+                    <span className={`radio-track-name ${radio.isPlaying ? 'playing' : ''}`}>{radio.trackName}</span>
+                  </div>
                 </div>
-                <button className="pokenav-btn" onClick={() => { try{if(playClick)playClick()}catch(e){} toggleMute(); }}>
-                  {isMuted ? 'TURN ON' : 'TURN OFF'}
-                </button>
+
+                {/* Controls */}
+                <div className="radio-controls">
+                  <button
+                    className="pokenav-btn radio-ctrl-btn"
+                    onClick={() => { try{if(playClick)playClick()}catch(e){} radio.prevTrack(); }}
+                    title="Previous track"
+                  >◀◀</button>
+
+                  <button
+                    className={`pokenav-btn radio-play-btn ${radio.isPlaying ? 'playing' : ''}`}
+                    onClick={() => { try{if(playClick)playClick()}catch(e){} radio.togglePlay(); }}
+                    title={radio.isPlaying ? 'Pause' : 'Play'}
+                  >
+                    {radio.isPlaying ? '⏸' : '▶'}
+                  </button>
+
+                  <button
+                    className="pokenav-btn radio-ctrl-btn"
+                    onClick={() => { try{if(playClick)playClick()}catch(e){} radio.nextTrack(); }}
+                    title="Next track"
+                  >▶▶</button>
+                </div>
+
+                <p className="radio-hint">
+                  {radio.isPlaying ? '♪ Now Playing' : 'Press ▶ to play'}
+                </p>
               </div>
             )}
 
