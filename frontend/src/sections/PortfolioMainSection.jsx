@@ -519,7 +519,7 @@ function PortfolioMainSection() {
 
       <section ref={certificationsRef} className={`certifications-shell reveal-block ${certificationsVisible ? 'reveal-block--visible' : ''}`} id="certifications" aria-labelledby="certifications-title">
         <header className="certifications-intro">
-          <h2 id="certifications-title">Certifications</h2>
+          <h2 id="certifications-title">Certification Badges</h2>
           <p>Verified Credentials</p>
         </header>
 

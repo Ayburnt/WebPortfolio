@@ -11,7 +11,7 @@ import cloudBadgeImg from '../assets/badges/cloud-badge.png'
 import cyberBadgeImg from '../assets/badges/cyber-badge.png'
 import networkBadgeImg from '../assets/badges/network-badge.png'
 import chatGptBadgeImg from '../assets/badges/ChatGPT-badge.png'
-import DigitalBadgeImg from '../assets/badges/digital-safety.png'
+import DigitalBadgeImg from '../assets/badges/Digital-safety.png'
 
 // resume
 import resumePdf from '../assets/cv/MarkIvanbern_CV.pdf'
