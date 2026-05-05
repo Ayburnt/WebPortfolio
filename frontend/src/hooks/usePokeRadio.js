@@ -40,6 +40,23 @@ export default function usePokeRadio() {
   const trackIdxRef = useRef(0);    // shadow ref for callbacks
   const isPlayingRef = useRef(false);
 
+  const audioContextRef = useRef(null);
+  const analyserRef = useRef(null);
+  const sourceRef = useRef(null);
+
+  /** Initialize Web Audio API components */
+  const initAudioContext = useCallback(() => {
+    if (audioContextRef.current) return;
+
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioContext();
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 64; // Low FFT size for simple bars (32 bins)
+    
+    analyserRef.current = analyser;
+    audioContextRef.current = ctx;
+  }, []);
+
   // Keep refs in sync with state
   useEffect(() => { trackIdxRef.current = trackIndex; }, [trackIndex]);
   useEffect(() => { isPlayingRef.current = isPlaying; }, [isPlaying]);
@@ -59,6 +76,21 @@ export default function usePokeRadio() {
     const audio = new Audio(track.src);
     audio.loop = true;
     audio.volume = 0.25;
+    audio.crossOrigin = 'anonymous'; // Avoid CORS issues with Web Audio API
+
+    // If AudioContext exists, connect this new element
+    if (audioContextRef.current && analyserRef.current) {
+      if (sourceRef.current) sourceRef.current.disconnect();
+      try {
+        const source = audioContextRef.current.createMediaElementSource(audio);
+        source.connect(analyserRef.current);
+        analyserRef.current.connect(audioContextRef.current.destination);
+        sourceRef.current = source;
+      } catch (e) {
+        console.warn('[PokeRadio] Audio connection failed:', e);
+      }
+    }
+
     audioRef.current = audio;
     return audio;
   }, []);
@@ -69,9 +101,15 @@ export default function usePokeRadio() {
 
     // First call: initialise with track 0
     if (!audio) {
+      initAudioContext();
       audio = loadTrack(trackIdxRef.current);
     }
     if (!audio) return;
+
+    // Resume context if suspended (browser requirement)
+    if (audioContextRef.current?.state === 'suspended') {
+      audioContextRef.current.resume();
+    }
 
     const promise = audio.play();
     if (promise !== undefined) {
@@ -144,5 +182,6 @@ export default function usePokeRadio() {
     togglePlay,
     nextTrack,
     prevTrack,
+    analyser: analyserRef.current,
   };
 }

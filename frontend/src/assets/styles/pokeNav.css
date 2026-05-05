@@ -190,38 +190,31 @@
   color: #1a4d69;
 }
 
-.radio-wave {
-  height: 20px;
+.radio-visualizer {
+  height: 40px;
   width: 100%;
-  background: repeating-linear-gradient(
-    90deg,
-    #1a4d69,
-    #1a4d69 2px,
-    transparent 2px,
-    transparent 8px
-  );
-  opacity: 0.2;
-  border-radius: 2px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 2px;
+  padding: 0 4px;
+  background: rgba(26, 77, 105, 0.05);
+  border-radius: 4px;
 }
 
-.radio-wave.active {
-  opacity: 1;
-  animation: wave 0.6s linear infinite, wave-pulse 1.5s ease-in-out infinite;
+.vis-bar {
+  flex: 1;
+  background: linear-gradient(to top, #1a4d69, #10b981);
+  min-height: 2px;
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px;
+  transition: height 0.05s ease;
+  box-shadow: 0 -1px 2px rgba(16, 185, 129, 0.3);
 }
 
 .radio-track-name.playing {
   animation: pulse-text 2s infinite;
   color: #059669;
-}
-
-@keyframes wave {
-  0%   { background-position: 0 0; }
-  100% { background-position: 24px 0; }
-}
-
-@keyframes wave-pulse {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(1.3); }
 }
 
 @keyframes pulse-text {
@@ -357,6 +350,117 @@
   font-size: 0.6rem;
   font-weight: bold;
   margin-top: 4px;
+}
+
+.pokenav-gps-box {
+  margin-top: 15px;
+  background-color: rgba(255, 255, 255, 0.4);
+  border: 2px solid #1a4d69;
+  border-radius: 4px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+  animation: gps-flicker 4s infinite ease-in-out;
+}
+
+@keyframes gps-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.9; }
+}
+
+.gps-label {
+  font-size: 0.6rem;
+  font-weight: bold;
+  color: #1a4d69;
+  opacity: 0.7;
+}
+
+.gps-value {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #1a4d69;
+  text-transform: uppercase;
+  font-family: 'Courier New', Courier, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pokenav-map-wrapper {
+  position: relative;
+  width: 100%;
+  border: 2px solid #1a4d69;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #4b8ba8;
+}
+
+.pokenav-map-image {
+  width: 100%;
+  display: block;
+  image-rendering: pixelated;
+  transition: transform 0.3s ease;
+}
+
+.pokenav-map-wrapper:hover .pokenav-map-image {
+  /* Subtle zoom effect maybe, or nothing */
+}
+
+.pokenav-map-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.pokenav-map-marker .marker-dot {
+  width: 12px;
+  height: 12px;
+  background-color: #ef4444;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+  animation: marker-bounce 2s infinite ease-in-out;
+}
+
+@keyframes marker-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.05); }
+}
+
+.pokenav-map-marker:hover .marker-dot {
+  transform: scale(1.3) !important;
+  background-color: #10b981;
+  animation: none;
+}
+
+.pokenav-map-marker .marker-label {
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #1a4d69;
+  font-size: 0.65rem;
+  font-weight: bold;
+  padding: 2px 5px;
+  border-radius: 4px;
+  margin-top: 4px;
+  border: 1px solid #1a4d69;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.pokenav-map-marker:hover .marker-label {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (max-width: 640px) {

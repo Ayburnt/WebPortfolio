@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import usePokedexSound from '../hooks/usePokedexSound';
 import usePokeRadio from '../hooks/usePokeRadio';
 import '../assets/styles/pokeNav.css';
+import HoennMapImg from '../assets/HoennMap.png';
 import {
   TrainerCardIcon,
   SkillDexIcon,
@@ -15,18 +16,54 @@ import {
 } from './PokeNavIcons';
 
 const NAV_ITEMS = [
-  { href: '#about',          label: 'Trainer Card', Icon: TrainerCardIcon },
-  { href: '#skills',         label: 'Skill Dex',    Icon: SkillDexIcon    },
-  { href: '#experience',     label: 'Journey',       Icon: JourneyIcon     },
-  { href: '#certifications', label: 'Badges',        Icon: BadgeIcon       },
-  { href: '#projects',       label: 'PC Box',        Icon: PCBoxIcon       },
+  { href: '#about',          label: 'Trainer Card', locationName: 'Littleroot Town', Icon: TrainerCardIcon, top: '75%', left: '20%' },
+  { href: '#skills',         label: 'Skill Dex',    locationName: 'Rustboro City',   Icon: SkillDexIcon,    top: '40%', left: '15%' },
+  { href: '#experience',     label: 'Journey',      locationName: 'Route 110',       Icon: JourneyIcon,     top: '50%', left: '50%' },
+  { href: '#certifications', label: 'Badges',       locationName: 'Lilycove City',   Icon: BadgeIcon,       top: '35%', left: '75%' },
+  { href: '#projects',       label: 'PC Box',       locationName: 'Mossdeep City',   Icon: PCBoxIcon,       top: '40%', left: '85%' },
 ];
+
+const RadioVisualizer = ({ analyser, isPlaying }) => {
+  const [data, setData] = useState(new Uint8Array(16).fill(0));
+  const requestRef = useRef();
+
+  useEffect(() => {
+    if (!analyser || !isPlaying) {
+      setData(new Uint8Array(16).fill(0));
+      return;
+    }
+
+    const buffer = new Uint8Array(analyser.frequencyBinCount);
+    const update = () => {
+      analyser.getByteFrequencyData(buffer);
+      // Take first 16 bins for visual
+      setData(new Uint8Array(buffer.slice(0, 16)));
+      requestRef.current = requestAnimationFrame(update);
+    };
+
+    requestRef.current = requestAnimationFrame(update);
+    return () => cancelAnimationFrame(requestRef.current);
+  }, [analyser, isPlaying]);
+
+  return (
+    <div className="radio-visualizer">
+      {Array.from(data).map((v, i) => (
+        <div 
+          key={i} 
+          className="vis-bar" 
+          style={{ height: `${Math.max(10, (v / 255) * 100)}%` }}
+        />
+      ))}
+    </div>
+  );
+};
 
 function PokeNav({ isOpen, onClose }) {
   const [activeApp, setActiveApp] = useState('map'); // 'map', 'radio', 'phone'
   const { playClick } = usePokedexSound();
   const radio = usePokeRadio();
   const [currentTime, setCurrentTime] = useState(new Date());
+  const [currentLocation, setCurrentLocation] = useState('Hoenn Region');
 
   useEffect(() => {
     if (!isOpen) return;
@@ -35,6 +72,28 @@ function PokeNav({ isOpen, onClose }) {
     }, 1000);
     return () => clearInterval(timer);
   }, [isOpen]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 200; // Offset to detect section early
+      
+      for (const item of NAV_ITEMS) {
+        const element = document.querySelector(item.href);
+        if (element) {
+          const { offsetTop, offsetHeight } = element;
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            setCurrentLocation(`${item.locationName} (${item.label})`);
+            return;
+          }
+        }
+      }
+      setCurrentLocation('Hoenn Region');
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Initial check
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleAppClick = (app) => {
     try { if (playClick) playClick(); } catch(e){}
@@ -67,16 +126,27 @@ function PokeNav({ isOpen, onClose }) {
             {activeApp === 'map' && (
               <div className="pokenav-app pokenav-map">
                 <h3>Hoenn Map</h3>
-                <nav className="pokenav-menu">
-                  {NAV_ITEMS.map(({ href, label, Icon }) => (
-                    <a key={label} href={href} onClick={handleNavClick} className="pokenav-link">
-                      <span className="pokenav-link-icon">
-                        <Icon size={20} color="#1a4d69" />
-                      </span>
-                      {label}
+                <div className="pokenav-map-wrapper">
+                  <img src={HoennMapImg} alt="Hoenn Map" className="pokenav-map-image" />
+                  {NAV_ITEMS.map(({ href, label, top, left }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      onClick={handleNavClick}
+                      className="pokenav-map-marker"
+                      style={{ top, left }}
+                      title={label}
+                    >
+                      <div className="marker-dot"></div>
+                      <span className="marker-label">{label}</span>
                     </a>
                   ))}
-                </nav>
+                </div>
+
+                <div className="pokenav-gps-box">
+                  <div className="gps-label">LOCATION:</div>
+                  <div className="gps-value">{currentLocation}</div>
+                </div>
               </div>
             )}
 
@@ -86,7 +156,7 @@ function PokeNav({ isOpen, onClose }) {
 
                 {/* Track display */}
                 <div className="radio-display">
-                  <div className={`radio-wave ${radio.isPlaying ? 'active' : ''}`}></div>
+                  <RadioVisualizer analyser={radio.analyser} isPlaying={radio.isPlaying} />
                   <div className="radio-track-info">
                     <span className="radio-track-num">
                       {radio.trackIndex + 1} / {radio.totalTracks}
