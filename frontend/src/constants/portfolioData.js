@@ -11,6 +11,9 @@ import cloudBadgeImg from '../assets/badges/cloud-badge.png'
 import cyberBadgeImg from '../assets/badges/cyber-badge.png'
 import networkBadgeImg from '../assets/badges/network-badge.png'
 import chatGptBadgeImg from '../assets/badges/ChatGPT-badge.png'
+import DigitalBadgeImg from '../assets/badges/digital-safety.png'
+
+// resume
 import resumePdf from '../assets/cv/MarkIvanbern_CV.pdf'
 
 export const POKEDEX_PROFILE = {
@@ -90,7 +93,23 @@ export const EXPERIENCE_ENTRIES = [
 export const CERTIFICATION_ENTRIES = [
   {
     id: 'C01',
-    name: 'ThatGPT Unleashed: Smart Prompting for Smarter Work',
+    name: 'Digital Safety and Security',
+    issuer: 'Cisco',
+    issued: '2026',
+    skills: ['Online Safety', 'Data Protection', 'Cyber Hygiene'],
+    verifyUrl: 'https://www.credly.com/badges/3c1f0635-5fc0-4d0d-b527-33eb0003b97e',
+    badge: {
+      color: 'linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%)',
+      glow: 'rgba(254, 180, 123, 0.6)',
+      badgeName: 'Digital Safety Badge',
+      image: DigitalBadgeImg
+    }
+
+  },
+  
+  {
+    id: 'C02',
+    name: 'ChatGPT Unleashed: Smart Prompting for Smarter Work',
     issuer: 'DICT',
     issued: '2026',
     skills: ['Prompt Engineering', 'AI Productivity', 'Generative AI'],
@@ -103,7 +122,7 @@ export const CERTIFICATION_ENTRIES = [
     }
   },
   {
-    id: 'C02',
+    id: 'C03',
     name: 'AWS Essential: A Complete Beginner\u2019s Guide',
     issuer: 'Udemy',
     issued: 'Dec 2025',
@@ -117,7 +136,7 @@ export const CERTIFICATION_ENTRIES = [
     }
   },
   {
-    id: 'C03',
+    id: 'C04',
     name: 'Introduction to Cybersecurity',
     issuer: 'Cisco',
     issued: '2024',
@@ -131,7 +150,7 @@ export const CERTIFICATION_ENTRIES = [
     }
   },
   {
-    id: 'C04',
+    id: 'C05',
     name: 'Networking Basics',
     issuer: 'Cisco',
     issued: '2024',
@@ -146,7 +165,7 @@ export const CERTIFICATION_ENTRIES = [
   },
 ]
 
-export const EMPTY_BADGE_SLOTS = 4
+export const EMPTY_BADGE_SLOTS = 3
 
 export const PROJECT_ENTRIES = [
   {
