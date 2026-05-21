@@ -13,7 +13,33 @@ const NUM_BOXES = 2;
 
 function ProjectPCBox({ projects, onWithdraw }) {
   const [currentBox, setCurrentBox] = useState(0);
-  const [viewMode, setViewMode] = useState('grid'); // 'grid' or 'list'
+  const [viewMode, setViewMode] = useState(() => {
+    try {
+      return localStorage.getItem('pokedex-view-mode') || 'grid';
+    } catch {
+      return 'grid';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pokedex-view-mode', viewMode);
+    } catch {}
+  }, [viewMode]);
+
+  useEffect(() => {
+    const handlePrefUpdate = (e) => {
+      const { viewMode: nextViewMode } = e.detail || {};
+      if (nextViewMode !== undefined && nextViewMode !== viewMode) {
+        setViewMode(nextViewMode);
+      }
+    };
+    window.addEventListener('pokedex-pref-update', handlePrefUpdate);
+    return () => {
+      window.removeEventListener('pokedex-pref-update', handlePrefUpdate);
+    };
+  }, [viewMode]);
+
   const [boxes, setBoxes] = useState(() => {
     const initialBoxes = Array.from({ length: NUM_BOXES }, () => Array(BOX_SIZE).fill(null));
     // Initial distribution of projects into boxes
@@ -413,7 +439,11 @@ function ProjectPCBox({ projects, onWithdraw }) {
                   className="pc-view-toggle-btn"
                   onClick={() => {
                     try { if (playClick) playClick(); } catch (e) {}
-                    setViewMode(prev => prev === 'grid' ? 'list' : 'grid');
+                    const nextMode = viewMode === 'grid' ? 'list' : 'grid';
+                    setViewMode(nextMode);
+                    window.dispatchEvent(new CustomEvent('pokedex-pref-update', {
+                      detail: { viewMode: nextMode }
+                    }));
                   }}
                 >
                   {viewMode === 'grid' ? 'LIST VIEW' : 'GRID VIEW'}
@@ -516,7 +546,7 @@ function ProjectPCBox({ projects, onWithdraw }) {
                   >
                     {project ? (
                       project.image ? (
-                        <img src={project.image} alt={project.title} className="pc-project-icon" />
+                        <img src={project.image} alt={project.title} className="pc-project-icon" loading="lazy" />
                       ) : (
                         <span className="pc-project-initial">
                           {project.title.charAt(0).toUpperCase()}
@@ -565,7 +595,7 @@ function ProjectPCBox({ projects, onWithdraw }) {
                   <>
                     <div className="pc-detail-image-container">
                       {selectedProject.image ? (
-                        <img src={selectedProject.image} alt={selectedProject.title} className="pc-detail-image" />
+                        <img src={selectedProject.image} alt={selectedProject.title} className="pc-detail-image" loading="lazy" />
                       ) : (
                         <div className="pc-no-image">NO IMAGE DATA</div>
                       )}
@@ -667,7 +697,7 @@ function ProjectPCBox({ projects, onWithdraw }) {
                     <div className="pc-card-left">
                       <div className="pc-card-image-container">
                         {project.image ? (
-                          <img src={project.image} alt={project.title} className="pc-card-image" />
+                          <img src={project.image} alt={project.title} className="pc-card-image" loading="lazy" />
                         ) : (
                           <div className="pc-card-no-image">NO IMAGE</div>
                         )}

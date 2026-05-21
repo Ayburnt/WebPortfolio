@@ -309,29 +309,30 @@
 
 .pokenav-controls {
   display: flex;
-  justify-content: space-around;
-  margin-top: 20px;
-  padding-bottom: 10px;
+  justify-content: space-between;
+  margin-top: 15px;
+  padding-bottom: 5px;
+  gap: 4px;
 }
 
 .pokenav-app-btn {
-  width: 70px;
-  height: 70px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background-color: #d1d5db;
-  border: 4px solid #4b5563;
+  border: 3px solid #4b5563;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 0 #4b5563;
+  box-shadow: 0 3px 0 #4b5563;
   transition: all 0.1s;
   color: #374151;
 }
 
 .pokenav-app-btn:active {
-  transform: translateY(4px);
+  transform: translateY(3px);
   box-shadow: 0 0 0 #4b5563;
 }
 
@@ -339,7 +340,7 @@
   background-color: #ef4444;
   color: white;
   border-color: #7f1d1d;
-  box-shadow: 0 4px 0 #7f1d1d;
+  box-shadow: 0 3px 0 #7f1d1d;
 }
 
 .pokenav-app-btn.active span {
@@ -347,9 +348,9 @@
 }
 
 .pokenav-app-btn span {
-  font-size: 0.6rem;
+  font-size: 0.52rem;
   font-weight: bold;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .pokenav-gps-box {
@@ -467,4 +468,131 @@
   .pokenav-device {
     width: 280px;
   }
+}
+
+/* PokéNav Settings App Styling */
+.pokenav-settings {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.settings-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings-toggle-item {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px dashed rgba(26, 77, 105, 0.15);
+  padding-bottom: 8px;
+  margin-top: 4px;
+}
+
+.settings-label {
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #1a4d69;
+  font-family: 'Courier New', monospace;
+}
+
+.settings-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.pokenav-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  background: #fff;
+  border: 2px solid #1a4d69;
+  border-radius: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+.pokenav-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 16px;
+  background: #ef4444;
+  border: 2px solid #7f1d1d;
+  cursor: pointer;
+}
+
+.pokenav-slider::-moz-range-thumb {
+  width: 12px;
+  height: 16px;
+  background: #ef4444;
+  border: 2px solid #7f1d1d;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.settings-value {
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #1a4d69;
+  min-width: 32px;
+  text-align: right;
+  font-family: 'Courier New', monospace;
+}
+
+.settings-toggle-btn {
+  padding: 4px 8px !important;
+  font-size: 0.65rem !important;
+  border: 2px solid #1a4d69 !important;
+  background-color: #fff !important;
+  color: #1a4d69 !important;
+  box-shadow: 2px 2px 0 #1a4d69 !important;
+  border-radius: 0px !important;
+  text-transform: uppercase;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.settings-toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.settings-toggle-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #1a4d69 !important;
+}
+
+.settings-toggle-btn.theme-night {
+  background-color: #1f2937 !important;
+  color: #10b981 !important;
+  border-color: #10b981 !important;
+  box-shadow: 2px 2px 0 #10b981 !important;
+}
+
+.settings-toggle-btn.theme-night:hover {
+  background-color: #374151 !important;
+}
+
+.settings-toggle-btn.theme-day {
+  background-color: #e0f2fe !important;
+  color: #0284c7 !important;
+  border-color: #0284c7 !important;
+  box-shadow: 2px 2px 0 #0284c7 !important;
+}
+
+.settings-toggle-btn.theme-day:hover {
+  background-color: #bae6fd !important;
 }

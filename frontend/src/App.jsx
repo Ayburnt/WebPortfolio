@@ -16,11 +16,42 @@ function App() {
   const [isStarting, setIsStarting] = useState(false)
   const [showWildEncounter, setShowWildEncounter] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isNightMode, setIsNightMode] = useState(false)
+  const [isNightMode, setIsNightMode] = useState(() => {
+    try {
+      return localStorage.getItem('pokedex-night-mode') === 'true'
+    } catch {
+      return false
+    }
+  })
   
   const beginTimeoutRef = useRef(null)
   const bgmRef = useRef(null)
   const { playClick, playBegin, isMuted, toggleMute } = usePokedexSound()
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pokedex-night-mode', String(isNightMode))
+    } catch {}
+  }, [isNightMode])
+
+  useEffect(() => {
+    const handlePrefUpdate = (e) => {
+      const { bgmVolume: nextVol, isNightMode: nextNight, isMuted: nextMuted } = e.detail || {}
+      if (nextVol !== undefined && bgmRef.current) {
+        bgmRef.current.volume = (nextVol / 100) * 0.3
+      }
+      if (nextNight !== undefined) {
+        setIsNightMode(nextNight)
+      }
+      if (nextMuted !== undefined && bgmRef.current) {
+        bgmRef.current.muted = nextMuted
+      }
+    }
+    window.addEventListener('pokedex-pref-update', handlePrefUpdate)
+    return () => {
+      window.removeEventListener('pokedex-pref-update', handlePrefUpdate)
+    }
+  }, [])
 
   const fireflies = useMemo(() => Array.from({ length: 25 }).map((_, i) => ({
     id: i,
@@ -41,7 +72,13 @@ function App() {
   useEffect(() => {
     bgmRef.current = new Audio(littlerootBgm)
     bgmRef.current.loop = true
-    bgmRef.current.volume = 0.15
+    
+    let savedVol = 50
+    try {
+      const vol = localStorage.getItem('pokedex-bgm-volume')
+      if (vol !== null) savedVol = Number(vol)
+    } catch {}
+    bgmRef.current.volume = (savedVol / 100) * 0.3
 
     if (window.location.hash === '#footer-note') {
       window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
@@ -121,17 +158,22 @@ function App() {
     setShowWildEncounter(false)
     setIsStarting(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.dispatchEvent(new CustomEvent('pokedex-reset'))
   }
 
   function handleToggleNightMode() {
     playClick()
-    setIsNightMode(prev => !prev)
+    const nextNight = !isNightMode
+    setIsNightMode(nextNight)
+    window.dispatchEvent(new CustomEvent('pokedex-pref-update', {
+      detail: { isNightMode: nextNight }
+    }))
   }
 
   const isIntroOrEncounter = !hasStarted || showWildEncounter;
 
   return (
-    <main className={`world ${hasStarted ? 'world--active' : ''} ${(isNightMode && isIntroOrEncounter) ? 'world--night' : ''}`}>
+    <main className={`world ${hasStarted ? 'world--active' : ''} ${isNightMode ? 'world--night' : ''}`}>
       
       {isIntroOrEncounter && (
         <>

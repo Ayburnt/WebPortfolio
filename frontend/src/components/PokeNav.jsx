@@ -13,6 +13,7 @@ import {
   RadioIcon,
   PhoneIcon,
   SignalIcon,
+  SettingsIcon,
 } from './PokeNavIcons';
 
 const NAV_ITEMS = [
@@ -59,11 +60,112 @@ const RadioVisualizer = ({ analyser, isPlaying }) => {
 };
 
 function PokeNav({ isOpen, onClose }) {
-  const [activeApp, setActiveApp] = useState('map'); // 'map', 'radio', 'phone'
+  const [activeApp, setActiveApp] = useState('map'); // 'map', 'radio', 'phone', 'settings'
   const { playClick } = usePokedexSound();
   const radio = usePokeRadio();
   const [currentTime, setCurrentTime] = useState(new Date());
   const [currentLocation, setCurrentLocation] = useState('Hoenn Region');
+
+  const [bgmVolume, setBgmVolume] = useState(() => {
+    try {
+      const stored = localStorage.getItem('pokedex-bgm-volume');
+      return stored !== null ? Number(stored) : 50;
+    } catch {
+      return 50;
+    }
+  });
+
+  const [sfxVolume, setSfxVolume] = useState(() => {
+    try {
+      const stored = localStorage.getItem('pokedex-sfx-volume');
+      return stored !== null ? Number(stored) : 50;
+    } catch {
+      return 50;
+    }
+  });
+
+  const [isNightMode, setIsNightMode] = useState(() => {
+    try {
+      return localStorage.getItem('pokedex-night-mode') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const [viewMode, setViewMode] = useState(() => {
+    try {
+      return localStorage.getItem('pokedex-view-mode') || 'grid';
+    } catch {
+      return 'grid';
+    }
+  });
+
+  useEffect(() => {
+    const handlePrefUpdate = (e) => {
+      const { 
+        bgmVolume: nextBgmVolume, 
+        sfxVolume: nextSfxVolume, 
+        isNightMode: nextNightMode, 
+        viewMode: nextViewMode 
+      } = e.detail || {};
+      
+      if (nextBgmVolume !== undefined) setBgmVolume(nextBgmVolume);
+      if (nextSfxVolume !== undefined) setSfxVolume(nextSfxVolume);
+      if (nextNightMode !== undefined) setIsNightMode(nextNightMode);
+      if (nextViewMode !== undefined) setViewMode(nextViewMode);
+    };
+    window.addEventListener('pokedex-pref-update', handlePrefUpdate);
+    return () => {
+      window.removeEventListener('pokedex-pref-update', handlePrefUpdate);
+    };
+  }, []);
+
+  const handleBgmVolumeChange = (newVal) => {
+    setBgmVolume(newVal);
+    try {
+      localStorage.setItem('pokedex-bgm-volume', String(newVal));
+    } catch {}
+    window.dispatchEvent(new CustomEvent('pokedex-pref-update', {
+      detail: { bgmVolume: newVal }
+    }));
+  };
+
+  const handleSfxVolumeChange = (newVal) => {
+    setSfxVolume(newVal);
+    try {
+      localStorage.setItem('pokedex-sfx-volume', String(newVal));
+    } catch {}
+    window.dispatchEvent(new CustomEvent('pokedex-pref-update', {
+      detail: { sfxVolume: newVal }
+    }));
+    try {
+      if (playClick) playClick();
+    } catch {}
+  };
+
+  const handleToggleNightMode = () => {
+    const nextNight = !isNightMode;
+    setIsNightMode(nextNight);
+    try {
+      localStorage.setItem('pokedex-night-mode', String(nextNight));
+    } catch {}
+    try { if (playClick) playClick(); } catch {}
+    window.dispatchEvent(new CustomEvent('pokedex-pref-update', {
+      detail: { isNightMode: nextNight }
+    }));
+  };
+
+  const handleToggleViewMode = () => {
+    const nextView = viewMode === 'grid' ? 'list' : 'grid';
+    setViewMode(nextView);
+    try {
+      localStorage.setItem('pokedex-view-mode', nextView);
+    } catch {}
+    try { if (playClick) playClick(); } catch {}
+    window.dispatchEvent(new CustomEvent('pokedex-pref-update', {
+      detail: { viewMode: nextView }
+    }));
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -74,25 +176,34 @@ function PokeNav({ isOpen, onClose }) {
   }, [isOpen]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 200; // Offset to detect section early
-      
-      for (const item of NAV_ITEMS) {
-        const element = document.querySelector(item.href);
-        if (element) {
-          const { offsetTop, offsetHeight } = element;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setCurrentLocation(`${item.locationName} (${item.label})`);
-            return;
-          }
-        }
-      }
-      setCurrentLocation('Hoenn Region');
+    const observerOptions = {
+      root: null,
+      rootMargin: '-30% 0px -40% 0px',
+      threshold: 0,
     };
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Initial check
-    return () => window.removeEventListener('scroll', handleScroll);
+    const handleIntersection = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          const matchedItem = NAV_ITEMS.find((item) => item.href === `#${id}`);
+          if (matchedItem) {
+            setCurrentLocation(`${matchedItem.locationName} (${matchedItem.label})`);
+          }
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(handleIntersection, observerOptions);
+
+    NAV_ITEMS.forEach((item) => {
+      const element = document.querySelector(item.href);
+      if (element) {
+        observer.observe(element);
+      }
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   const handleAppClick = (app) => {
@@ -231,6 +342,65 @@ function PokeNav({ isOpen, onClose }) {
                 </div>
               </div>
             )}
+
+            {activeApp === 'settings' && (
+              <div className="pokenav-app pokenav-settings">
+                <h3>Settings</h3>
+                <div className="settings-list">
+                  <div className="settings-item">
+                    <span className="settings-label">BGM VOLUME</span>
+                    <div className="settings-slider-row">
+                      <input 
+                        type="range" 
+                        min="0" 
+                        max="100" 
+                        value={bgmVolume} 
+                        onChange={(e) => handleBgmVolumeChange(Number(e.target.value))} 
+                        className="pokenav-slider"
+                      />
+                      <span className="settings-value">{bgmVolume}%</span>
+                    </div>
+                  </div>
+
+                  <div className="settings-item">
+                    <span className="settings-label">SFX VOLUME</span>
+                    <div className="settings-slider-row">
+                      <input 
+                        type="range" 
+                        min="0" 
+                        max="100" 
+                        value={sfxVolume} 
+                        onChange={(e) => handleSfxVolumeChange(Number(e.target.value))} 
+                        className="pokenav-slider"
+                      />
+                      <span className="settings-value">{sfxVolume}%</span>
+                    </div>
+                  </div>
+
+                  <div className="settings-item settings-toggle-item">
+                    <span className="settings-label">THEME ROUTE</span>
+                    <button 
+                      type="button" 
+                      className={`pokenav-btn settings-toggle-btn ${isNightMode ? 'theme-night' : 'theme-day'}`}
+                      onClick={handleToggleNightMode}
+                    >
+                      {isNightMode ? 'NIGHT ROUTE' : 'DAY ROUTE'}
+                    </button>
+                  </div>
+
+                  <div className="settings-item settings-toggle-item">
+                    <span className="settings-label">PC VIEW MODE</span>
+                    <button 
+                      type="button" 
+                      className="pokenav-btn settings-toggle-btn"
+                      onClick={handleToggleViewMode}
+                    >
+                      {viewMode === 'grid' ? 'GRID VIEW' : 'LIST VIEW'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
@@ -247,6 +417,10 @@ function PokeNav({ isOpen, onClose }) {
           <button className={`pokenav-app-btn ${activeApp === 'phone' ? 'active' : ''}`} onClick={() => handleAppClick('phone')}>
             <PhoneIcon size={26} color={activeApp === 'phone' ? '#fff' : '#374151'} />
             <span>PHONE</span>
+          </button>
+          <button className={`pokenav-app-btn ${activeApp === 'settings' ? 'active' : ''}`} onClick={() => handleAppClick('settings')}>
+            <SettingsIcon size={26} color={activeApp === 'settings' ? '#fff' : '#374151'} />
+            <span>CONFIG</span>
           </button>
         </div>
       </div>

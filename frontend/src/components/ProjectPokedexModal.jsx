@@ -81,7 +81,7 @@ function ProjectPokedexModal({ project, onClose }) {
               </div>
               <div className="pdex-image-screen">
                 {project.image ? (
-                  <img src={project.image} alt={project.title} className="pdex-project-image" />
+                  <img src={project.image} alt={project.title} className="pdex-project-image" loading="lazy" />
                 ) : (
                   <div className="pdex-no-image">No Image Data</div>
                 )}

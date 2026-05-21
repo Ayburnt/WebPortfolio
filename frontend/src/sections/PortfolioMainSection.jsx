@@ -13,6 +13,7 @@ import ContactSection from './ContactSection'
 import ProjectPokedexModal from '../components/ProjectPokedexModal'
 import SaveGameDialog from '../components/SaveGameDialog'
 import useRevealOnScroll from '../hooks/useRevealOnScroll'
+import usePokedexSound from '../hooks/usePokedexSound'
 import {
   CERTIFICATION_ENTRIES,
   EMPTY_BADGE_SLOTS,
@@ -33,6 +34,8 @@ function PortfolioMainSection() {
   const [activeSkillIndex, setActiveSkillIndex] = useState(0)
   const [selectedProject, setSelectedProject] = useState(null)
   const [isSaveDialogOpen, setIsSaveDialogOpen] = useState(false)
+  const [selectedBadge, setSelectedBadge] = useState(null)
+  const { playClick } = usePokedexSound()
   const [isThrowingBall, setIsThrowingBall] = useState(false)
   const [isOpeningBall, setIsOpeningBall] = useState(false)
   const [isShakingBall, setIsShakingBall] = useState(false)
@@ -525,12 +528,15 @@ function PortfolioMainSection() {
 
         <div className="badge-case-grid" aria-label="Gym Badges">
           {CERTIFICATION_ENTRIES.map((cert) => (
-            <a
+            <button
               key={cert.id}
-              href={cert.verifyUrl}
+              type="button"
               className="badge-slot earned"
               style={{ '--badge-glow': cert.badge?.glow, '--badge-color': cert.badge?.color }}
-              {...getProjectLinkProps(cert.verifyUrl)}
+              onClick={() => {
+                try { if (playClick) playClick(); } catch (e) {}
+                setSelectedBadge(cert);
+              }}
             >
               <div className="badge-icon">
                 {cert.badge?.image ? (
@@ -542,9 +548,9 @@ function PortfolioMainSection() {
               <div className="badge-tooltip">
                 <h4>{cert.name}</h4>
                 <p>{cert.issuer} • {cert.issued}</p>
-                <span className="verify-text">Click to Verify</span>
+                <span className="verify-text">Click to Inspect</span>
               </div>
-            </a>
+            </button>
           ))}
           {[...Array(EMPTY_BADGE_SLOTS)].map((_, i) => (
             <div key={`empty-${i}`} className="badge-slot empty">
@@ -577,6 +583,68 @@ function PortfolioMainSection() {
         onClose={() => setIsSaveDialogOpen(false)}
         fileUrl={RESUME_URL}
       />
+
+      {selectedBadge && (
+        <div className="badge-modal-overlay" onClick={() => setSelectedBadge(null)}>
+          <div className="badge-modal-box" onClick={(e) => e.stopPropagation()}>
+            <button
+              className="badge-modal-close"
+              onClick={() => {
+                try { if (playClick) playClick(); } catch (e) {}
+                setSelectedBadge(null);
+              }}
+              aria-label="Close badge description"
+            >
+              X
+            </button>
+            <div className="badge-modal-header" style={{ background: selectedBadge.badge?.color, boxShadow: `0 0 20px ${selectedBadge.badge?.glow}` }}>
+              <div className="badge-modal-icon">
+                {selectedBadge.badge?.image ? (
+                  <img src={selectedBadge.badge.image} alt="" className="badge-modal-sprite" />
+                ) : (
+                  <div dangerouslySetInnerHTML={{ __html: selectedBadge.badge?.iconSvg }} />
+                )}
+              </div>
+            </div>
+            <div className="badge-modal-content">
+              <h3>{selectedBadge.badge?.badgeName || selectedBadge.name}</h3>
+              <p className="badge-modal-name">{selectedBadge.name}</p>
+              <p className="badge-modal-meta">ISSUED BY: {selectedBadge.issuer} ({selectedBadge.issued})</p>
+              
+              <div className="badge-modal-skills">
+                <h4>VALIDATED SKILLS:</h4>
+                <div className="badge-modal-skills-grid">
+                  {selectedBadge.skills.map((skill) => (
+                    <span key={skill} className="badge-modal-skill-pill">{skill}</span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="badge-modal-actions">
+                <a
+                  href={selectedBadge.verifyUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="badge-modal-btn badge-modal-btn--verify"
+                  onClick={() => { try { if (playClick) playClick(); } catch (e) {} }}
+                >
+                  VERIFY CREDENTIAL
+                </a>
+                <button
+                  type="button"
+                  className="badge-modal-btn badge-modal-btn--close"
+                  onClick={() => {
+                    try { if (playClick) playClick(); } catch (e) {}
+                    setSelectedBadge(null);
+                  }}
+                >
+                  CLOSE CASE
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

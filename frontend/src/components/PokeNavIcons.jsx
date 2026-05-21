@@ -183,3 +183,24 @@ export function SignalIcon({ size = 16, color = 'currentColor' }) {
     </svg>
   );
 }
+
+export function SettingsIcon({ size = 20, color = 'currentColor' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ imageRendering: 'pixelated' }}>
+      {/* Outer gear ring */}
+      <circle cx="8" cy="8" r="4.5" fill={color} opacity="0.15" stroke={color} strokeWidth="1.2"/>
+      {/* Center hole */}
+      <circle cx="8" cy="8" r="1.5" fill={color} opacity="0.8"/>
+      {/* Teeth */}
+      <rect x="7" y="1" width="2" height="2" rx="0.5" fill={color} opacity="0.8"/>
+      <rect x="7" y="13" width="2" height="2" rx="0.5" fill={color} opacity="0.8"/>
+      <rect x="1" y="7" width="2" height="2" rx="0.5" fill={color} opacity="0.8"/>
+      <rect x="13" y="7" width="2" height="2" rx="0.5" fill={color} opacity="0.8"/>
+      {/* Diagonal teeth */}
+      <rect x="3.5" y="3.5" width="1.5" height="1.5" rx="0.3" fill={color} opacity="0.8"/>
+      <rect x="11" y="11" width="1.5" height="1.5" rx="0.3" fill={color} opacity="0.8"/>
+      <rect x="11" y="3.5" width="1.5" height="1.5" rx="0.3" fill={color} opacity="0.8"/>
+      <rect x="3.5" y="11" width="1.5" height="1.5" rx="0.3" fill={color} opacity="0.8"/>
+    </svg>
+  );
+}

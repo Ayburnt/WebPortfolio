@@ -1,9 +1,9 @@
-import selfTrackerImg from '../assets/projects/SelfTracker.png'
-import petsosAdminImg from '../assets/projects/Petsos-Admin.png'
-import petsosMobileImg from '../assets/projects/Petsos-Mobile.png'
-import herkingsImg from '../assets/projects/Herkings.png'
-import pcciLasPiñasImg from '../assets/projects/PCCI.png'
-import eventmanagementImg from '../assets/projects/Event.png'
+import selfTrackerImg from '../assets/projects/SelfTracker.webp'
+import petsosAdminImg from '../assets/projects/Petsos-Admin.webp'
+import petsosMobileImg from '../assets/projects/Petsos-Mobile.webp'
+import herkingsImg from '../assets/projects/Herkings.webp'
+import pcciLasPiñasImg from '../assets/projects/PCCI.webp'
+import eventmanagementImg from '../assets/projects/Event.webp'
 
 
 // Import Badge Assets
