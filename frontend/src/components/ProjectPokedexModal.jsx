@@ -4,6 +4,7 @@ import '../assets/styles/projectModal.css'; // Let's use a new CSS file for this
 
 function ProjectPokedexModal({ project, onClose }) {
   const [displayedText, setDisplayedText] = useState('');
+  const [isTypewriterComplete, setIsTypewriterComplete] = useState(false);
   const { playClick, playCry } = usePokedexSound();
   const modalRef = useRef(null);
 
@@ -19,6 +20,7 @@ function ProjectPokedexModal({ project, onClose }) {
     if (!project) return;
 
     setDisplayedText('');
+    setIsTypewriterComplete(false);
     let currentIndex = 0;
     const fullText = project.description;
 
@@ -28,6 +30,7 @@ function ProjectPokedexModal({ project, onClose }) {
         currentIndex++;
       } else {
         clearInterval(intervalId);
+        setIsTypewriterComplete(true);
       }
     }, 40); // 40ms per character
 
@@ -106,8 +109,19 @@ function ProjectPokedexModal({ project, onClose }) {
 
           {/* Bottom Panel (Description and Action Buttons) */}
           <div className="pdex-bottom-panel">
-            <div className="pdex-text-screen">
+            <div className="pdex-text-screen" style={{ maxHeight: '180px', overflowY: 'auto' }}>
               <p>{displayedText}<span className="pdex-cursor">▼</span></p>
+              
+              {isTypewriterComplete && project.contributions && (
+                <div className="pdex-contributions-section" style={{ marginTop: '15px', borderTop: '1px dashed #1a3d24', paddingTop: '10px', animation: 'pdexFadeIn 0.5s ease forwards' }}>
+                  <h4 style={{ margin: '0 0 8px 0', fontFamily: "'Press Start 2P', cursive", fontSize: '11px', color: '#1a3d24', letterSpacing: '1px' }}>WHAT I DID:</h4>
+                  <ul style={{ margin: 0, paddingLeft: '20px', listStyleType: 'square', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    {project.contributions.map((c, i) => (
+                      <li key={i} style={{ fontFamily: "'VT323', monospace", fontSize: '20px', color: '#111', textTransform: 'uppercase', lineHeight: '1.2' }}>{c}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
             <div className="pdex-actions">

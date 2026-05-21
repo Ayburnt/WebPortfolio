@@ -173,6 +173,11 @@ export const PROJECT_ENTRIES = [
     title: 'Self Tracker',
     category: 'Web Application',
     description: 'A Self Tracker is a workout system inspired by Solo Leveling that tracks your progress and motivates you to level up through consistent training.',
+    contributions: [
+      'Designed and developed a workout tracking system inspired by RPG/Solo Leveling mechanics.',
+      'Built responsive user interfaces using React and Tailwind CSS for stat tracking.',
+      'Created interactive leveling algorithms based on user workout consistency.'
+    ],
     stack: ['React', 'Tailwind'],
     liveUrl: null,
     codeUrl: 'https://github.com/Ayburnt/SelfTracker',
@@ -184,6 +189,11 @@ export const PROJECT_ENTRIES = [
     title: 'PetSos Admin Web',
     category: 'Web Application',
     description: 'Petsos Admin is a thesis project that monitors and manages animal data through interactive graphs and analytics. It helps track animal status and condition, supports rescue efforts, and ensures proper care through organized and efficient data management.',
+    contributions: [
+      'Built admin dashboards with data visualization using charting libraries in React/Typescript.',
+      'Integrated Supabase database for real-time tracking of stray animals and case statuses.',
+      'Formulated and documented key database schemas for rescue-related tables and indexes.'
+    ],
     stack: ['Typescript', 'Supabase', 'Tailwind', 'FastAPI'],
     liveUrl: 'https://adminpetsos-frontend.vercel.app/',
     codeUrl: null,
@@ -195,6 +205,11 @@ export const PROJECT_ENTRIES = [
     title: 'Petsos Mobile App',
     category: 'Mobile Application',
     description: 'Petsos Mobile is an AI-powered app designed to report and assist stray animals. It uses intelligent analysis to prioritize cases, identifying which animals need urgent help first so rescuers can respond more effectively and save more lives.',
+    contributions: [
+      'Developed a cross-platform mobile application using React Native and Expo.',
+      'Integrated OpenAI API for intelligent triage and prioritization of reported animal cases.',
+      'Configured secure geolocation tracking to map reported stray animal locations in real-time.'
+    ],
     stack: ['Typescript', 'React Native', 'Expo Go', 'OpenAI', 'Supabase'],
     liveUrl: null,
     codeUrl: null,
@@ -206,6 +221,11 @@ export const PROJECT_ENTRIES = [
     title: 'PCCI Las Piñas Website',
     category: 'Web App/CMS',
     description: 'PCCI Las Piñas is a collaborative project that unites local businesses, professionals, and stakeholders to strengthen the city’s economic network. It fosters partnerships, supports enterprise growth, and promotes shared initiatives for sustainable development in Las Piñas.',
+    contributions: [
+      'Built a corporate CMS web platform using React and Tailwind CSS.',
+      'Configured Sanity.io backend to allow business editors to publish announcements, articles, and directory info.',
+      'Implemented dynamic search and filtering for local business member directories.'
+    ],
     stack: ['React', 'Tailwind', 'Sanity'],
     liveUrl: 'https://www.pccilaspinas.org/',
     codeUrl: null,
@@ -217,6 +237,11 @@ export const PROJECT_ENTRIES = [
     title: 'Herkings Website',
     category: 'Web App/CMS',
     description: 'Herkings is a collaborative project that provides solution-oriented products and services for the power, energy, and heavy industries, bringing together expertise from leading engineering companies to deliver reliable equipment, maintenance, and innovative industrial solutions in the Philippines.',
+    contributions: [
+      'Designed a clean, professional company portal using React, Tailwind CSS, and Sanity.io CMS.',
+      'Developed structured Sanity schemas for industrial products, services, and corporate updates.',
+      'Optimized image assets and lazy loading for faster load times on industrial client connections.'
+    ],
     stack: ['React', 'Tailwind', 'Sanity'],
     liveUrl: 'https://www.herkings.com/',
     codeUrl: null,
@@ -228,6 +253,11 @@ export const PROJECT_ENTRIES = [
     title: 'Event Management System',
     category: 'Web Application',
     description: 'Event Management System is a web application that helps manage events, create schedules, enable bookings, and track attendance.',
+    contributions: [
+      'Developed the backend server using Python and Django web framework.',
+      'Implemented secure booking flows and attendance tracking features.',
+      'Created clean frontend templates with React and styled them with Tailwind CSS.'
+    ],
     stack: ['React', 'Tailwind', 'Python', 'Django'],
     liveUrl: 'https://event.sari-sari.com/',
     codeUrl: null,
@@ -239,6 +269,11 @@ export const PROJECT_ENTRIES = [
     title: 'Garage Opener App',
     category: 'Mobile Application',
     description: 'The Garage Opener App is a school project built using React Native that demonstrates the integration of mobile development with Internet of Things (IoT) technology. The app allows users to remotely open and close a garage door through their smartphone, providing a convenient and modern solution for home automation.',
+    contributions: [
+      'Built an IoT-integrated mobile remote control app using React Native and Expo Go.',
+      'Established API communication with simulated garage door opener hardware.',
+      'Designed an intuitive user interface for toggling states and monitoring real-time door status.'
+    ],
     stack: ['Typescript', 'React Native', 'Expo Go'],
     liveUrl: null,
     codeUrl: 'https://github.com/Ayburnt/GarageApp',
@@ -250,6 +285,11 @@ export const PROJECT_ENTRIES = [
     title: 'Sari-sari Web Development',
     category: 'Web Application',
     description: 'Sari-Sari Web is a collaborative web-based platform that serves as a centralized landing page for users looking to explore or request different types of web projects. Inspired by the idea of a “sari-sari” store offering a variety of options, the platform allows users to easily navigate through available services and project ideas in one place.',
+    contributions: [
+      'Developed a centralized service catalogue landing page using React and Tailwind CSS.',
+      'Designed a clean, modular layout presenting various web project offerings.',
+      'Handled responsive layouts and contact redirection routes for inquiries.'
+    ],
     stack: ['React', 'Tailwind'],
     liveUrl: 'https://web.sari-sari.com/',
     codeUrl: null,
@@ -261,6 +301,11 @@ export const PROJECT_ENTRIES = [
     title: 'Laro, Ano Tara?',
     category: 'Web Application',
     description: 'Laro, Ano Tara? is a collaborative web application project designed to bring entertainment through classic Filipino fun games in a digital format. The platform allows 2–4 players to join and play together, recreating the excitement and social interaction of traditional group games.',
+    contributions: [
+      'Built a multiplayer game platform using Next.js, FastAPI, and PostgreSQL.',
+      'Implemented real-time synchronization features to support 2–4 concurrent players.',
+      'Styled the retro game interfaces using custom CSS and Tailwind CSS classes.'
+    ],
     stack: ['NextJs', 'Tailwind', 'PostgreSQL', 'FastAPI'],
     liveUrl: 'https://laro-ano-tara.vercel.app/',
     codeUrl: null,

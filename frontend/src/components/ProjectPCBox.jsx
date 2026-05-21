@@ -13,6 +13,7 @@ const NUM_BOXES = 2;
 
 function ProjectPCBox({ projects, onWithdraw }) {
   const [currentBox, setCurrentBox] = useState(0);
+  const [viewMode, setViewMode] = useState('grid'); // 'grid' or 'list'
   const [boxes, setBoxes] = useState(() => {
     const initialBoxes = Array.from({ length: NUM_BOXES }, () => Array(BOX_SIZE).fill(null));
     // Initial distribution of projects into boxes
@@ -370,7 +371,7 @@ function ProjectPCBox({ projects, onWithdraw }) {
   return (
     <div className="pc-storage-container" ref={containerRef}>
       <div className="pc-monitor">
-        <div className={`pc-screen ${hasBooted ? 'pc-screen-on' : ''}`}>
+        <div className={`pc-screen ${hasBooted ? 'pc-screen-on' : ''} ${viewMode === 'list' ? 'pc-screen--list' : ''}`}>
           
           {/* Boot Screen Overlay */}
           {(!hasBooted) && (
@@ -404,220 +405,332 @@ function ProjectPCBox({ projects, onWithdraw }) {
               backgroundPosition: 'center'
             }}
           >
-            <h2>PROJECTS</h2>
-            <div className="pc-box-nav">
-              <button 
-                className="pc-box-btn" 
-                onClick={handlePrevBox}
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  if (!boxSwitchTimerRef.current && draggedInfo) {
-                    boxSwitchTimerRef.current = setTimeout(handlePrevBox, 800);
-                  }
-                }}
-                onDragLeave={() => {
-                  if (boxSwitchTimerRef.current) {
-                    clearTimeout(boxSwitchTimerRef.current);
-                    boxSwitchTimerRef.current = null;
-                  }
-                }}
-                onDrop={() => {
-                  if (boxSwitchTimerRef.current) {
-                    clearTimeout(boxSwitchTimerRef.current);
-                    boxSwitchTimerRef.current = null;
-                  }
-                  handleMoveToBox((currentBox - 1 + boxes.length) % boxes.length);
-                }}
-              >
-                {'<'}
-              </button>
-              <span 
-                className="pc-box-name"
-                onDragOver={(e) => e.preventDefault()}
-                onDrop={() => handleMoveToBox((currentBox + 1) % boxes.length)}
-                style={{ cursor: draggedInfo ? 'copy' : 'default' }}
-              >
-                {activeBoxAsset.name}
-              </span>
-              <button 
-                className="pc-box-btn" 
-                onClick={handleNextBox}
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  if (!boxSwitchTimerRef.current && draggedInfo) {
-                    boxSwitchTimerRef.current = setTimeout(handleNextBox, 800);
-                  }
-                }}
-                onDragLeave={() => {
-                  if (boxSwitchTimerRef.current) {
-                    clearTimeout(boxSwitchTimerRef.current);
-                    boxSwitchTimerRef.current = null;
-                  }
-                }}
-                onDrop={() => {
-                  if (boxSwitchTimerRef.current) {
-                    clearTimeout(boxSwitchTimerRef.current);
-                    boxSwitchTimerRef.current = null;
-                  }
-                  handleMoveToBox((currentBox + 1) % boxes.length);
-                }}
-              >
-                {'>'}
-              </button>
-            </div>
-          </div>
-
-          {/* Left Side: Storage Grid */}
-          <div 
-            className={`pc-storage-grid ${isSwitching ? 'box-switching' : ''}`}
-            style={{ 
-              backgroundImage: `url(${activeBoxAsset.bg})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center'
-            }}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-          >
-            {currentSlots.map((project, index) => (
-              <div
-                key={project ? project.id : `empty-${currentBox}-${index}`}
-                className={`pc-slot ${!project ? 'pc-slot--empty' : ''} ${selectedProject?.id === project?.id ? 'pc-slot--active' : ''} ${dropTargetIndex === index ? 'pc-slot--drop-target' : ''} ${releasingSlot?.boxIndex === currentBox && releasingSlot?.slotIndex === index ? 'pc-slot--releasing' : ''} ${touchDraggedInfo?.slotIndex === index && touchDraggedInfo?.boxIndex === currentBox ? 'pc-slot--touch-dragging' : ''}`}
-                onClick={() => handleSelect(project)}
-                onMouseEnter={() => project && setHoveredProject(project)}
-                onMouseLeave={() => setHoveredProject(null)}
-                title={project?.title || ''}
-                draggable={!!project}
-                onDragStart={(e) => handleDragStart(e, index)}
-                onDragOver={(e) => handleDragOver(e, index)}
-                onDragLeave={handleDragLeave}
-                onDrop={(e) => handleDrop(e, index)}
-                onDragEnd={handleDragEnd}
-                onTouchStart={(e) => handleTouchStart(e, index)}
-              >
-                {project ? (
-                  project.image ? (
-                    <img src={project.image} alt={project.title} className="pc-project-icon" />
-                  ) : (
-                    <span className="pc-project-initial">
-                      {project.title.charAt(0).toUpperCase()}
-                    </span>
-                  )
-                ) : (
-                  <span className="pc-slot-empty-mark">?</span>
-                )}
-              </div>
-            ))}
-          </div>
-
-          {/* Touch Drag Ghost Icon */}
-          {touchDraggedInfo && isTouchMoving && (
-            <div 
-              className="pc-touch-ghost"
-              style={{ 
-                position: 'fixed',
-                left: touchPos.x,
-                top: touchPos.y,
-                transform: 'translate(-50%, -50%)',
-                pointerEvents: 'none',
-                zIndex: 1000,
-                width: '60px',
-                height: '60px',
-                background: 'rgba(255, 255, 255, 0.8)',
-                border: '2px solid var(--pc-blue)',
-                borderRadius: '4px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 5px 15px rgba(0,0,0,0.3)'
-              }}
-            >
-              {touchDraggedInfo.project.image ? (
-                <img src={touchDraggedInfo.project.image} alt="" style={{ width: '80%', height: '80%', objectFit: 'contain' }} />
-              ) : (
-                <span className="pc-project-initial">{touchDraggedInfo.project.title.charAt(0)}</span>
+            <div className="pc-header-title-area" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+              <h2>PROJECTS</h2>
+              {hasBooted && (
+                <button 
+                  type="button" 
+                  className="pc-view-toggle-btn"
+                  onClick={() => {
+                    try { if (playClick) playClick(); } catch (e) {}
+                    setViewMode(prev => prev === 'grid' ? 'list' : 'grid');
+                  }}
+                >
+                  {viewMode === 'grid' ? 'LIST VIEW' : 'GRID VIEW'}
+                </button>
               )}
             </div>
-          )}
 
-          {/* Right Side: Details Panel */}
-          <div className={`pc-details-panel ${isSwitching ? 'pc-details-switching' : ''}`}>
-            {selectedProject ? (
-              <>
-                <div className="pc-detail-image-container">
-                  {selectedProject.image ? (
-                    <img src={selectedProject.image} alt={selectedProject.title} className="pc-detail-image" />
-                  ) : (
-                    <div className="pc-no-image">NO IMAGE DATA</div>
-                  )}
-                </div>
-
-                <div className="pc-detail-info">
-                  <h3>{selectedProject.title}</h3>
-                  <p className="pc-detail-type">{selectedProject.category}</p>
-                  <div className="pc-detail-desc">
-                    {selectedProject.description}
-                  </div>
-
-                  <div className="pc-detail-stack">
-                    {selectedProject.stack.map(tech => (
-                      <span key={tech} className="pc-tech-tag">{tech}</span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pc-detail-actions">
-                  <button 
-                    className="pc-action-btn pc-btn-withdraw"
-                    onClick={() => onWithdraw && onWithdraw(selectedProject)}
-                  >
-                    WITHDRAW
-                  </button>
-                  <button 
-                    className="pc-action-btn pc-btn-release"
-                    onClick={handleReleaseClick}
-                  >
-                    RELEASE
-                  </button>
-
-                  {selectedProject.liveUrl ? (
-                    <a
-                      href={selectedProject.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="pc-action-btn pc-btn-primary"
-                    >
-                      LIVE VIEW
-                    </a>
-                  ) : (
-                    <span className="pc-action-btn pc-btn-disabled">LOCKED</span>
-                  )}
-
-                  {selectedProject.codeUrl ? (
-                    <a
-                      href={selectedProject.codeUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="pc-action-btn pc-btn-secondary"
-                    >
-                      VIEW CODE
-                    </a>
-                  ) : (
-                    <span className="pc-action-btn pc-btn-disabled">PRIVATE</span>
-                  )}
-                </div>
-              </>
-            ) : (
-              <div className="pc-empty-state">
-                {releaseMessage ? (
-                  <div className="pc-release-message">
-                    {releaseMessage}
-                  </div>
-                ) : (
-                  "SELECT A PROJECT TO VIEW DATA"
-                )}
+            {viewMode === 'grid' && (
+              <div className="pc-box-nav">
+                <button 
+                  className="pc-box-btn" 
+                  onClick={handlePrevBox}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    if (!boxSwitchTimerRef.current && draggedInfo) {
+                      boxSwitchTimerRef.current = setTimeout(handlePrevBox, 800);
+                    }
+                  }}
+                  onDragLeave={() => {
+                    if (boxSwitchTimerRef.current) {
+                      clearTimeout(boxSwitchTimerRef.current);
+                      boxSwitchTimerRef.current = null;
+                    }
+                  }}
+                  onDrop={() => {
+                    if (boxSwitchTimerRef.current) {
+                      clearTimeout(boxSwitchTimerRef.current);
+                      boxSwitchTimerRef.current = null;
+                    }
+                    handleMoveToBox((currentBox - 1 + boxes.length) % boxes.length);
+                  }}
+                >
+                  {'<'}
+                </button>
+                <span 
+                  className="pc-box-name"
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={() => handleMoveToBox((currentBox + 1) % boxes.length)}
+                  style={{ cursor: draggedInfo ? 'copy' : 'default' }}
+                >
+                  {activeBoxAsset.name}
+                </span>
+                <button 
+                  className="pc-box-btn" 
+                  onClick={handleNextBox}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    if (!boxSwitchTimerRef.current && draggedInfo) {
+                      boxSwitchTimerRef.current = setTimeout(handleNextBox, 800);
+                    }
+                  }}
+                  onDragLeave={() => {
+                    if (boxSwitchTimerRef.current) {
+                      clearTimeout(boxSwitchTimerRef.current);
+                      boxSwitchTimerRef.current = null;
+                    }
+                  }}
+                  onDrop={() => {
+                    if (boxSwitchTimerRef.current) {
+                      clearTimeout(boxSwitchTimerRef.current);
+                      boxSwitchTimerRef.current = null;
+                    }
+                    handleMoveToBox((currentBox + 1) % boxes.length);
+                  }}
+                >
+                  {'>'}
+                </button>
               </div>
             )}
           </div>
+
+          {viewMode === 'grid' ? (
+            <>
+              {/* Left Side: Storage Grid */}
+              <div 
+                className={`pc-storage-grid ${isSwitching ? 'box-switching' : ''}`}
+                style={{ 
+                  backgroundImage: `url(${activeBoxAsset.bg})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center'
+                }}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleTouchEnd}
+              >
+                {currentSlots.map((project, index) => (
+                  <div
+                    key={project ? project.id : `empty-${currentBox}-${index}`}
+                    className={`pc-slot ${!project ? 'pc-slot--empty' : ''} ${selectedProject?.id === project?.id ? 'pc-slot--active' : ''} ${dropTargetIndex === index ? 'pc-slot--drop-target' : ''} ${releasingSlot?.boxIndex === currentBox && releasingSlot?.slotIndex === index ? 'pc-slot--releasing' : ''} ${touchDraggedInfo?.slotIndex === index && touchDraggedInfo?.boxIndex === currentBox ? 'pc-slot--touch-dragging' : ''}`}
+                    onClick={() => handleSelect(project)}
+                    onMouseEnter={() => project && setHoveredProject(project)}
+                    onMouseLeave={() => setHoveredProject(null)}
+                    title={project?.title || ''}
+                    draggable={!!project}
+                    onDragStart={(e) => handleDragStart(e, index)}
+                    onDragOver={(e) => handleDragOver(e, index)}
+                    onDragLeave={handleDragLeave}
+                    onDrop={(e) => handleDrop(e, index)}
+                    onDragEnd={handleDragEnd}
+                    onTouchStart={(e) => handleTouchStart(e, index)}
+                  >
+                    {project ? (
+                      project.image ? (
+                        <img src={project.image} alt={project.title} className="pc-project-icon" />
+                      ) : (
+                        <span className="pc-project-initial">
+                          {project.title.charAt(0).toUpperCase()}
+                        </span>
+                      )
+                    ) : (
+                      <span className="pc-slot-empty-mark">?</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* Touch Drag Ghost Icon */}
+              {touchDraggedInfo && isTouchMoving && (
+                <div 
+                  className="pc-touch-ghost"
+                  style={{ 
+                    position: 'fixed',
+                    left: touchPos.x,
+                    top: touchPos.y,
+                    transform: 'translate(-50%, -50%)',
+                    pointerEvents: 'none',
+                    zIndex: 1000,
+                    width: '60px',
+                    height: '60px',
+                    background: 'rgba(255, 255, 255, 0.8)',
+                    border: '2px solid var(--pc-blue)',
+                    borderRadius: '4px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxShadow: '0 5px 15px rgba(0,0,0,0.3)'
+                  }}
+                >
+                  {touchDraggedInfo.project.image ? (
+                    <img src={touchDraggedInfo.project.image} alt="" style={{ width: '80%', height: '80%', objectFit: 'contain' }} />
+                  ) : (
+                    <span className="pc-project-initial">{touchDraggedInfo.project.title.charAt(0)}</span>
+                  )}
+                </div>
+              )}
+
+              {/* Right Side: Details Panel */}
+              <div className={`pc-details-panel ${isSwitching ? 'pc-details-switching' : ''}`}>
+                {selectedProject ? (
+                  <>
+                    <div className="pc-detail-image-container">
+                      {selectedProject.image ? (
+                        <img src={selectedProject.image} alt={selectedProject.title} className="pc-detail-image" />
+                      ) : (
+                        <div className="pc-no-image">NO IMAGE DATA</div>
+                      )}
+                    </div>
+
+                    <div className="pc-detail-info">
+                      <h3>{selectedProject.title}</h3>
+                      <p className="pc-detail-type">{selectedProject.category}</p>
+                      <div className="pc-detail-desc">
+                        {selectedProject.description}
+                      </div>
+
+                      {selectedProject.contributions && (
+                        <div className="pc-detail-contributions">
+                          <h4>What I Did:</h4>
+                          <ul>
+                            {selectedProject.contributions.map((c, idx) => (
+                              <li key={idx}>{c}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      <div className="pc-detail-stack">
+                        {selectedProject.stack.map(tech => (
+                          <span key={tech} className="pc-tech-tag">{tech}</span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pc-detail-actions">
+                      <button 
+                        className="pc-action-btn pc-btn-withdraw"
+                        onClick={() => onWithdraw && onWithdraw(selectedProject)}
+                      >
+                        WITHDRAW
+                      </button>
+                      <button 
+                        className="pc-action-btn pc-btn-release"
+                        onClick={handleReleaseClick}
+                      >
+                        RELEASE
+                      </button>
+
+                      {selectedProject.liveUrl ? (
+                        <a
+                          href={selectedProject.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="pc-action-btn pc-btn-primary"
+                        >
+                          LIVE VIEW
+                        </a>
+                      ) : (
+                        <span className="pc-action-btn pc-btn-disabled">LOCKED</span>
+                      )}
+
+                      {selectedProject.codeUrl ? (
+                        <a
+                          href={selectedProject.codeUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="pc-action-btn pc-btn-secondary"
+                        >
+                          VIEW CODE
+                        </a>
+                      ) : (
+                        <span className="pc-action-btn pc-btn-disabled">PRIVATE</span>
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  <div className="pc-empty-state">
+                    {releaseMessage ? (
+                      <div className="pc-release-message">
+                        {releaseMessage}
+                      </div>
+                    ) : (
+                      "SELECT A PROJECT TO VIEW DATA"
+                    )}
+                  </div>
+                )}
+              </div>
+            </>
+          ) : (
+            <div className="pc-projects-list-container">
+              {projects.map((project) => (
+                <div 
+                  key={project.id} 
+                  className="pc-project-card"
+                  onMouseEnter={() => setHoveredProject(project)}
+                  onMouseLeave={() => setHoveredProject(null)}
+                >
+                  <div className="pc-card-header">
+                    <span className="pc-card-id">NO. {project.id}</span>
+                    <span className="pc-card-category">{project.category}</span>
+                  </div>
+                  <div className="pc-card-content-wrap">
+                    <div className="pc-card-left">
+                      <div className="pc-card-image-container">
+                        {project.image ? (
+                          <img src={project.image} alt={project.title} className="pc-card-image" />
+                        ) : (
+                          <div className="pc-card-no-image">NO IMAGE</div>
+                        )}
+                      </div>
+                      <div className="pc-card-actions">
+                        <button 
+                          className="pc-card-action-btn pc-card-btn-withdraw"
+                          onClick={() => onWithdraw && onWithdraw(project)}
+                        >
+                          POKEDEX
+                        </button>
+                        {project.liveUrl ? (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="pc-card-action-btn pc-card-btn-primary"
+                          >
+                            LIVE VIEW
+                          </a>
+                        ) : (
+                          <span className="pc-card-action-btn pc-card-btn-disabled">LOCKED</span>
+                        )}
+                        {project.codeUrl ? (
+                          <a
+                            href={project.codeUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="pc-card-action-btn pc-card-btn-secondary"
+                          >
+                            VIEW CODE
+                          </a>
+                        ) : (
+                          <span className="pc-card-action-btn pc-card-btn-disabled">PRIVATE</span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="pc-card-right">
+                      <h3>{project.title}</h3>
+                      <p className="pc-card-desc">{project.description}</p>
+                      
+                      {project.contributions && (
+                        <div className="pc-card-contributions">
+                          <h4>What I Did:</h4>
+                          <ul>
+                            {project.contributions.map((c, idx) => (
+                              <li key={idx}>{c}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      <div className="pc-card-stack">
+                        {project.stack.map(tech => (
+                          <span key={tech} className="pc-tech-tag">{tech}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
           {/* Status Bar */}
           <div className="pc-status-bar">
