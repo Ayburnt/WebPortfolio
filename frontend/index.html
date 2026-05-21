@@ -5,6 +5,8 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#020610" />
   <title>Mark Ivanbern Loque | Portfolio</title>
   <meta name="description"
     content="Portfolio of Mark Ivanbern Loque — Full-Stack Developer specializing in React, FastAPI, and modern web technologies. Available for remote opportunities worldwide." />
@@ -24,6 +26,15 @@
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then((reg) => console.log('SW Registered!', reg.scope))
+          .catch((err) => console.warn('SW Registration Failed:', err));
+      });
+    }
+  </script>
 </body>
 
 </html>

@@ -3960,3 +3960,325 @@ html {
   from { transform: scale(0.85); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
+
+/* === Weather Particles === */
+.rain-drop {
+  position: absolute;
+  width: 2px;
+  height: 16px;
+  background: linear-gradient(to bottom, rgba(16, 185, 129, 0.4), rgba(59, 130, 246, 0.7));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  animation: rainFall var(--fall-duration, 1.2s) linear infinite;
+}
+
+@keyframes rainFall {
+  0% {
+    top: -20px;
+    transform: translateX(0) rotate(12deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    top: 110%;
+    transform: translateX(-35px) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+.snow-flake {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 50%;
+  animation: snowFall var(--fall-duration, 8s) linear infinite, snowSway 4s ease-in-out infinite alternate;
+}
+
+@keyframes snowFall {
+  0% {
+    top: -20px;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    top: 110%;
+    opacity: 0;
+  }
+}
+
+@keyframes snowSway {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(30px);
+  }
+}
+
+.pixel-cloud {
+  position: absolute;
+  width: 100px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.45;
+  animation: cloudDrift var(--drift-duration, 35s) linear infinite;
+}
+
+.cloud-main {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+}
+
+.cloud-top-1 {
+  position: absolute;
+  bottom: 16px;
+  left: 15px;
+  width: 40px;
+  height: 12px;
+  background: #ffffff;
+  border-radius: 2px;
+}
+
+.cloud-top-2 {
+  position: absolute;
+  bottom: 16px;
+  left: 45px;
+  width: 30px;
+  height: 20px;
+  background: #ffffff;
+  border-radius: 2px;
+}
+
+@keyframes cloudDrift {
+  0% {
+    left: -120px;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.45;
+  }
+  90% {
+    opacity: 0.45;
+  }
+  100% {
+    left: 110%;
+    opacity: 0;
+  }
+}
+
+.lightning-flash {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  animation: lightningTrigger 14s infinite;
+}
+
+@keyframes lightningTrigger {
+  0%, 93%, 95%, 97%, 100% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 0.75;
+  }
+  96% {
+    opacity: 0.4;
+  }
+  98% {
+    opacity: 0.85;
+  }
+}
+
+/* === Lighthouse Core Web Vitals Panel === */
+.lighthouse-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 30px auto 10px;
+  padding: 15px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.lighthouse-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: clamp(8px, 1.2vw, 10px);
+  color: #10b981;
+  text-shadow: 0 0 4px rgba(16, 185, 129, 0.4);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.lighthouse-scores-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  width: 100%;
+  padding: 18px 15px;
+  background: rgba(2, 6, 16, 0.85);
+  border: 3px double #10b981;
+  border-radius: 4px;
+  box-shadow: inset 0 0 10px rgba(16, 185, 129, 0.15), 0 4px 10px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+.lighthouse-scores-container::before {
+  content: "LIGHTHOUSE AUDIT: PASSED (100%)";
+  position: absolute;
+  top: -9px;
+  left: 20px;
+  background: #020610;
+  color: #10b981;
+  padding: 0 8px;
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+
+.lighthouse-score-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: help;
+}
+
+.lighthouse-dial {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.lighthouse-score-item:hover .lighthouse-dial {
+  transform: scale(1.05);
+}
+
+.lighthouse-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.lighthouse-bg-circle {
+  fill: none;
+  stroke: rgba(16, 185, 129, 0.15);
+  stroke-width: 5;
+}
+
+.lighthouse-value-circle {
+  fill: none;
+  stroke: #10b981;
+  stroke-width: 5;
+  stroke-linecap: square;
+  filter: drop-shadow(0 0 2px #10b981);
+}
+
+.lighthouse-number {
+  position: absolute;
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 0 5px #10b981;
+}
+
+.lighthouse-label {
+  margin-top: 10px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: clamp(6px, 0.8vw, 8px);
+  color: #9ca3af;
+  text-align: center;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.lighthouse-score-item:hover .lighthouse-label {
+  color: #ffffff;
+}
+
+/* Tooltips */
+.lighthouse-tooltip {
+  position: absolute;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%) translateY(5px);
+  background: #091312;
+  border: 2px solid #10b981;
+  border-radius: 4px;
+  padding: 12px;
+  width: 190px;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.6), inset 0 0 8px rgba(16, 185, 129, 0.2);
+}
+
+.lighthouse-score-item:hover .lighthouse-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.lighthouse-tooltip-header {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  color: #10b981;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed rgba(16, 185, 129, 0.3);
+  padding-bottom: 6px;
+}
+
+.lighthouse-tooltip-vitals {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lighthouse-vital-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: #d1d5db;
+}
+
+.lighthouse-vital-val {
+  color: #10b981;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .lighthouse-scores-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
