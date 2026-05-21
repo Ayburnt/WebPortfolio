@@ -1,11 +1,18 @@
 import { useState, useRef } from 'react'
 import hoohSpritesheet from '../animation/Hooh.png'
+import useBatteryStatus from '../hooks/useBatteryStatus'
 
 function PokedexDevice({ profile, onBegin, isStarting, onButtonClick }) {
   const [feathers, setFeathers] = useState([])
   const featherIdRef = useRef(0)
+  const { charging, level } = useBatteryStatus()
 
-
+  let batteryStatus = 'high'
+  if (charging) {
+    batteryStatus = 'charging'
+  } else if (level <= 0.20) {
+    batteryStatus = 'low'
+  }
 
   function handleHoohClick(e) {
     e.stopPropagation()
@@ -51,6 +58,14 @@ function PokedexDevice({ profile, onBegin, isStarting, onButtonClick }) {
         <span></span>
         <span></span>
         <span></span>
+      </div>
+
+      <div className="pokedex-battery-indicator" aria-hidden="true">
+        <span className="pokedex-battery-label">PWR</span>
+        <div 
+          className={`pokedex-battery-led pokedex-battery-led--${batteryStatus}`} 
+          title={`Battery: ${Math.round(level * 100)}%${charging ? ' (Charging)' : ''}`}
+        />
       </div>
 
       <div className="pokedex-dial-shell" aria-hidden="true">

@@ -596,3 +596,97 @@
 .settings-toggle-btn.theme-day:hover {
   background-color: #bae6fd !important;
 }
+
+/* PokeNav Battery charging pulse styles */
+.pokenav-signal--charging {
+  animation: pokenavBatteryPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pokenavBatteryPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* PokeNav status header group styles */
+.pokenav-status-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pokenav-signal-status {
+  display: flex;
+  align-items: center;
+}
+
+.pokenav-battery-status {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.75rem;
+}
+
+.pokenav-battery-status--charging {
+  animation: pokenavBatteryPulse 1.6s ease-in-out infinite;
+}
+
+/* Simulation Controls in settings page */
+.settings-divider {
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  color: #4b5563;
+  margin: 15px 0 8px 0;
+  border-bottom: 1px dashed #9ca3af;
+  padding-bottom: 2px;
+}
+
+.settings-sim-item {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.settings-sim-item .settings-label {
+  font-size: 0.7rem;
+  color: #4b5563;
+}
+
+.settings-btn-group {
+  display: flex;
+  width: 100%;
+  gap: 4px;
+}
+
+.pokenav-sim-btn {
+  flex: 1;
+  font-family: monospace;
+  font-size: 0.65rem;
+  font-weight: bold;
+  padding: 4px 2px;
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: 1.5px solid #9ca3af;
+  border-radius: 3px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+  box-shadow: 1px 1px 0 #9ca3af;
+}
+
+.pokenav-sim-btn:hover {
+  background-color: #e5e7eb;
+}
+
+.pokenav-sim-btn.active {
+  background-color: #10b981 !important;
+  color: white !important;
+  border-color: #047857 !important;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+

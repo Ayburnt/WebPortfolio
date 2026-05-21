@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import usePokedexSound from '../hooks/usePokedexSound';
 import usePokeRadio from '../hooks/usePokeRadio';
+import useBatteryStatus from '../hooks/useBatteryStatus';
+import useNetworkStatus from '../hooks/useNetworkStatus';
 import '../assets/styles/pokeNav.css';
 import HoennMapImg from '../assets/HoennMap.png';
 import {
@@ -13,6 +15,7 @@ import {
   RadioIcon,
   PhoneIcon,
   SignalIcon,
+  BatteryIcon,
   SettingsIcon,
 } from './PokeNavIcons';
 
@@ -65,6 +68,22 @@ function PokeNav({ isOpen, onClose }) {
   const radio = usePokeRadio();
   const [currentTime, setCurrentTime] = useState(new Date());
   const [currentLocation, setCurrentLocation] = useState('Hoenn Region');
+  const { charging, level } = useBatteryStatus();
+  const network = useNetworkStatus();
+
+  let batteryColor = '#10b981'; // Green
+  if (level <= 0.20) {
+    batteryColor = '#ef4444'; // Red
+  } else if (level <= 0.50) {
+    batteryColor = '#f59e0b'; // Amber
+  }
+
+  let networkColor = '#10b981'; // Green
+  if (!network.online) {
+    networkColor = '#ef4444'; // Red
+  } else if (network.bars <= 2) {
+    networkColor = '#f59e0b'; // Amber
+  }
 
   const [bgmVolume, setBgmVolume] = useState(() => {
     try {
@@ -167,6 +186,49 @@ function PokeNav({ isOpen, onClose }) {
     }));
   };
 
+  const handleSimBattery = (lvl, chg) => {
+    try {
+      if (lvl === null) {
+        localStorage.removeItem('pokedex-sim-battery');
+        localStorage.removeItem('pokedex-sim-charging');
+      } else {
+        localStorage.setItem('pokedex-sim-battery', String(lvl));
+        localStorage.setItem('pokedex-sim-charging', String(chg));
+      }
+      window.dispatchEvent(new Event('pokedex-sim-update'));
+      if (playClick) playClick();
+    } catch (e) {}
+  };
+
+  const handleSimNetwork = (barsVal) => {
+    try {
+      if (barsVal === null) {
+        localStorage.removeItem('pokedex-sim-network-bars');
+      } else {
+        localStorage.setItem('pokedex-sim-network-bars', String(barsVal));
+      }
+      window.dispatchEvent(new Event('pokedex-sim-update'));
+      if (playClick) playClick();
+    } catch (e) {}
+  };
+
+  const currentSimBattery = localStorage.getItem('pokedex-sim-battery');
+  const currentSimNetwork = localStorage.getItem('pokedex-sim-network-bars');
+
+  let activeSimBattery = 'live';
+  if (currentSimBattery !== null) {
+    if (currentSimBattery === '0.15') activeSimBattery = 'low';
+    else if (currentSimBattery === '0.45') activeSimBattery = 'med';
+    else if (currentSimBattery === '1' || currentSimBattery === '1.0') activeSimBattery = 'full';
+  }
+
+  let activeSimNetwork = 'live';
+  if (currentSimNetwork !== null) {
+    if (currentSimNetwork === '0') activeSimNetwork = 'offline';
+    else if (currentSimNetwork === '2') activeSimNetwork = 'weak';
+    else if (currentSimNetwork === '4') activeSimNetwork = 'full';
+  }
+
   useEffect(() => {
     if (!isOpen) return;
     const timer = setInterval(() => {
@@ -227,9 +289,20 @@ function PokeNav({ isOpen, onClose }) {
             <div className="pokenav-time">
               {currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
             </div>
-            <div className="pokenav-signal">
-              <SignalIcon size={14} color="#10b981" />
-              <span>100%</span>
+            <div className="pokenav-status-group">
+              <div 
+                className="pokenav-signal-status"
+                title={network.online ? `Signal: ${network.effectiveType.toUpperCase()}` : 'Offline'}
+              >
+                <SignalIcon size={14} color={networkColor} bars={network.bars} />
+              </div>
+              <div 
+                className={`pokenav-battery-status ${charging ? 'pokenav-battery-status--charging' : ''}`}
+                title={`Battery: ${Math.round(level * 100)}%${charging ? ' (Charging)' : ''}`}
+              >
+                <BatteryIcon size={14} color={batteryColor} level={level} charging={charging} />
+                <span style={{ color: batteryColor }}>{Math.round(level * 100)}%</span>
+              </div>
             </div>
           </div>
 
@@ -397,6 +470,60 @@ function PokeNav({ isOpen, onClose }) {
                     >
                       {viewMode === 'grid' ? 'GRID VIEW' : 'LIST VIEW'}
                     </button>
+                  </div>
+
+                  <div className="settings-divider">STATUS OVERRIDES</div>
+
+                  <div className="settings-item settings-sim-item">
+                    <span className="settings-label">BATTERY SIM</span>
+                    <div className="settings-btn-group">
+                      <button 
+                        type="button" 
+                        className={`pokenav-sim-btn ${activeSimBattery === 'live' ? 'active' : ''}`}
+                        onClick={() => handleSimBattery(null, null)}
+                      >LIVE</button>
+                      <button 
+                        type="button" 
+                        className={`pokenav-sim-btn ${activeSimBattery === 'low' ? 'active' : ''}`}
+                        onClick={() => handleSimBattery(0.15, false)}
+                      >LOW</button>
+                      <button 
+                        type="button" 
+                        className={`pokenav-sim-btn ${activeSimBattery === 'med' ? 'active' : ''}`}
+                        onClick={() => handleSimBattery(0.45, false)}
+                      >MED</button>
+                      <button 
+                        type="button" 
+                        className={`pokenav-sim-btn ${activeSimBattery === 'full' ? 'active' : ''}`}
+                        onClick={() => handleSimBattery(1.0, true)}
+                      >FULL ⚡</button>
+                    </div>
+                  </div>
+
+                  <div className="settings-item settings-sim-item">
+                    <span className="settings-label">SIGNAL SIM</span>
+                    <div className="settings-btn-group">
+                      <button 
+                        type="button" 
+                        className={`pokenav-sim-btn ${activeSimNetwork === 'live' ? 'active' : ''}`}
+                        onClick={() => handleSimNetwork(null)}
+                      >LIVE</button>
+                      <button 
+                        type="button" 
+                        className={`pokenav-sim-btn ${activeSimNetwork === 'offline' ? 'active' : ''}`}
+                        onClick={() => handleSimNetwork(0)}
+                      >OFFLINE</button>
+                      <button 
+                        type="button" 
+                        className={`pokenav-sim-btn ${activeSimNetwork === 'weak' ? 'active' : ''}`}
+                        onClick={() => handleSimNetwork(2)}
+                      >WEAK</button>
+                      <button 
+                        type="button" 
+                        className={`pokenav-sim-btn ${activeSimNetwork === 'full' ? 'active' : ''}`}
+                        onClick={() => handleSimNetwork(4)}
+                      >FULL</button>
+                    </div>
                   </div>
                 </div>
               </div>

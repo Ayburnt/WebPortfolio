@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import useBatteryStatus from '../hooks/useBatteryStatus'
 
 const NAV_ITEMS = [
   { href: '#about', label: 'ABOUT' },
@@ -17,6 +18,16 @@ function PokedexHeader({ onReset, isMenuOpen, toggleMenu }) {
   const pendingScrollYRef = useRef(0)
   const rafIdRef = useRef(0)
   const isTickingRef = useRef(false)
+  const { charging, level } = useBatteryStatus()
+
+  let batteryStatus = 'high'
+  if (charging) {
+    batteryStatus = 'charging'
+  } else if (level <= 0.20) {
+    batteryStatus = 'low'
+  } else if (level <= 0.50) {
+    batteryStatus = 'medium'
+  }
 
   useEffect(() => {
     function handleEscapeKey(event) {
@@ -107,9 +118,18 @@ function PokedexHeader({ onReset, isMenuOpen, toggleMenu }) {
         </div>
 
         <div className="brand-lights" aria-hidden="true">
-          <span className="brand-light brand-light--red"></span>
-          <span className="brand-light brand-light--amber"></span>
-          <span className="brand-light brand-light--green"></span>
+          <span 
+            className={`brand-light brand-light--red ${batteryStatus === 'low' ? 'brand-light--flash-red' : 'brand-light--dim'}`}
+            title={batteryStatus === 'low' ? `Battery Warning: Low (${Math.round(level * 100)}%)` : 'System OK'}
+          ></span>
+          <span 
+            className={`brand-light brand-light--amber ${batteryStatus === 'medium' ? 'brand-light--active brand-light--amber' : 'brand-light--dim'}`}
+            title={`Battery: Medium (${Math.round(level * 100)}%)`}
+          ></span>
+          <span 
+            className={`brand-light brand-light--green ${batteryStatus === 'charging' ? 'brand-light--pulse-green' : batteryStatus === 'high' ? 'brand-light--active brand-light--green' : 'brand-light--dim'}`}
+            title={batteryStatus === 'charging' ? `Charging (${Math.round(level * 100)}%)` : `Battery: High (${Math.round(level * 100)}%)`}
+          ></span>
         </div>
 
         <a className="portfolio-title" href="#about">

@@ -173,16 +173,37 @@ export function PhoneIcon({ size = 24, color = 'currentColor' }) {
   );
 }
 
-export function SignalIcon({ size = 16, color = 'currentColor' }) {
+export function SignalIcon({ size = 16, color = 'currentColor', bars = 4 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ imageRendering: 'pixelated' }}>
-      <rect x="1" y="11" width="2.5" height="4" rx="0.5" fill={color}/>
-      <rect x="4.5" y="8" width="2.5" height="7" rx="0.5" fill={color}/>
-      <rect x="8" y="5" width="2.5" height="10" rx="0.5" fill={color}/>
-      <rect x="11.5" y="2" width="2.5" height="13" rx="0.5" fill={color}/>
+      <rect x="1" y="11" width="2.5" height="4" rx="0.5" fill={color} opacity={bars >= 1 ? 1 : 0.2}/>
+      <rect x="4.5" y="8" width="2.5" height="7" rx="0.5" fill={color} opacity={bars >= 2 ? 1 : 0.2}/>
+      <rect x="8" y="5" width="2.5" height="10" rx="0.5" fill={color} opacity={bars >= 3 ? 1 : 0.2}/>
+      <rect x="11.5" y="2" width="2.5" height="13" rx="0.5" fill={color} opacity={bars >= 4 ? 1 : 0.2}/>
     </svg>
   );
 }
+
+export function BatteryIcon({ size = 16, color = 'currentColor', level = 1.0, charging = false }) {
+  const fillWidth = Math.round(level * 7); // Max 7 pixels fill width
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ imageRendering: 'pixelated' }}>
+      {/* Outer border */}
+      <rect x="2" y="4" width="10" height="8" rx="1" fill="none" stroke={color} strokeWidth="1.2"/>
+      {/* Battery cap */}
+      <rect x="12" y="6" width="1.5" height="4" rx="0.5" fill={color}/>
+      {/* Inner charge levels */}
+      {charging ? (
+        // Lightning bolt icon inside if charging
+        <path d="M7 5 L5 9 H8 L6 11" stroke={color} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+      ) : (
+        // Standard charge block
+        fillWidth > 0 && <rect x="3.5" y="5.5" width={fillWidth} height="5" fill={color}/>
+      )}
+    </svg>
+  );
+}
+
 
 export function SettingsIcon({ size = 20, color = 'currentColor' }) {
   return (
