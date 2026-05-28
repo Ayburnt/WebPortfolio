@@ -106,7 +106,7 @@ export const CERTIFICATION_ENTRIES = [
     }
 
   },
-  
+
   {
     id: 'C02',
     name: 'ChatGPT Unleashed: Smart Prompting for Smarter Work',
@@ -344,7 +344,7 @@ export const CONTACT_CTA = {
   title: 'Ready to Start a Project?',
   summary: "I'm always interested in hearing about new opportunities and collaborations.",
   actionText: 'GET IN TOUCH',
-  actionHref: 'mailto:ivanber024@gmail.com',
+  actionHref: 'mailto:ivanbern024@gmail.com',
 }
 
 export const FOOTER_COPY = '(c) 2026 Mark Ivanbern Loque. All rights reserved.'
