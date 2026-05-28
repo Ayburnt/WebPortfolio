@@ -12,12 +12,15 @@ import ProjectPCBox from '../components/ProjectPCBox'
 import ContactSection from './ContactSection'
 import ProjectPokedexModal from '../components/ProjectPokedexModal'
 import SaveGameDialog from '../components/SaveGameDialog'
+import JournalModal from '../components/JournalModal'
 import useRevealOnScroll from '../hooks/useRevealOnScroll'
 import usePokedexSound from '../hooks/usePokedexSound'
 import {
   CERTIFICATION_ENTRIES,
+  EDUCATION_ENTRIES,
   EMPTY_BADGE_SLOTS,
   EXPERIENCE_ENTRIES,
+  JOURNAL_ENTRIES,
   PROJECT_ENTRIES,
   RESUME_URL,
   SKILL_CAROUSEL_ITEMS,
@@ -33,6 +36,7 @@ const BALL_RELEASE_DURATION_MS = 560
 function PortfolioMainSection() {
   const [activeSkillIndex, setActiveSkillIndex] = useState(0)
   const [selectedProject, setSelectedProject] = useState(null)
+  const [selectedJournal, setSelectedJournal] = useState(null)
   const [isSaveDialogOpen, setIsSaveDialogOpen] = useState(false)
   const [selectedBadge, setSelectedBadge] = useState(null)
   const { playClick } = usePokedexSound()
@@ -61,7 +65,9 @@ function PortfolioMainSection() {
   const [profileRef, profileVisible] = useRevealOnScroll()
   const [skillsRef, skillsVisible] = useRevealOnScroll()
   const [experienceRef, experienceVisible] = useRevealOnScroll()
+  const [educationRef, educationVisible] = useRevealOnScroll()
   const [certificationsRef, certificationsVisible] = useRevealOnScroll()
+  const [journalRef, journalVisible] = useRevealOnScroll()
   const [projectsRef, projectsVisible] = useRevealOnScroll()
   const [contactRef, contactVisible] = useRevealOnScroll()
 
@@ -520,6 +526,46 @@ function PortfolioMainSection() {
         </div>
       </section>
 
+      <section ref={educationRef} className={`education-shell reveal-block ${educationVisible ? 'reveal-block--visible' : ''}`} id="education" aria-labelledby="education-title">
+        <header className="education-intro">
+          <h2 id="education-title">Trainer Academy</h2>
+          <p>Education & Training Background</p>
+        </header>
+
+        <div className="education-list">
+          {EDUCATION_ENTRIES.map((entry) => (
+            <article
+              className="education-card"
+              key={`${entry.degree}-${entry.school}`}
+              aria-label={`${entry.degree} at ${entry.school}`}
+            >
+              <div className="education-card-head">
+                <div className="education-icon" aria-hidden="true">
+                  EDU
+                </div>
+
+                <div className="education-meta">
+                  <h3>{entry.degree}</h3>
+                  <p className="education-school">{entry.school}</p>
+                  <p className="education-details">{entry.period}</p>
+                </div>
+
+                <p className="education-badge">{entry.status}</p>
+              </div>
+
+              <div className="education-highlights">
+                <h4>Key Highlights:</h4>
+                <ul>
+                  {entry.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section ref={certificationsRef} className={`certifications-shell reveal-block ${certificationsVisible ? 'reveal-block--visible' : ''}`} id="certifications" aria-labelledby="certifications-title">
         <header className="certifications-intro">
           <h2 id="certifications-title">Certification Badges</h2>
@@ -560,6 +606,68 @@ function PortfolioMainSection() {
         </div>
       </section>
 
+      <section ref={journalRef} className={`journal-shell reveal-block ${journalVisible ? 'reveal-block--visible' : ''}`} id="journal" aria-labelledby="journal-title">
+        <header className="journal-intro">
+          <h2 id="journal-title">Trainer's Journal</h2>
+          <p>Writeups & Technical Articles</p>
+        </header>
+
+        <div className="journal-list">
+          {JOURNAL_ENTRIES.map((entry) => (
+            <article
+              className="journal-card"
+              key={entry.id}
+            >
+              <div className="journal-card-head">
+                <div className="journal-date" aria-hidden="true">
+                  {entry.date}
+                </div>
+                <div className="journal-meta">
+                  <h3>{entry.title}</h3>
+                  <p className="journal-platform">{entry.platform}</p>
+                </div>
+              </div>
+
+              <p className="journal-summary">{entry.summary}</p>
+
+              <div className="journal-footer">
+                <ul className="journal-tags" aria-label={`Tags for ${entry.title}`}>
+                  {entry.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+                {entry.content || entry.url ? (
+                  entry.content ? (
+                    <button
+                      type="button"
+                      className="journal-link"
+                      onClick={() => {
+                        try { if (playClick) playClick(); } catch (e) {}
+                        setSelectedJournal(entry);
+                      }}
+                    >
+                      Read →
+                    </button>
+                  ) : (
+                    <a
+                      className="journal-link"
+                      href={entry.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => { try { if (playClick) playClick(); } catch (e) {} }}
+                    >
+                      Read →
+                    </a>
+                  )
+                ) : (
+                  <span className="journal-link journal-link--soon">Coming Soon</span>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section ref={projectsRef} className={`projects-shell reveal-block ${projectsVisible ? 'reveal-block--visible' : ''}`} id="projects" aria-labelledby="projects-title">
         <header className="projects-intro">
           <h2 id="projects-title">Captured Projects</h2>
@@ -578,10 +686,15 @@ function PortfolioMainSection() {
         onClose={() => setSelectedProject(null)}
       />
 
-      <SaveGameDialog
+       <SaveGameDialog
         isOpen={isSaveDialogOpen}
         onClose={() => setIsSaveDialogOpen(false)}
         fileUrl={RESUME_URL}
+      />
+
+      <JournalModal
+        journal={selectedJournal}
+        onClose={() => setSelectedJournal(null)}
       />
 
       {selectedBadge && (

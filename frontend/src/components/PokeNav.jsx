@@ -23,7 +23,9 @@ const NAV_ITEMS = [
   { href: '#about',          label: 'Trainer Card', locationName: 'Littleroot Town', Icon: TrainerCardIcon, top: '75%', left: '20%' },
   { href: '#skills',         label: 'Skill Dex',    locationName: 'Rustboro City',   Icon: SkillDexIcon,    top: '40%', left: '15%' },
   { href: '#experience',     label: 'Journey',      locationName: 'Route 110',       Icon: JourneyIcon,     top: '50%', left: '50%' },
+  { href: '#education',      label: 'Academy',      locationName: 'Trainer School',  Icon: JourneyIcon,     top: '60%', left: '35%' },
   { href: '#certifications', label: 'Badges',       locationName: 'Lilycove City',   Icon: BadgeIcon,       top: '35%', left: '75%' },
+  { href: '#journal',        label: 'Journal',      locationName: 'Slateport City',  Icon: PCBoxIcon,       top: '55%', left: '65%' },
   { href: '#projects',       label: 'PC Box',       locationName: 'Mossdeep City',   Icon: PCBoxIcon,       top: '40%', left: '85%' },
 ];
 

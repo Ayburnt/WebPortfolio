@@ -6,6 +6,7 @@ import PokedexHeroSection from './sections/PokedexHeroSection'
 import PortfolioMainSection from './sections/PortfolioMainSection'
 import PokeNav from './components/PokeNav'
 import WildEncounterIntro from './components/WildEncounterIntro'
+import LoadingScreen from './components/LoadingScreen'
 import usePokedexSound from './hooks/usePokedexSound'
 import littlerootBgm from './assets/littleroot.webm'
 
@@ -16,6 +17,7 @@ function App() {
   const [isStarting, setIsStarting] = useState(false)
   const [showWildEncounter, setShowWildEncounter] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const [isNightMode, setIsNightMode] = useState(() => {
     try {
       return localStorage.getItem('pokedex-night-mode') === 'true'
@@ -173,7 +175,9 @@ function App() {
   const isIntroOrEncounter = !hasStarted || showWildEncounter;
 
   return (
-    <main className={`world ${hasStarted ? 'world--active' : ''} ${isNightMode ? 'world--night' : ''}`}>
+    <>
+      {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
+      <main className={`world ${hasStarted ? 'world--active' : ''} ${isNightMode ? 'world--night' : ''}`}>
       
       {isIntroOrEncounter && (
         <>
@@ -265,6 +269,7 @@ function App() {
         </div>
       )}
     </main>
+    </>
   )
 }
 

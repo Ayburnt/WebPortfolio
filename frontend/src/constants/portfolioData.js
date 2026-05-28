@@ -90,6 +90,125 @@ export const EXPERIENCE_ENTRIES = [
   },
 ]
 
+export const EDUCATION_ENTRIES = [
+  {
+    degree: 'Bachelor of Science in Information Technology',
+    school: 'Cavite State University - Bacoor Campus',
+    period: '2022 - 2026',
+    status: 'Graduated',
+    highlights: [
+      'Capstone Project: PetSos — AI-Powered Stray Animal Rescue System',
+      'Full-Stack Web Development Track',
+      'Database Design & Administration',
+      'Network & Cybersecurity Fundamentals',
+    ],
+  },
+]
+
+export const JOURNAL_ENTRIES = [
+  {
+    id: 'J01',
+    title: 'Building a Pokémon-Themed Portfolio with React',
+    summary: 'How I turned my developer portfolio into an interactive Pokédex experience — from Pokéball capture animations to wild encounter intros.',
+    date: '2026',
+    tags: ['React', 'CSS Animations', 'Creative Dev'],
+    url: null,
+    platform: 'Local Log',
+    content: [
+      {
+        section: "THE VISION",
+        paragraphs: [
+          "Most portfolios are static list-based résumés. I wanted mine to feel alive. Inspired by the classic Generation III Game Boy Advance games (Pokémon Ruby/Sapphire/Emerald), I set out to build a fully interactive developer web-portfolio structured like a Pokédex and PokeNav device.",
+          "The goal wasn't just visual styling, but creating an immersive experience using retro sound effects, animations, dynamic day/night environments, and a fully functional sidebar device."
+        ]
+      },
+      {
+        section: "1. THE WILD ENCOUNTER INTRO",
+        paragraphs: [
+          "To set the nostalgic gaming tone immediately, the site starts with a wild encounter screen. Using custom CSS keyframe animations, I engineered a high-speed screen-sweep pattern and a pixelated flash transition that mimics entering a wild battle.",
+          "Once the transition completes, the background music (Littleroot Town theme) fades in, and the trainer is prompted to begin their journey."
+        ]
+      },
+      {
+        section: "2. THE AVATAR CAPTURE MACHINE",
+        paragraphs: [
+          "One of the key interactive details is the Pokéball catch mechanic. Clicking the Pokéball on the profile picture triggers a state machine:",
+          "• THROW: Speed lines overlay the screen as the ball is projected towards the trainer avatar.",
+          "• IMPACT: The avatar fades as a smoke poof appears, showing the ball opening.",
+          "• SHAKE: The ball shakes three times with custom frame-by-frame sprite swapping.",
+          "• CAPTURE: A custom burst animation triggers, and the status updates to 'CAUGHT', changing the avatar and unlocking a new sound effect."
+        ]
+      },
+      {
+        section: "3. GYM BADGES FOR CERTIFICATIONS",
+        paragraphs: [
+          "Instead of a plain list of certs, each certificate is styled as a Gym Badge. I designed a custom badge slot case with glowing neon borders. Hovering or clicking a slot reveals the certificate details in a retro modal overlay, allowing recruiters to inspect the credentials like a true Pokémon League inspector."
+        ]
+      },
+      {
+        section: "4. THE POKENAV SYSTEM",
+        paragraphs: [
+          "The navigation menu is a sidebar shaped like a PokeNav. It features an interactive map of Hoenn (where cities link to page sections), a functioning radio player using the Web Audio API that streams different retro tracks, live battery and network status, and configuration settings (e.g. SFX/BGM volume sliders, day/night route toggles, grid/list view)."
+        ]
+      },
+      {
+        section: "CONCLUSION",
+        paragraphs: [
+          "Building this was a masterclass in CSS state animations, coordinate layouts, and asset management in React. It shows that professional info doesn't have to be boring—it can be an adventure!"
+        ]
+      }
+    ]
+  },
+  {
+    id: 'J02',
+    title: 'Lessons From My First Year as a Full-Stack Developer',
+    summary: 'Reflections on shipping production code, working with CI/CD pipelines, and the gap between tutorial projects and real-world systems.',
+    date: '2026',
+    tags: ['Career', 'Full-Stack', 'Growth'],
+    url: null,
+    platform: 'Local Log',
+    content: [
+      {
+        section: "THE SHOCK OF THE REAL WORLD",
+        paragraphs: [
+          "Nothing quite prepares you for the transition from clean sandbox tutorial code to real-world production environments. In my first year as a full-stack developer, I quickly learned that coding is only about 40% of the job.",
+          "The remaining 60% consists of deciphering legacy architecture, optimizing complex database queries, handling asynchronous race conditions, and keeping systems running smoothly under load."
+        ]
+      },
+      {
+        section: "CI/CD PIPELINES AND CODE COMPASSION",
+        paragraphs: [
+          "Before shipping commercial products, automated testing and robust CI/CD pipelines seemed like optional boilerplate. Today, they are my lifeline. I learned the hard way that a single manual database migration or an unverified deployment script can lead to unplanned downtime.",
+          "Code reviews also taught me to separate my ego from my work. Good feedback isn't criticism; it is collaborative quality assurance that protects the integrity of the system."
+        ]
+      },
+      {
+        section: "COLLABORATIVE DEVELOPMENT (AND AN UNEXPECTED SPARK)",
+        paragraphs: [
+          "One of the biggest surprises of my first year was how programming brought me closer to people. Working on a fast-paced development team means collaborating tightly under pressure.",
+          "During these long sessions, I started working very closely with a girl on my team. She is incredibly talented at programming, and as we spent hours collaborating, she helped me immensely with my coding challenges. No matter how complex the bugs or tight the deadlines, she was always there for me, offering guidance and support.",
+          "Through these debug sessions, sharing the frustration of stubborn API errors and the high of finally getting a feature to compile, I realized I was falling for her. Seeing her technical brilliance in action and experiencing how she was always by my side made me realize she wasn't just an amazing developer, but someone who brought genuine warmth, patience, and joy into the daily grind of commits and hotfixes. Navigating the complexities of codebases together made me realize how much brighter the workspace was whenever she was part of the sprint."
+        ]
+      },
+      {
+        section: "CONCLUSION",
+        paragraphs: [
+          "My first year was a steep learning curve technically, but it also taught me that the best software is built by teams that genuinely connect. Balancing backend architecture, frontend reactivity, and real-life connections has made me not just a better developer, but a happier one."
+        ]
+      }
+    ]
+  },
+  {
+    id: 'J03',
+    title: 'Integrating AI Into a Mobile Rescue App',
+    summary: 'How we used OpenAI\'s API in PetSos to triage and prioritize animal rescue cases — challenges, prompt engineering, and results.',
+    date: '2026',
+    tags: ['AI', 'React Native', 'OpenAI'],
+    url: null,
+    platform: 'Coming Soon',
+  },
+]
+
 export const CERTIFICATION_ENTRIES = [
   {
     id: 'C01',
