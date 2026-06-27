@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, lazy, Suspense } from 'react'
+import { useEffect, useRef, useState, lazy, Suspense, useCallback } from 'react'
 import profileAvatar from '../assets/Profile.png'
 import pokeballClosed from '../assets/pokeball-closed.png'
 import pokeballOpen from '../assets/pokeball-open.png'
@@ -11,10 +11,11 @@ import vfxThrowSpeedLines from '../assets/vfx-throw-speed-lines.png'
 import ProjectPCBox from '../components/ProjectPCBox'
 import ContactSection from './ContactSection'
 import useRevealOnScroll from '../hooks/useRevealOnScroll'
+import '../assets/styles/journalModal.css'
+import JournalModal from '../components/JournalModal'
 
 const ProjectPokedexModal = lazy(() => import('../components/ProjectPokedexModal'))
 const SaveGameDialog = lazy(() => import('../components/SaveGameDialog'))
-const JournalModal = lazy(() => import('../components/JournalModal'))
 import usePokedexSound from '../hooks/usePokedexSound'
 import {
   CERTIFICATION_ENTRIES,
@@ -62,6 +63,10 @@ function PortfolioMainSection() {
   const [touchStart, setTouchStart] = useState(null)
   const [touchEnd, setTouchEnd] = useState(null)
   const minSwipeDistance = 50
+
+  const handleCloseJournal = useCallback(() => {
+    setIsJournalOpen(false)
+  }, [])
 
   const [profileRef, profileVisible] = useRevealOnScroll()
   const [skillsRef, skillsVisible] = useRevealOnScroll()
@@ -366,8 +371,8 @@ function PortfolioMainSection() {
             </div>
 
             <div className="journal-layout-wrapper">
+              <div className="journal-tooltip">Trainer's Journal</div>
               <div className="journal-book-container">
-                <div className="journal-tooltip">Trainer's Journal</div>
                 <button 
                   type="button" 
                   className="closed-journal-book"
@@ -391,7 +396,16 @@ function PortfolioMainSection() {
                   <div className="book-spine"></div>
                   <div className="book-cover">
                     <span className="book-title">Trainer's<br/>Journal</span>
-                    <div className="book-emblem"></div>
+                    <div className="book-emblem">
+                      <svg viewBox="0 0 100 100" className="book-emblem-svg">
+                        <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" strokeWidth="4" />
+                        <path d="M 6 50 A 44 44 0 0 1 94 50" fill="none" stroke="currentColor" strokeWidth="4" />
+                        <line x1="6" y1="50" x2="94" y2="50" stroke="currentColor" strokeWidth="4" />
+                        <circle cx="50" cy="50" r="16" fill="#3a2c1f" stroke="currentColor" strokeWidth="4" />
+                        <circle cx="50" cy="50" r="7" fill="none" stroke="currentColor" strokeWidth="2.5" />
+                        <path d="M 25 25 A 35 35 0 0 1 75 25" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" />
+                      </svg>
+                    </div>
                   </div>
                   <div className="book-pages-edge"></div>
                 </button>
@@ -675,12 +689,10 @@ function PortfolioMainSection() {
           />
         )}
 
-        {isJournalOpen && (
-          <JournalModal
-            isOpen={isJournalOpen}
-            onClose={() => setIsJournalOpen(false)}
-          />
-        )}
+        <JournalModal
+          isOpen={isJournalOpen}
+          onClose={handleCloseJournal}
+        />
       </Suspense>
 
       {selectedBadge && (

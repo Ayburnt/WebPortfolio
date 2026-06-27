@@ -24,24 +24,25 @@
 
 .journal-tooltip {
   position: absolute;
-  top: -180px;
-  background: rgba(13, 17, 23, 0.9);
+  bottom: calc(100% + 6px);
+  right: 0;
+  background: rgba(13, 17, 23, 0.93);
   color: #17f4c1;
-  padding: 30px 50px;
-  border-radius: 36px;
+  padding: 4px 10px;
+  border-radius: 6px;
   font-family: 'Press Start 2P', cursive;
-  font-size: 45px; /* Will be ~10px after 0.22 scale */
+  font-size: 9px;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  transform: translateY(40px);
-  z-index: 20;
-  border: 10px solid #2d333d;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  transform: translateY(4px);
+  z-index: 200;
+  border: 1px solid #2d333d;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
 }
 
-.journal-book-container:hover .journal-tooltip {
+.journal-layout-wrapper:hover .journal-tooltip {
   opacity: 1;
   transform: translateY(0);
 }
@@ -50,7 +51,7 @@
   position: relative;
   width: 200px;
   height: 280px;
-  background-color: #3b2818;
+  background: radial-gradient(circle at 50% 50%, #4a3319 0%, #22150a 100%) !important;
   border-radius: 4px 12px 12px 4px;
   box-shadow: 
     inset 4px 0 10px rgba(0,0,0,0.5),
@@ -76,18 +77,15 @@
   top: 0;
   width: 20px;
   height: 100%;
-  background: linear-gradient(to right, #24160d, #3b2818 50%, #1e110a);
+  background: linear-gradient(to right, #24160d, #3b2818 50%, #1e110a) !important;
   border-radius: 4px 0 0 4px;
-  z-index: 2;
+  z-index: 3; /* Show on top of the cover */
 }
 
 .book-cover {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: 
-    linear-gradient(45deg, #4a3b2c, #3a2c1f),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
-  background-blend-mode: overlay;
+  background: radial-gradient(circle at 50% 50%, #4a3319 0%, #22150a 100%) !important;
   border-radius: 4px 12px 12px 4px;
   box-shadow: 
     inset 4px 0 10px rgba(0,0,0,0.6),
@@ -132,6 +130,11 @@
   border-radius: 50%;
   box-shadow: 0 0 10px rgba(0,0,0,0.5);
   margin-left: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #3a2c1f 0%, #1e110a 100%);
+  color: #e3b341;
 }
 
 .book-pages-edge {
@@ -233,6 +236,9 @@
 .jrnl-flipbook {
   box-shadow: 0 20px 50px rgba(0,0,0,0.6);
   transition: filter 0.5s ease;
+  overflow: hidden;
+  contain: layout;
+  isolation: isolate;
 }
 
 .jrnl-page {
@@ -314,19 +320,70 @@
 
 /* Hard Covers */
 .jrnl-page-cover {
-  background: #3b2818;
-  background-image: 
-    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, transparent 60%),
-    linear-gradient(45deg, #4a3424 25%, transparent 25%, transparent 75%, #4a3424 75%, #4a3424), 
-    linear-gradient(45deg, #4a3424 25%, transparent 25%, transparent 75%, #4a3424 75%, #4a3424);
-  background-size: 100% 100%, 20px 20px, 20px 20px;
-  background-position: 0 0, 0 0, 10px 10px;
-  color: #e3b341;
-  border: 1px solid #1a1007;
+  background: radial-gradient(circle at 50% 50%, #4a3319 0%, #22150a 100%);
+  color: #f1c453; /* Brighter premium gold */
+  border: 1px solid #0f0a05;
+  box-shadow: 
+    inset 0 0 30px rgba(0,0,0,0.8),
+    inset 0 0 10px rgba(0,0,0,0.5);
+  position: relative;
 }
 
-.jrnl-page-front { border-radius: 0 10px 10px 0; }
-.jrnl-page-back { border-radius: 10px 0 0 10px; }
+.jrnl-page-front { 
+  border-radius: 0 16px 16px 0; 
+  box-shadow: 
+    inset -5px 0 10px rgba(0,0,0,0.5),
+    10px 15px 30px rgba(0,0,0,0.4);
+}
+.jrnl-page-back { 
+  border-radius: 16px 0 0 16px; 
+  box-shadow: 
+    inset 5px 0 10px rgba(0,0,0,0.5),
+    -10px 15px 30px rgba(0,0,0,0.4);
+}
+
+/* Corner Protectors */
+.jrnl-cover-corner {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #ffd700 0%, #b8860b 50%, #ffd700 100%);
+  border: 1px solid #996515;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+.jrnl-cover-corner-tl {
+  top: 10px;
+  left: 10px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.jrnl-cover-corner-tr {
+  top: 10px;
+  right: 10px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.jrnl-cover-corner-bl {
+  bottom: 10px;
+  left: 10px;
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+.jrnl-cover-corner-br {
+  bottom: 10px;
+  right: 10px;
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+}
+
+/* Cover border line (gold foil filigree) */
+.jrnl-cover-border {
+  position: absolute;
+  inset: 20px;
+  border: 2px double #f1c453;
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.85;
+}
 
 .jrnl-cover-inner {
   display: flex;
@@ -334,23 +391,51 @@
   justify-content: center;
   align-items: center;
   height: 100%;
+  padding: 40px;
+  position: relative;
+  z-index: 4;
 }
 
 .jrnl-cover-title {
   font-family: 'Press Start 2P', cursive;
-  font-size: 24px;
-  line-height: 1.6;
+  font-size: 20px;
+  line-height: 1.8;
   text-align: center;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-  margin-bottom: 40px;
+  color: #f1c453;
+  text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.9);
+  margin-bottom: 35px;
+  letter-spacing: 1px;
 }
 
 .jrnl-cover-emblem {
-  width: 80px;
-  height: 80px;
-  border: 4px solid #e3b341;
+  width: 90px;
+  height: 90px;
+  border: 3px solid #f1c453;
   border-radius: 50%;
-  box-shadow: 0 0 15px rgba(0,0,0,0.6);
+  box-shadow: 
+    0 4px 15px rgba(0,0,0,0.6),
+    inset 0 0 10px rgba(0,0,0,0.5);
+  margin-bottom: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #3a2c1f 0%, #1e110a 100%);
+  color: #f1c453;
+}
+
+.book-emblem-svg {
+  width: 70%;
+  height: 70%;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+}
+
+.jrnl-cover-subtitle {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  color: #cda23a;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  letter-spacing: 1.5px;
+  margin-top: 10px;
 }
 
 .jrnl-page-inside-cover {

@@ -20,35 +20,70 @@ const Page = React.forwardRef((props, ref) => {
 // and preserve scroll position across react-pageflip re-renders.
 const ScrollableContent = ({ pageId, scrollPositions, children }) => {
   const scrollRef = useRef(null);
+  const guardRef = useRef(null);
+  const savedScrollRef = useRef(0); // mirror of scrollPositions for the rAF loop
 
+  // Active scroll guardian: runs at 60fps and immediately restores
+  // scroll position if the browser resets it unexpectedly.
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
 
-    // Restore scroll position
-    if (scrollPositions.current[pageId]) {
-      el.scrollTop = scrollPositions.current[pageId];
-    }
+    const guard = () => {
+      const saved = savedScrollRef.current;
+      // If we have a meaningful saved position but the element is near 0, restore immediately
+      if (saved > 30 && el.scrollTop < 5) {
+        el.scrollTop = saved;
+      }
+      guardRef.current = requestAnimationFrame(guard);
+    };
 
-    // By attaching native events, we stop the event before react-pageflip's listeners
-    // catch it, completely preventing accidental swipes while reading.
+    guardRef.current = requestAnimationFrame(guard);
+
+    // Stop events before react-pageflip's listeners catch them
     const stopBubble = (e) => e.stopPropagation();
 
     el.addEventListener('touchstart', stopBubble, { passive: true });
     el.addEventListener('touchmove', stopBubble, { passive: true });
     el.addEventListener('touchend', stopBubble, { passive: true });
+    el.addEventListener('mousedown', stopBubble);
+    el.addEventListener('mousemove', stopBubble);
+    el.addEventListener('mouseup', stopBubble);
+    el.addEventListener('pointerdown', stopBubble);
+    el.addEventListener('pointermove', stopBubble);
+    el.addEventListener('pointerup', stopBubble);
+    el.addEventListener('wheel', stopBubble);
 
     return () => {
+      cancelAnimationFrame(guardRef.current);
       el.removeEventListener('touchstart', stopBubble);
       el.removeEventListener('touchmove', stopBubble);
       el.removeEventListener('touchend', stopBubble);
+      el.removeEventListener('mousedown', stopBubble);
+      el.removeEventListener('mousemove', stopBubble);
+      el.removeEventListener('mouseup', stopBubble);
+      el.removeEventListener('pointerdown', stopBubble);
+      el.removeEventListener('pointermove', stopBubble);
+      el.removeEventListener('pointerup', stopBubble);
+      el.removeEventListener('wheel', stopBubble);
     };
-  }, [pageId, scrollPositions]);
+  }, []);
 
   const handleScroll = (e) => {
-    if (scrollPositions && scrollPositions.current) {
-      scrollPositions.current[pageId] = e.target.scrollTop;
+    const el = e.target;
+    if (!el) return;
+
+    const currentTop = el.scrollTop;
+    const saved = savedScrollRef.current;
+
+    // If scrollTop is near 0 but we had a saved position > 30, this is a layout reset — ignore it
+    if (currentTop < 5 && saved > 30) {
+      return;
     }
+
+    // Save the genuine user scroll position to both the ref map and local mirror
+    savedScrollRef.current = currentTop;
+    scrollPositions.current[pageId] = currentTop;
   };
 
   return (
@@ -72,7 +107,7 @@ function JournalModal({ isOpen, onClose }) {
         onClose();
       }
     };
-    
+
     if (isOpen) {
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
@@ -91,9 +126,24 @@ function JournalModal({ isOpen, onClose }) {
   const pages = [
     /* Cover Page */
     <Page key="cover-front" className="jrnl-page-cover jrnl-page-front">
+      <div className="jrnl-cover-corner jrnl-cover-corner-tl"></div>
+      <div className="jrnl-cover-corner jrnl-cover-corner-tr"></div>
+      <div className="jrnl-cover-corner jrnl-cover-corner-bl"></div>
+      <div className="jrnl-cover-corner jrnl-cover-corner-br"></div>
+      <div className="jrnl-cover-border"></div>
       <div className="jrnl-cover-inner">
-        <h1 className="jrnl-cover-title">Trainer's<br/>Journal</h1>
-        <div className="jrnl-cover-emblem"></div>
+        <h1 className="jrnl-cover-title">TRAINER'S<br />JOURNAL</h1>
+        <div className="jrnl-cover-emblem">
+          <svg viewBox="0 0 100 100" className="book-emblem-svg">
+            <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" strokeWidth="4" />
+            <path d="M 6 50 A 44 44 0 0 1 94 50" fill="none" stroke="currentColor" strokeWidth="4" />
+            <line x1="6" y1="50" x2="94" y2="50" stroke="currentColor" strokeWidth="4" />
+            <circle cx="50" cy="50" r="16" fill="#291a0c" stroke="currentColor" strokeWidth="4" />
+            <circle cx="50" cy="50" r="7" fill="none" stroke="currentColor" strokeWidth="2.5" />
+            <path d="M 25 25 A 35 35 0 0 1 75 25" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" />
+          </svg>
+        </div>
+        <p className="jrnl-cover-subtitle">KANTO ROUTE • EST.2004</p>
       </div>
     </Page>,
 
@@ -113,7 +163,7 @@ function JournalModal({ isOpen, onClose }) {
       <ul className="jrnl-toc-list">
         {JOURNAL_ENTRIES.map((entry, idx) => (
           <li key={entry.id}>
-            <button 
+            <button
               onClick={() => {
                 playClick();
                 if (bookRef.current) {
@@ -130,7 +180,7 @@ function JournalModal({ isOpen, onClose }) {
       </ul>
       <div className="jrnl-page-number" style={{ right: '30px' }}>1</div>
     </Page>,
-    
+
     /* Blank Page opposite ToC */
     <Page key="notes">
       <div className="jrnl-spine-shadow-left"></div>
@@ -164,7 +214,10 @@ function JournalModal({ isOpen, onClose }) {
       /* Right Page: Content */
       <Page key={`${entry.id}-right`} className="jrnl-page-right jrnl-stain-right">
         <div className="jrnl-spine-shadow-left"></div>
-        <ScrollableContent pageId={entry.id} scrollPositions={scrollPositions}>
+        <ScrollableContent 
+          pageId={entry.id} 
+          scrollPositions={scrollPositions}
+        >
           {entry.content ? (
             entry.content.map((sec, idx) => (
               <section key={idx} className="jrnl-section">
@@ -195,13 +248,13 @@ function JournalModal({ isOpen, onClose }) {
             ))
           ) : (
             <div className="jrnl-section">
-               <p className="jrnl-paragraph">{entry.summary}</p>
-               {entry.url && (
-                 <a className="jrnl-link" href={entry.url} target="_blank" rel="noreferrer">
-                   Read Full Article →
-                 </a>
-               )}
-                {!entry.url && <p className="jrnl-paragraph jrnl-soon">More details coming soon...</p>}
+              <p className="jrnl-paragraph">{entry.summary}</p>
+              {entry.url && (
+                <a className="jrnl-link" href={entry.url} target="_blank" rel="noreferrer">
+                  Read Full Article →
+                </a>
+              )}
+              {!entry.url && <p className="jrnl-paragraph jrnl-soon">More details coming soon...</p>}
             </div>
           )}
         </ScrollableContent>
@@ -227,14 +280,30 @@ function JournalModal({ isOpen, onClose }) {
       <div className="jrnl-spine-shadow-left"></div>
       <div className="jrnl-page-number" style={{ right: '30px' }}>{4 + (JOURNAL_ENTRIES.length * 2)}</div>
     </Page>,
-    
+
     /* Back Cover Inside */
     <Page key="back-inside" className="jrnl-page-inside-cover">
-       <div className="jrnl-spine-shadow-right"></div>
+      <div className="jrnl-spine-shadow-right"></div>
     </Page>,
-    
+
     /* Back Cover Outside */
     <Page key="back-outside" className="jrnl-page-cover jrnl-page-back">
+      <div className="jrnl-cover-corner jrnl-cover-corner-tl"></div>
+      <div className="jrnl-cover-corner jrnl-cover-corner-tr"></div>
+      <div className="jrnl-cover-corner jrnl-cover-corner-bl"></div>
+      <div className="jrnl-cover-corner jrnl-cover-corner-br"></div>
+      <div className="jrnl-cover-border"></div>
+      <div className="jrnl-cover-inner">
+        <div className="jrnl-cover-back-logo">
+          <svg viewBox="0 0 100 100" width="50" height="50" className="book-emblem-svg">
+            <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" strokeWidth="4" />
+            <path d="M 6 50 A 44 44 0 0 1 94 50" fill="none" stroke="currentColor" strokeWidth="4" />
+            <line x1="6" y1="50" x2="94" y2="50" stroke="currentColor" strokeWidth="4" />
+            <circle cx="50" cy="50" r="16" fill="#291a0c" stroke="currentColor" strokeWidth="4" />
+            <circle cx="50" cy="50" r="7" fill="none" stroke="currentColor" strokeWidth="2.5" />
+          </svg>
+        </div>
+      </div>
     </Page>
   ];
 
@@ -246,7 +315,7 @@ function JournalModal({ isOpen, onClose }) {
   };
 
   const modalContent = (
-    <div 
+    <div
       className={`jrnl-modal-overlay ${isUvMode ? 'jrnl-uv-active' : ''}`}
       onMouseMove={(e) => handlePointerUpdate(e.clientX, e.clientY)}
       onTouchMove={(e) => handlePointerUpdate(e.touches[0].clientX, e.touches[0].clientY)}
@@ -258,15 +327,15 @@ function JournalModal({ isOpen, onClose }) {
           <div className="jrnl-book-controls" style={{ position: 'relative', zIndex: 1000 }}>
             <div className="jrnl-drag-handle">☰ DRAG BOOK ☰</div>
             <div style={{ display: 'flex', gap: '10px' }}>
-              <button 
-                className={`jrnl-uv-btn ${isUvMode ? 'jrnl-uv-btn--on' : ''}`} 
+              <button
+                className={`jrnl-uv-btn ${isUvMode ? 'jrnl-uv-btn--on' : ''}`}
                 onClick={() => { playClick(); setIsUvMode(!isUvMode); }}
                 aria-label="Toggle UV Flashlight"
               >
                 🔦 UV
               </button>
-              <button 
-                className="jrnl-close-book" 
+              <button
+                className="jrnl-close-book"
                 onClick={() => { playClick(); onClose(); }}
                 aria-label="Close Journal Book"
               >
@@ -285,7 +354,8 @@ function JournalModal({ isOpen, onClose }) {
             maxHeight={800}
             maxShadowOpacity={0.5}
             showCover={true}
-            mobileScrollSupport={true}
+            mobileScrollSupport={false}
+            useMouseEvents={false}
             flippingTime={600}
             className="jrnl-flipbook"
             ref={bookRef}
