@@ -184,15 +184,19 @@ function JournalModal({ isOpen, onClose }) {
     </Page>
   ];
 
+  const handlePointerUpdate = (clientX, clientY) => {
+    if (isUvMode) {
+      document.documentElement.style.setProperty('--mouse-x', `${clientX}px`);
+      document.documentElement.style.setProperty('--mouse-y', `${clientY}px`);
+    }
+  };
+
   return (
     <div 
       className={`jrnl-modal-overlay ${isUvMode ? 'jrnl-uv-active' : ''}`}
-      onMouseMove={(e) => {
-        if (isUvMode) {
-          document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-          document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
-        }
-      }}
+      onMouseMove={(e) => handlePointerUpdate(e.clientX, e.clientY)}
+      onTouchMove={(e) => handlePointerUpdate(e.touches[0].clientX, e.touches[0].clientY)}
+      onTouchStart={(e) => handlePointerUpdate(e.touches[0].clientX, e.touches[0].clientY)}
     >
       {isUvMode && <div className="jrnl-uv-spotlight"></div>}
       <Draggable handle=".jrnl-drag-handle" nodeRef={draggableRef}>
