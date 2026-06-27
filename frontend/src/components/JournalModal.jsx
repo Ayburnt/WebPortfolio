@@ -28,8 +28,18 @@ function JournalModal({ isOpen, onClose }) {
         onClose();
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
+    } else {
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, onClose, playClick]);
 
   if (!isOpen) return null;
@@ -110,7 +120,11 @@ function JournalModal({ isOpen, onClose }) {
       /* Right Page: Content */
       <Page key={`${entry.id}-right`} className="jrnl-page-right jrnl-stain-right">
         <div className="jrnl-spine-shadow-left"></div>
-        <div className="jrnl-content-scrollable">
+        <div 
+          className="jrnl-content-scrollable"
+          onTouchStart={(e) => { e.stopPropagation(); }}
+          onTouchMove={(e) => { e.stopPropagation(); }}
+        >
           {entry.content ? (
             entry.content.map((sec, idx) => (
               <section key={idx} className="jrnl-section">
