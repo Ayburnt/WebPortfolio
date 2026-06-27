@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import ReactDOM from 'react-dom';
 import usePokedexSound from '../hooks/usePokedexSound';
 import HTMLFlipBook from 'react-pageflip';
 import Draggable from 'react-draggable';
@@ -15,10 +16,53 @@ const Page = React.forwardRef((props, ref) => {
   );
 });
 
+// A wrapper component to isolate native touch events from react-pageflip
+// and preserve scroll position across react-pageflip re-renders.
+const ScrollableContent = ({ pageId, scrollPositions, children }) => {
+  const scrollRef = useRef(null);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    // Restore scroll position
+    if (scrollPositions.current[pageId]) {
+      el.scrollTop = scrollPositions.current[pageId];
+    }
+
+    // By attaching native events, we stop the event before react-pageflip's listeners
+    // catch it, completely preventing accidental swipes while reading.
+    const stopBubble = (e) => e.stopPropagation();
+
+    el.addEventListener('touchstart', stopBubble, { passive: true });
+    el.addEventListener('touchmove', stopBubble, { passive: true });
+    el.addEventListener('touchend', stopBubble, { passive: true });
+
+    return () => {
+      el.removeEventListener('touchstart', stopBubble);
+      el.removeEventListener('touchmove', stopBubble);
+      el.removeEventListener('touchend', stopBubble);
+    };
+  }, [pageId, scrollPositions]);
+
+  const handleScroll = (e) => {
+    if (scrollPositions && scrollPositions.current) {
+      scrollPositions.current[pageId] = e.target.scrollTop;
+    }
+  };
+
+  return (
+    <div className="jrnl-content-scrollable" ref={scrollRef} onScroll={handleScroll}>
+      {children}
+    </div>
+  );
+};
+
 function JournalModal({ isOpen, onClose }) {
   const { playClick } = usePokedexSound();
   const bookRef = useRef(null);
   const draggableRef = useRef(null);
+  const scrollPositions = useRef({});
   const [isUvMode, setIsUvMode] = useState(false);
 
   useEffect(() => {
@@ -120,11 +164,7 @@ function JournalModal({ isOpen, onClose }) {
       /* Right Page: Content */
       <Page key={`${entry.id}-right`} className="jrnl-page-right jrnl-stain-right">
         <div className="jrnl-spine-shadow-left"></div>
-        <div 
-          className="jrnl-content-scrollable"
-          onTouchStart={(e) => { e.stopPropagation(); }}
-          onTouchMove={(e) => { e.stopPropagation(); }}
-        >
+        <ScrollableContent pageId={entry.id} scrollPositions={scrollPositions}>
           {entry.content ? (
             entry.content.map((sec, idx) => (
               <section key={idx} className="jrnl-section">
@@ -161,10 +201,10 @@ function JournalModal({ isOpen, onClose }) {
                    Read Full Article →
                  </a>
                )}
-               {!entry.url && <p className="jrnl-paragraph jrnl-soon">More details coming soon...</p>}
+                {!entry.url && <p className="jrnl-paragraph jrnl-soon">More details coming soon...</p>}
             </div>
           )}
-        </div>
+        </ScrollableContent>
         <div className="jrnl-page-number" style={{ left: '30px' }}>{4 + (idx * 2)}</div>
       </Page>
     ]),
@@ -205,7 +245,7 @@ function JournalModal({ isOpen, onClose }) {
     }
   };
 
-  return (
+  const modalContent = (
     <div 
       className={`jrnl-modal-overlay ${isUvMode ? 'jrnl-uv-active' : ''}`}
       onMouseMove={(e) => handlePointerUpdate(e.clientX, e.clientY)}
@@ -257,6 +297,8 @@ function JournalModal({ isOpen, onClose }) {
       </Draggable>
     </div>
   );
+
+  return ReactDOM.createPortal(modalContent, document.body);
 }
 
 export default JournalModal;
