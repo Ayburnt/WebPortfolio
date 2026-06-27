@@ -1,14 +1,171 @@
-/* === Journal Modal Overlay === */
+/* ====================================================
+   CLOSED BOOK ON PORTFOLIO MAIN PAGE
+   ==================================================== */
+.journal-layout-wrapper {
+  width: 44px;
+  height: 62px;
+  position: relative;
+  flex-shrink: 0;
+  margin-top: -6px;
+}
+
+.journal-book-container {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+  z-index: 100;
+  transform: scale(0.22); /* Scaled down to 22% to match Pokeball size */
+  transform-origin: top right;
+}
+
+.journal-tooltip {
+  position: absolute;
+  top: -180px;
+  background: rgba(13, 17, 23, 0.9);
+  color: #17f4c1;
+  padding: 30px 50px;
+  border-radius: 36px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 45px; /* Will be ~10px after 0.22 scale */
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateY(40px);
+  z-index: 20;
+  border: 10px solid #2d333d;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.journal-book-container:hover .journal-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.closed-journal-book {
+  position: relative;
+  width: 200px;
+  height: 280px;
+  background-color: #3b2818;
+  border-radius: 4px 12px 12px 4px;
+  box-shadow: 
+    inset 4px 0 10px rgba(0,0,0,0.5),
+    10px 15px 25px rgba(0,0,0,0.4);
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+  border: none;
+  padding: 0;
+  transform: rotateY(-10deg) rotateX(10deg);
+}
+
+.closed-journal-book:hover {
+  transform: rotateY(-5deg) rotateX(5deg) scale(1.1);
+  box-shadow: 
+    inset 4px 0 10px rgba(0,0,0,0.5),
+    15px 25px 35px rgba(0,0,0,0.5);
+}
+
+.book-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 100%;
+  background: linear-gradient(to right, #24160d, #3b2818 50%, #1e110a);
+  border-radius: 4px 0 0 4px;
+  z-index: 2;
+}
+
+.book-cover {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: 
+    linear-gradient(45deg, #4a3b2c, #3a2c1f),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  background-blend-mode: overlay;
+  border-radius: 4px 12px 12px 4px;
+  box-shadow: 
+    inset 4px 0 10px rgba(0,0,0,0.6),
+    inset -2px 0 5px rgba(255,255,255,0.1);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  overflow: hidden; /* For glare */
+}
+
+/* Dynamic Glare Effect */
+.book-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,0.15) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.closed-journal-book:hover .book-cover::after {
+  opacity: 1;
+}
+
+.book-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 16px;
+  color: #e3b341;
+  text-shadow: 1px 2px 4px rgba(0,0,0,0.6);
+  line-height: 1.8;
+  margin-bottom: 20px;
+  padding-left: 15px; /* Offset for spine */
+}
+
+.book-emblem {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e3b341;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  margin-left: 15px;
+}
+
+.book-pages-edge {
+  position: absolute;
+  right: -5px;
+  top: 4px;
+  bottom: 4px;
+  width: 10px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #f4e8d3,
+    #f4e8d3 2px,
+    #d1bea3 2px,
+    #d1bea3 4px
+  );
+  border-radius: 0 4px 4px 0;
+  z-index: 0;
+  transform: translateZ(-10px);
+}
+
+
+/* ====================================================
+   JOURNAL MODAL OVERLAY & DRAGGABLE CONTAINER
+   ==================================================== */
 .jrnl-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(3, 7, 18, 0.85);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
   z-index: 9999;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  animation: jrnlFadeIn 250ms ease-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: jrnlFadeIn 300ms ease-out;
 }
 
 @keyframes jrnlFadeIn {
@@ -16,249 +173,500 @@
   to { opacity: 1; }
 }
 
-/* === Journal Modal Device === */
-.jrnl-modal-device {
-  width: min(720px, 95vw);
-  max-height: 90vh;
-  background: #1e222b;
-  border: 4px solid #11141a;
-  border-radius: 16px;
-  box-shadow: 
-    0 20px 40px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
-    0 0 25px rgba(23, 244, 193, 0.15);
+.jrnl-book-wrapper {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 18px;
-  animation: jrnlPopUp 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  align-items: center;
 }
 
-@keyframes jrnlPopUp {
-  from {
-    opacity: 0;
-    transform: scale(0.9) translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-/* Close Button */
-.jrnl-modal-close {
-  position: absolute;
-  top: -12px;
-  right: -12px;
-  width: 32px;
-  height: 32px;
-  background: #ef4444;
-  border: 3px solid #11141a;
-  border-radius: 8px;
-  color: #fff;
-  font: 700 12px/1 'Press Start 2P', cursive;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4);
-  transition: transform 100ms ease, background 100ms ease;
-  z-index: 10;
-}
-
-.jrnl-modal-close:hover {
-  background: #dc2626;
-  transform: scale(1.1);
-}
-
-.jrnl-modal-close:active {
-  transform: scale(0.95);
-}
-
-/* === Journal Screen === */
-.jrnl-modal-screen {
-  flex: 1;
-  background: #0d1117;
-  border: 3px solid #2d333d;
-  border-radius: 8px;
-  padding: 20px;
+.jrnl-book-controls {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 20px;
+}
+
+.jrnl-drag-handle {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: grab;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.jrnl-drag-handle:active {
+  cursor: grabbing;
+}
+
+.jrnl-close-book {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.jrnl-close-book:hover {
+  background: #dc2626;
+  transform: scale(1.05);
+}
+
+/* ====================================================
+   REACT-PAGEFLIP BOOK & PAGES
+   ==================================================== */
+.jrnl-flipbook {
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  transition: filter 0.5s ease;
+}
+
+.jrnl-page {
+  background-color: #f7f3e8; /* Base paper color */
+  background-image: 
+    radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.02) 100%);
+  color: #2c2925;
   overflow: hidden;
   position: relative;
+  transition: background-color 0.5s ease;
 }
 
-/* Scanlines overlay effect */
-.jrnl-modal-screen::after {
-  content: "";
+/* Subtle Ink Stains */
+.jrnl-stain-left::before {
+  content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    rgba(18, 16, 16, 0) 50%,
-    rgba(0, 0, 0, 0.12) 50%
-  ), linear-gradient(
-    90deg,
-    rgba(255, 0, 0, 0.03),
-    rgba(0, 255, 0, 0.01),
-    rgba(0, 0, 255, 0.03)
-  );
-  background-size: 100% 4px, 6px 100%;
+  bottom: -20px;
+  left: -20px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(139,125,107,0.1) 0%, transparent 70%);
+  border-radius: 50%;
   pointer-events: none;
+}
+.jrnl-stain-right::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(139,125,107,0.08) 0%, transparent 60%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.jrnl-page-content {
+  width: 100%;
+  height: 100%;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+}
+
+.jrnl-page-number {
+  position: absolute;
+  bottom: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #a39581;
+  font-weight: 500;
   z-index: 5;
 }
 
-/* Header */
-.jrnl-modal-header {
+/* Spine Shadows for lighting */
+.jrnl-spine-shadow-left {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 40px;
+  background: linear-gradient(to right, transparent, rgba(0,0,0,0.12));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.jrnl-spine-shadow-right {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  background: linear-gradient(to left, transparent, rgba(0,0,0,0.12));
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Hard Covers */
+.jrnl-page-cover {
+  background: #3b2818;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, transparent 60%),
+    linear-gradient(45deg, #4a3424 25%, transparent 25%, transparent 75%, #4a3424 75%, #4a3424), 
+    linear-gradient(45deg, #4a3424 25%, transparent 25%, transparent 75%, #4a3424 75%, #4a3424);
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+  background-position: 0 0, 0 0, 10px 10px;
+  color: #e3b341;
+  border: 1px solid #1a1007;
+}
+
+.jrnl-page-front { border-radius: 0 10px 10px 0; }
+.jrnl-page-back { border-radius: 10px 0 0 10px; }
+
+.jrnl-cover-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.jrnl-cover-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 24px;
+  line-height: 1.6;
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+  margin-bottom: 40px;
+}
+
+.jrnl-cover-emblem {
+  width: 80px;
+  height: 80px;
+  border: 4px solid #e3b341;
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(0,0,0,0.6);
+}
+
+.jrnl-page-inside-cover {
+  background-color: #d8cbb8;
+  background-image: repeating-linear-gradient(45deg, #d8cbb8, #d8cbb8 10px, #cfc1ae 10px, #cfc1ae 20px);
+}
+
+.jrnl-property-box {
+  margin-top: auto;
+  margin-bottom: 40px;
+  text-align: center;
+  background: rgba(255,255,255,0.5);
+  padding: 15px;
+  border: 1px dashed #8b7d6b;
+}
+
+.jrnl-property-text {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  font-size: 14px;
+  color: #3b2818;
+  margin-bottom: 5px;
+}
+
+/* Table of Contents */
+.jrnl-toc-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  color: #5c4033;
+  border-bottom: 2px solid #5c4033;
+  padding-bottom: 10px;
+}
+
+.jrnl-toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.jrnl-toc-list li {
+  margin-bottom: 15px;
+}
+
+.jrnl-toc-list button {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #3b2818;
+  text-align: left;
+  padding: 5px 0;
+  transition: color 0.2s;
+}
+
+.jrnl-toc-list button:hover {
+  color: #ef4444;
+}
+
+.jrnl-toc-dots {
+  flex-grow: 1;
+  border-bottom: 2px dotted #a89f91;
+  margin: 0 10px;
+}
+
+/* Journal Entry Content */
+.jrnl-page-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  font: 400 10px 'Press Start 2P', cursive;
-  color: #4a5263;
-  border-bottom: 2px solid #21262d;
-  padding-bottom: 12px;
-  margin-bottom: 16px;
+  border-bottom: 2px solid rgba(0,0,0,0.1);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #8c7b64;
 }
 
-.jrnl-modal-id {
-  color: #17f4c1;
-  text-shadow: 0 0 8px rgba(23, 244, 193, 0.3);
+.jrnl-entry-date {
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  font-weight: 500;
+  color: #3b82f6; /* Subtle blue pen ink */
+  transform: rotate(-2deg);
 }
 
-.jrnl-modal-date {
-  letter-spacing: 1px;
+.jrnl-entry-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #2c2925;
+  margin-bottom: 20px;
 }
 
-/* Scrollable Container */
-.jrnl-modal-scrollable {
-  flex: 1;
-  overflow-y: auto;
-  padding-right: 8px;
-}
-
-/* Title */
-.jrnl-modal-title {
-  margin: 0 0 12px 0;
-  font: 400 15px/1.5 'Press Start 2P', cursive;
-  color: #f7f9fb;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-}
-
-/* Metadata tag row */
-.jrnl-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+.jrnl-meta-section {
+  background: rgba(0,0,0,0.03);
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 3px solid #e3b341;
 }
 
 .jrnl-platform-tag {
-  font: 400 9px 'Press Start 2P', cursive;
-  color: #e3b341;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  color: #8b7d6b;
+  margin-bottom: 10px;
 }
 
 .jrnl-tags-grid {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
 .jrnl-tag-pill {
-  font: 400 8px 'Press Start 2P', cursive;
-  color: #8b949e;
-  background: #161b22;
-  border: 1px solid #30363d;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  background: #e6dfcf;
+  color: #5c4033;
   padding: 4px 8px;
   border-radius: 4px;
 }
 
-.jrnl-divider {
-  height: 2px;
-  background: #21262d;
-  margin-bottom: 20px;
+.jrnl-content-scrollable {
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 10px;
+  font-family: 'Merriweather', serif;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #38332d;
 }
 
-/* Content Body */
-.jrnl-content-body {
-  font-family: 'VT323', monospace;
-  font-size: 20px;
-  line-height: 1.5;
-  color: #c9d1d9;
+/* Custom scrollbar for inner page content */
+.jrnl-content-scrollable::-webkit-scrollbar {
+  width: 4px;
 }
-
-.jrnl-section {
-  margin-bottom: 28px;
+.jrnl-content-scrollable::-webkit-scrollbar-track {
+  background: transparent;
 }
-
-.jrnl-section-title {
-  font-family: 'Press Start 2P', cursive;
-  font-size: 11px;
-  color: #17f4c1;
-  margin: 0 0 10px 0;
-  letter-spacing: 1px;
-  text-shadow: 0 0 8px rgba(23, 244, 193, 0.2);
-}
-
-.jrnl-paragraph {
-  margin: 0 0 14px 0;
-  text-align: justify;
-}
-
-.jrnl-paragraph:last-child {
-  margin-bottom: 0;
-}
-
-/* Footer Hint */
-.jrnl-modal-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 2px solid #21262d;
-  padding-top: 12px;
-  margin-top: 16px;
-}
-
-.jrnl-footer-hint {
-  font: 400 8px 'Press Start 2P', cursive;
-  color: #4a5263;
-  animation: footerBlink 1.5s steps(2, start) infinite;
-}
-
-@keyframes footerBlink {
-  to { visibility: hidden; }
-}
-
-.jrnl-footer-decorations {
-  display: flex;
-  gap: 6px;
-}
-
-.jrnl-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 1px solid #111;
-}
-
-.jrnl-dot.green { background: #17f4c1; box-shadow: 0 0 8px #17f4c1; }
-.jrnl-dot.yellow { background: #ffeb3b; box-shadow: 0 0 8px #ffeb3b; }
-.jrnl-dot.red { background: #ff5252; box-shadow: 0 0 8px #ff5252; }
-
-/* Custom Scrollbar */
-.jrnl-modal-scrollable::-webkit-scrollbar {
-  width: 8px;
-}
-
-.jrnl-modal-scrollable::-webkit-scrollbar-track {
-  background: #0d1117;
-  border-left: 1px solid #21262d;
-}
-
-.jrnl-modal-scrollable::-webkit-scrollbar-thumb {
-  background: #21262d;
+.jrnl-content-scrollable::-webkit-scrollbar-thumb {
+  background: #d1bea3;
   border-radius: 4px;
 }
 
-.jrnl-modal-scrollable::-webkit-scrollbar-thumb:hover {
-  background: #30363d;
+.jrnl-section {
+  margin-bottom: 20px;
+}
+
+.jrnl-section-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: #5c4033;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.jrnl-paragraph {
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+.jrnl-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #ef4444;
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.jrnl-link:hover {
+  border-bottom-color: #ef4444;
+}
+
+.jrnl-soon {
+  font-style: italic;
+  color: #8b7d6b;
+}
+
+.jrnl-notes-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  opacity: 0.3;
+}
+
+.jrnl-notes-hint {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* ====================================================
+   TAPED MEDIA ELEMENTS
+   ==================================================== */
+.jrnl-taped-media {
+  position: relative;
+  margin: 30px auto;
+  padding: 10px 10px 30px 10px;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  transform: rotate(-1deg);
+  max-width: 90%;
+}
+.jrnl-taped-media:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.jrnl-taped-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.jrnl-media-caption {
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  text-align: center;
+  color: #4a4a4a;
+  margin-top: 15px;
+}
+
+.jrnl-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 80px;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transform: translateX(-50%) rotate(-2deg);
+  z-index: 2;
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* ====================================================
+   THEMATIC DIVIDERS
+   ==================================================== */
+.jrnl-thematic-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px 0;
+  color: #bfae98;
+}
+
+/* ====================================================
+   UV LIGHT MODE
+   ==================================================== */
+.jrnl-uv-btn {
+  background: #4b5563;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.jrnl-uv-btn:hover { background: #374151; }
+.jrnl-uv-btn--on {
+  background: #8b5cf6;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
+}
+
+/* When UV is active on the modal */
+.jrnl-uv-active {
+  background: rgba(0, 0, 0, 0.7);
+}
+.jrnl-uv-active .jrnl-flipbook {
+  filter: brightness(0.9) contrast(1.1); /* Subtle adjustment so it isn't completely washed out */
+}
+
+.jrnl-uv-spotlight {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(138, 43, 226, 0.1) 0%,   /* Faint purple UV core */
+    rgba(10, 0, 25, 0.98) 100%    /* Pitch black surroundings */
+  );
+  z-index: 100; /* Over the book, under the controls */
+}
+
+/* Secret Text */
+.jrnl-uv-text {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: #0ff;
+  text-shadow: 0 0 8px #0ff, 0 0 15px #0ff;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s ease;
+  pointer-events: none;
+  margin-top: 20px;
+  position: absolute;
+}
+.jrnl-uv-active .jrnl-uv-text {
+  opacity: 1;
+  transform: translateY(0);
 }

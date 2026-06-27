@@ -36,7 +36,7 @@ const BALL_RELEASE_DURATION_MS = 560
 function PortfolioMainSection() {
   const [activeSkillIndex, setActiveSkillIndex] = useState(0)
   const [selectedProject, setSelectedProject] = useState(null)
-  const [selectedJournal, setSelectedJournal] = useState(null)
+  const [isJournalOpen, setIsJournalOpen] = useState(false)
   const [isSaveDialogOpen, setIsSaveDialogOpen] = useState(false)
   const [selectedBadge, setSelectedBadge] = useState(null)
   const { playClick } = usePokedexSound()
@@ -358,8 +358,45 @@ function PortfolioMainSection() {
         </div>
 
         <div className="profile-card-content">
-          <p className="profile-kicker">DEVELOPER PROFILE</p>
-          <h1>Mark Ivanbern Loque</h1>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
+            <div>
+              <p className="profile-kicker">DEVELOPER PROFILE</p>
+              <h1 style={{ marginTop: '8px' }}>Mark Ivanbern Loque</h1>
+            </div>
+
+            <div className="journal-layout-wrapper">
+              <div className="journal-book-container">
+                <div className="journal-tooltip">Trainer's Journal</div>
+                <button 
+                  type="button" 
+                  className="closed-journal-book"
+                  onClick={() => {
+                    try { if (playClick) playClick(); } catch (e) {}
+                    setIsJournalOpen(true);
+                  }}
+                  onMouseMove={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    e.currentTarget.style.setProperty('--x', `${x}%`);
+                    e.currentTarget.style.setProperty('--y', `${y}%`);
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.setProperty('--x', '50%');
+                    e.currentTarget.style.setProperty('--y', '50%');
+                  }}
+                  aria-label="Open Trainer's Journal"
+                >
+                  <div className="book-spine"></div>
+                  <div className="book-cover">
+                    <span className="book-title">Trainer's<br/>Journal</span>
+                    <div className="book-emblem"></div>
+                  </div>
+                  <div className="book-pages-edge"></div>
+                </button>
+              </div>
+            </div>
+          </div>
 
           <div className="profile-tags">
             <span>WEB</span>
@@ -606,67 +643,7 @@ function PortfolioMainSection() {
         </div>
       </section>
 
-      <section ref={journalRef} className={`journal-shell reveal-block ${journalVisible ? 'reveal-block--visible' : ''}`} id="journal" aria-labelledby="journal-title">
-        <header className="journal-intro">
-          <h2 id="journal-title">Trainer's Journal</h2>
-          <p>Writeups & Technical Articles</p>
-        </header>
 
-        <div className="journal-list">
-          {JOURNAL_ENTRIES.map((entry) => (
-            <article
-              className="journal-card"
-              key={entry.id}
-            >
-              <div className="journal-card-head">
-                <div className="journal-date" aria-hidden="true">
-                  {entry.date}
-                </div>
-                <div className="journal-meta">
-                  <h3>{entry.title}</h3>
-                  <p className="journal-platform">{entry.platform}</p>
-                </div>
-              </div>
-
-              <p className="journal-summary">{entry.summary}</p>
-
-              <div className="journal-footer">
-                <ul className="journal-tags" aria-label={`Tags for ${entry.title}`}>
-                  {entry.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-                {entry.content || entry.url ? (
-                  entry.content ? (
-                    <button
-                      type="button"
-                      className="journal-link"
-                      onClick={() => {
-                        try { if (playClick) playClick(); } catch (e) {}
-                        setSelectedJournal(entry);
-                      }}
-                    >
-                      Read →
-                    </button>
-                  ) : (
-                    <a
-                      className="journal-link"
-                      href={entry.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={() => { try { if (playClick) playClick(); } catch (e) {} }}
-                    >
-                      Read →
-                    </a>
-                  )
-                ) : (
-                  <span className="journal-link journal-link--soon">Coming Soon</span>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
 
       <section ref={projectsRef} className={`projects-shell reveal-block ${projectsVisible ? 'reveal-block--visible' : ''}`} id="projects" aria-labelledby="projects-title">
         <header className="projects-intro">
@@ -693,8 +670,8 @@ function PortfolioMainSection() {
       />
 
       <JournalModal
-        journal={selectedJournal}
-        onClose={() => setSelectedJournal(null)}
+        isOpen={isJournalOpen}
+        onClose={() => setIsJournalOpen(false)}
       />
 
       {selectedBadge && (

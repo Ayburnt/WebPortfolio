@@ -92,7 +92,7 @@ export const EXPERIENCE_ENTRIES = [
 
 export const EDUCATION_ENTRIES = [
   {
-    degree: 'Bachelor of Science in Information Technology',
+    degree: 'Bachelor of Science in Computer Science',
     school: 'Cavite State University - Bacoor Campus',
     period: '2022 - 2026',
     status: 'Graduated',
@@ -155,7 +155,8 @@ export const JOURNAL_ENTRIES = [
         section: "CONCLUSION",
         paragraphs: [
           "Building this was a masterclass in CSS state animations, coordinate layouts, and asset management in React. It shows that professional info doesn't have to be boring—it can be an adventure!"
-        ]
+        ],
+        uvText: "System Override Activated. Hidden Skill Unlocked: 10x Developer Focus. Proceed to next coordinate."
       }
     ]
   },
@@ -207,6 +208,44 @@ export const JOURNAL_ENTRIES = [
     url: null,
     platform: 'Coming Soon',
   },
+  {
+    id: 'J04',
+    title: 'Security Vulnerability Report - Resource Exhaustion (DoS)',
+    summary: 'A security vulnerability report detailing a lack of rate limiting on the CVSU Bacoor Student Portal PDF generation endpoint.',
+    date: 'May 7, 2026',
+    tags: ['Security', 'PenTesting', 'API'],
+    url: null,
+    platform: 'Bug Report',
+    content: [
+      {
+        section: "VULNERABILITY DESCRIPTION",
+        paragraphs: [
+          "The system is currently vulnerable to Resource Exhaustion. Because there is no rate limiting on the PDF generation endpoint (/api/generate-cog), a single student can trigger a massive number of requests in a very short time.",
+          "Since generating a PDF is a heavy task for the server (CPU/RAM intensive), this can be used to perform a Denial of Service (DoS) attack, making the portal inaccessible to other students."
+        ]
+      },
+      {
+        section: "TEST FINDINGS",
+        paragraphs: [
+          "I performed a controlled stress test with the following results:",
+          "Test: 500 requests for Certificate of Grades (COG) within 60 seconds.",
+          "Result: The server allowed all requests to process without restriction. This confirmed that no rate limiting is currently in place to protect server resources."
+        ],
+        media: {
+          src: chatGptBadgeImg, // Placeholder for the actual email screenshot
+          alt: "Email screenshot of the vulnerability report sent to CVSU Bacoor MIS",
+          caption: "Fig 1: Vulnerability Report Email"
+        }
+      },
+      {
+        section: "POTENTIAL IMPACT",
+        paragraphs: [
+          "System Downtime: A malicious user could crash the portal for all students.",
+          "Cost: If hosted on a cloud provider, this could lead to unexpected billing spikes."
+        ]
+      }
+    ]
+  }
 ]
 
 export const CERTIFICATION_ENTRIES = [
