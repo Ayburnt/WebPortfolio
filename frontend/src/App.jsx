@@ -74,6 +74,7 @@ function App() {
   useEffect(() => {
     bgmRef.current = new Audio(littlerootBgm)
     bgmRef.current.loop = true
+    bgmRef.current.preload = 'none'
     
     let savedVol = 50
     try {

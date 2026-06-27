@@ -28,6 +28,7 @@ export default function usePokeRadio() {
   useEffect(() => {
     const audio = new Audio();
     audio.loop = true;
+    audio.preload = 'none';
     audio.crossOrigin = 'anonymous';
 
     let savedVol = 50;

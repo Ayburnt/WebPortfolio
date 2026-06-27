@@ -1001,6 +1001,7 @@ html {
   background: transparent;
   border: 0;
   box-shadow: none;
+  overflow: visible;
 }
 
 .pokeball-throw--with-art::before,

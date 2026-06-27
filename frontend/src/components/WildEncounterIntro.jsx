@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import profileAvatar from '../assets/Profile.png'
 import encounterBgNight from '../assets/Encounter_Background.jpg'
-import encounterBgDay from '../assets/Encounter_Background_Day.png'
+import encounterBgDay from '../assets/Encounter_Background_Day.webp'
 import usePokedexSound from '../hooks/usePokedexSound'
 
 export default function WildEncounterIntro({ onComplete, isNightMode }) {

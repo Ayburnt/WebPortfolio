@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, lazy, Suspense } from 'react'
 import profileAvatar from '../assets/Profile.png'
 import pokeballClosed from '../assets/pokeball-closed.png'
 import pokeballOpen from '../assets/pokeball-open.png'
@@ -10,10 +10,11 @@ import vfxImpactSmokePoof from '../assets/vfx-impact-smoke-poof.png'
 import vfxThrowSpeedLines from '../assets/vfx-throw-speed-lines.png'
 import ProjectPCBox from '../components/ProjectPCBox'
 import ContactSection from './ContactSection'
-import ProjectPokedexModal from '../components/ProjectPokedexModal'
-import SaveGameDialog from '../components/SaveGameDialog'
-import JournalModal from '../components/JournalModal'
 import useRevealOnScroll from '../hooks/useRevealOnScroll'
+
+const ProjectPokedexModal = lazy(() => import('../components/ProjectPokedexModal'))
+const SaveGameDialog = lazy(() => import('../components/SaveGameDialog'))
+const JournalModal = lazy(() => import('../components/JournalModal'))
 import usePokedexSound from '../hooks/usePokedexSound'
 import {
   CERTIFICATION_ENTRIES,
@@ -658,21 +659,29 @@ function PortfolioMainSection() {
         <ContactSection />
       </div>
 
-      <ProjectPokedexModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+      <Suspense fallback={null}>
+        {selectedProject && (
+          <ProjectPokedexModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        )}
 
-       <SaveGameDialog
-        isOpen={isSaveDialogOpen}
-        onClose={() => setIsSaveDialogOpen(false)}
-        fileUrl={RESUME_URL}
-      />
+        {isSaveDialogOpen && (
+          <SaveGameDialog
+            isOpen={isSaveDialogOpen}
+            onClose={() => setIsSaveDialogOpen(false)}
+            fileUrl={RESUME_URL}
+          />
+        )}
 
-      <JournalModal
-        isOpen={isJournalOpen}
-        onClose={() => setIsJournalOpen(false)}
-      />
+        {isJournalOpen && (
+          <JournalModal
+            isOpen={isJournalOpen}
+            onClose={() => setIsJournalOpen(false)}
+          />
+        )}
+      </Suspense>
 
       {selectedBadge && (
         <div className="badge-modal-overlay" onClick={() => setSelectedBadge(null)}>
