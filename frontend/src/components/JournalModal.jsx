@@ -355,7 +355,7 @@ function JournalModal({ isOpen, onClose }) {
             maxShadowOpacity={0.5}
             showCover={true}
             mobileScrollSupport={false}
-            useMouseEvents={false}
+            useMouseEvents={true}
             flippingTime={600}
             className="jrnl-flipbook"
             ref={bookRef}
