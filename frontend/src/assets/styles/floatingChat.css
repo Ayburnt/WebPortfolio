@@ -1,0 +1,289 @@
+/* ═══════════════════════════════════════════════════════════
+   Floating Oak's Lab Chat — floatingChat.css
+   A centered modal with a GBA-device aesthetic trigger button
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Backdrop ─────────────────────────────────────────────── */
+.fchat-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: 8000;
+  animation: fchat-fade-in 0.25s ease;
+}
+
+@keyframes fchat-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Modal ────────────────────────────────────────────────── */
+.fchat-modal {
+  position: fixed;
+  /* Center horizontally, vertically slightly above center */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%) scale(0.92);
+  width: min(550px, 94vw);
+  height: min(720px, 86vh);
+  will-change: transform, opacity;
+
+  /* Pokédex-style device shell */
+  background: #2b78a0;
+  border: 5px solid #1a4d69;
+  border-radius: 16px 16px 12px 12px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 2px #3a9fd4,
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 8100;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity   0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fchat-modal--open {
+  opacity: 1;
+  transform: translate(-50%, -48%) scale(1);
+  pointer-events: auto;
+}
+
+/* ── Modal Header bar ────────────────────────────────────── */
+.fchat-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #1a4d69;
+  border-bottom: 3px solid #0d3347;
+  flex-shrink: 0;
+}
+
+.fchat-modal-lights {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.fchat-light {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 -2px 3px rgba(0,0,0,0.3);
+}
+
+.fchat-light--red    { background: #ef4444; }
+.fchat-light--yellow { background: #f59e0b; }
+.fchat-light--green  { background: #10b981; animation: fchat-pulse-green 2.5s ease-in-out infinite; }
+
+@keyframes fchat-pulse-green {
+  0%, 100% { box-shadow: inset 0 -2px 3px rgba(0,0,0,0.3), 0 0 4px #10b981; }
+  50%       { box-shadow: inset 0 -2px 3px rgba(0,0,0,0.3), 0 0 10px #10b981; }
+}
+
+.fchat-modal-title {
+  flex: 1;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: #8be1ab;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fchat-close-btn {
+  background: none;
+  border: none;
+  color: #8be1ab;
+  font-size: 0.85rem;
+  cursor: pointer;
+  opacity: 0.7;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: opacity 0.15s, background 0.15s;
+  line-height: 1;
+}
+
+.fchat-close-btn:hover {
+  opacity: 1;
+  background: rgba(139, 225, 171, 0.15);
+}
+
+/* ── Modal Body (screen bezel) ───────────────────────────── */
+.fchat-modal-body {
+  flex: 1;
+  margin: 12px;
+  background: #8be1ab;
+  border-radius: 10px;
+  border: 4px solid #4b5563;
+  box-shadow:
+    inset 0 0 15px rgba(0, 0, 0, 0.15),
+    inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scanline overlay on the screen */
+.fchat-modal-body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.04) 3px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+  pointer-events: none;
+  border-radius: 6px;
+  z-index: 1;
+}
+
+/* Make OaksLabChat fill the screen body */
+.fchat-modal-body .oaks-lab {
+  padding: 12px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* ── Floating Action Button ──────────────────────────────── */
+.fchat-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 7900;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px 8px;
+
+  background: #1a4d69;
+  border: 3px solid #0d3347;
+  border-radius: 14px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.45),
+    0 0 0 2px #3a9fd4,
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    background  0.2s ease;
+
+  /* Wobble animation to draw attention */
+  animation: fchat-fab-intro 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both,
+             fchat-fab-float 3s ease-in-out 1.2s infinite;
+}
+
+@keyframes fchat-fab-intro {
+  from { transform: translateY(80px) scale(0.7); opacity: 0; }
+  to   { transform: translateY(0)    scale(1);   opacity: 1; }
+}
+
+@keyframes fchat-fab-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+.fchat-fab:hover {
+  background: #2b78a0;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.5),
+    0 0 0 2px #8be1ab,
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-3px) scale(1.05);
+  animation: none;
+}
+
+.fchat-fab--active {
+  background: #0d3347;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 0 0 2px #10b981,
+    inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  animation: none !important;
+  transform: scale(0.96);
+}
+
+.fchat-fab-sprite {
+  width: 40px;
+  height: 40px;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.fchat-fab-label {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.48rem;
+  font-weight: bold;
+  color: #8be1ab;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* ── Ping dot (unread indicator) ─────────────────────────── */
+.fchat-fab-ping {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  background: #ef4444;
+  border-radius: 50%;
+  border: 2px solid #1a4d69;
+  animation: fchat-ping 2s ease-out infinite;
+}
+
+.fchat-fab--active .fchat-fab-ping {
+  display: none;
+}
+
+@keyframes fchat-ping {
+  0%   { transform: scale(1);   opacity: 1; }
+  70%  { transform: scale(1.8); opacity: 0; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 500px) {
+  .fchat-modal {
+    top: auto;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 100%);
+    width: 100%;
+    height: min(640px, 82vh);
+    border-bottom: none;
+    border-radius: 20px 20px 0 0;
+    transition:
+      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity   0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .fchat-modal--open {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
+  .fchat-fab {
+    bottom: 18px;
+    right: 16px;
+  }
+}

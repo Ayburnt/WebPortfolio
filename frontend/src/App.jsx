@@ -9,6 +9,7 @@ import WildEncounterIntro from './components/WildEncounterIntro'
 import LoadingScreen from './components/LoadingScreen'
 import usePokedexSound from './hooks/usePokedexSound'
 import littlerootBgm from './assets/littleroot.webm'
+import FloatingOakChat from './components/FloatingOakChat'
 
 const START_EFFECT_DURATION_MS = 760
 
@@ -270,6 +271,7 @@ function App() {
         </div>
       )}
     </main>
+    {hasStarted && !showWildEncounter && <FloatingOakChat />}
     </>
   )
 }

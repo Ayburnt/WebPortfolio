@@ -1,0 +1,750 @@
+/* ═══════════════════════════════════════════════════════════════
+   Oak's Lab Visitor Log — oaksLab.css
+   Matches the PokeNav device aesthetic (GBA / Pokédex retro style)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Root layout ───────────────────────────────────────────────── */
+.oaks-lab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Courier New', Courier, monospace;
+  color: #1a4d69;
+  gap: 0;
+}
+
+/* ── Header ────────────────────────────────────────────────────── */
+.oak-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed #1a4d69;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.oak-header-pokemon {
+  width: 36px;
+  height: 36px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 4px rgba(26, 77, 105, 0.5));
+  animation: oak-bob 2s ease-in-out infinite;
+}
+
+@keyframes oak-bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-3px); }
+}
+
+.oak-header-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.oak-title {
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  color: #1a4d69;
+}
+
+.oak-subtitle {
+  font-size: 0.6rem;
+  opacity: 0.65;
+  letter-spacing: 0.08em;
+}
+
+.oak-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: background 0.4s;
+}
+
+.oak-status-dot.online {
+  background: #10b981;
+  box-shadow: 0 0 6px #10b981;
+  animation: oak-pulse-dot 2s ease-in-out infinite;
+}
+
+.oak-status-dot.offline {
+  background: #ef4444;
+}
+
+.oak-status-dot.loading {
+  background: #f59e0b;
+  animation: oak-pulse-dot 0.8s ease-in-out infinite;
+}
+
+@keyframes oak-pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── Oak Speech Bubble ─────────────────────────────────────────── */
+.oak-speech {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 2px solid #1a4d69;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+  animation: oak-appear 0.3s ease-out;
+}
+
+@keyframes oak-appear {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.oak-speech-avatar {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 3px rgba(26, 77, 105, 0.4));
+}
+
+.oak-speech-bubble {
+  flex: 1;
+  min-width: 0;
+}
+
+.oak-speech-text {
+  font-size: 0.6rem;
+  line-height: 1.4;
+  color: #1a4d69;
+  display: block;
+  word-break: break-word;
+}
+
+.oak-cursor {
+  animation: oak-blink 0.7s step-end infinite;
+  color: #10b981;
+}
+
+@keyframes oak-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── Message Feed ──────────────────────────────────────────────── */
+.oak-feed {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 2px 4px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* Retro scanline glow */
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 0, 0, 0.03) 3px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+  border-radius: 4px;
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+.oak-feed::-webkit-scrollbar {
+  width: 5px;
+}
+.oak-feed::-webkit-scrollbar-track {
+  background: rgba(26, 77, 105, 0.1);
+  border-radius: 3px;
+}
+.oak-feed::-webkit-scrollbar-thumb {
+  background: #1a4d69;
+  border-radius: 3px;
+}
+
+/* ── State Messages ────────────────────────────────────────────── */
+.oak-state-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 16px 8px;
+  font-size: 0.7rem;
+  color: #1a4d69;
+  opacity: 0.8;
+  flex: 1;
+}
+
+.oak-spinner {
+  display: inline-block;
+  font-size: 1rem;
+  animation: oak-spin 1s linear infinite;
+}
+
+@keyframes oak-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.oak-offline-icon {
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.oak-offline-hint {
+  font-size: 0.58rem;
+  opacity: 0.7;
+  margin: 0;
+}
+
+.oak-offline-hint code {
+  background: rgba(26, 77, 105, 0.15);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.oak-empty-sprite {
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+  animation: oak-bob 2s ease-in-out infinite;
+}
+
+/* ── Message Groups ────────────────────────────────────────────── */
+.oak-msg-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: oak-appear 0.25s ease-out;
+}
+
+.oak-msg-group-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.oak-msg-avatar {
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 2px rgba(26, 77, 105, 0.4));
+}
+
+.oak-msg-trainer {
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: #1a4d69;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.oak-msg-bubbles {
+  padding-left: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.oak-msg-bubble {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1.5px solid rgba(26, 77, 105, 0.35);
+  border-radius: 0 6px 6px 6px;
+  padding: 5px 8px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: background 0.2s;
+}
+
+.oak-msg-bubble::before {
+  content: '▸';
+  position: absolute;
+  left: -14px;
+  top: 4px;
+  font-size: 0.65rem;
+  color: #1a4d69;
+  opacity: 0.5;
+}
+
+.oak-msg-bubble:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.oak-msg-text {
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: #1a4d69;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.oak-msg-time {
+  font-size: 0.52rem;
+  opacity: 0.5;
+  align-self: flex-end;
+}
+
+/* ── Compose Area ──────────────────────────────────────────────── */
+.oak-compose {
+  padding-top: 8px;
+  border-top: 2px dashed #1a4d69;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.oak-compose-identity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Avatar Picker Button ─────────────────────────────────────── */
+.oak-avatar-pick {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  padding: 3px 5px;
+  border: 2px solid #1a4d69;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+  transition: background 0.2s, transform 0.15s;
+  user-select: none;
+}
+
+.oak-avatar-pick:hover {
+  background: rgba(255, 255, 255, 0.75);
+  transform: scale(1.05);
+}
+
+.oak-avatar-img {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+
+.oak-avatar-change {
+  font-size: 0.5rem;
+  opacity: 0.6;
+  line-height: 1;
+}
+
+/* ── Sprite Picker Grid ────────────────────────────────────────── */
+.oak-sprite-picker {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid #1a4d69;
+  border-radius: 6px;
+  animation: oak-appear 0.2s ease-out;
+}
+
+.oak-sprite-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  padding: 3px;
+  cursor: pointer;
+  transition: all 0.15s;
+  outline: none;
+}
+
+.oak-sprite-option img {
+  width: 30px;
+  height: 30px;
+  image-rendering: pixelated;
+}
+
+.oak-sprite-option:hover {
+  background: rgba(26, 77, 105, 0.12);
+  border-color: rgba(26, 77, 105, 0.5);
+  transform: scale(1.15);
+}
+
+.oak-sprite-option.selected {
+  background: rgba(26, 77, 105, 0.2);
+  border-color: #1a4d69;
+  box-shadow: 0 0 6px rgba(26, 77, 105, 0.4);
+}
+
+/* ── Inputs ────────────────────────────────────────────────────── */
+.oak-input {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.68rem;
+  color: #1a4d69;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid #1a4d69;
+  border-radius: 4px;
+  padding: 5px 8px;
+  outline: none;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.oak-input:focus {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 2px rgba(26, 77, 105, 0.25);
+}
+
+.oak-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.oak-name-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.oak-compose-row {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.oak-msg-input {
+  flex: 1;
+  resize: none;
+  line-height: 1.4;
+  min-width: 0;
+}
+
+/* ── Send Button ───────────────────────────────────────────────── */
+.oak-send-btn {
+  background: #1a4d69;
+  color: #8be1ab;
+  border: 2px solid #1a4d69;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  font-weight: bold;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  outline: none;
+}
+
+.oak-send-btn:hover:not(:disabled) {
+  background: #10b981;
+  border-color: #10b981;
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+.oak-send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.oak-send-btn.sending {
+  animation: oak-spin 0.6s linear infinite;
+}
+
+.oak-send-btn.ok {
+  background: #10b981;
+  border-color: #10b981;
+  color: #fff;
+}
+
+.oak-send-btn.err {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #fff;
+}
+
+/* ── Char count ────────────────────────────────────────────────── */
+.oak-char-count {
+  font-size: 0.52rem;
+  opacity: 0.45;
+  text-align: right;
+  letter-spacing: 0.05em;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   NEW FEATURE STYLES
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Online Presence Badge ──────────────────────────────────────── */
+.oak-online-badge {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1.5px solid rgba(16, 185, 129, 0.4);
+  border-radius: 999px;
+  padding: 2px 7px 2px 5px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.oak-online-dot {
+  width: 6px;
+  height: 6px;
+  background: #10b981;
+  border-radius: 50%;
+  animation: oak-pulse-dot 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.oak-online-count {
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: #10b981;
+  line-height: 1;
+}
+
+.oak-online-label {
+  font-size: 0.52rem;
+  color: #10b981;
+  opacity: 0.75;
+  letter-spacing: 0.05em;
+}
+
+/* ── New message entrance animation ────────────────────────────── */
+@keyframes oak-msg-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.oak-msg-new {
+  animation: oak-msg-slide-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ── Message bubble inner layout ──────────────────────────────── */
+.oak-msg-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.oak-msg-bubble-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ── Relative timestamp ─────────────────────────────────────────── */
+.oak-msg-time {
+  font-size: 0.52rem;
+  opacity: 0.5;
+  align-self: flex-end;
+  cursor: help;
+  transition: opacity 0.2s;
+}
+
+.oak-msg-time:hover {
+  opacity: 0.9;
+}
+
+/* ── Emoji Reactions Row ────────────────────────────────────────── */
+.oak-msg-reaction-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  min-height: 0;
+}
+
+.oak-reaction-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1.5px solid rgba(26, 77, 105, 0.3);
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 0.65rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  line-height: 1.4;
+}
+
+.oak-reaction-chip:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: #1a4d69;
+  transform: scale(1.1);
+}
+
+.oak-reaction-chip.reacted {
+  background: rgba(26, 77, 105, 0.18);
+  border-color: #1a4d69;
+  box-shadow: 0 0 0 1px rgba(26, 77, 105, 0.3);
+}
+
+.oak-reaction-count {
+  font-weight: bold;
+  font-size: 0.58rem;
+  color: #1a4d69;
+}
+
+/* ── Reaction picker ────────────────────────────────────────────── */
+.oak-reaction-picker-wrap {
+  position: relative;
+}
+
+.oak-add-reaction-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: transparent;
+  border: 1.5px dashed rgba(26, 77, 105, 0.4);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  color: rgba(26, 77, 105, 0.6);
+  cursor: pointer;
+  transition: all 0.15s;
+  line-height: 1;
+}
+
+.oak-add-reaction-btn:hover {
+  background: rgba(26, 77, 105, 0.12);
+  border-color: #1a4d69;
+  color: #1a4d69;
+  transform: scale(1.15);
+}
+
+.oak-reaction-picker {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  gap: 3px;
+  background: #fff;
+  border: 2px solid #1a4d69;
+  border-radius: 8px;
+  padding: 5px 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  animation: oak-appear 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.oak-reaction-opt {
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 2px;
+  transition: all 0.12s;
+  line-height: 1;
+}
+
+.oak-reaction-opt:hover {
+  transform: scale(1.3);
+  background: rgba(26, 77, 105, 0.1);
+}
+
+.oak-reaction-opt.reacted {
+  border-color: #1a4d69;
+  background: rgba(26, 77, 105, 0.15);
+}
+
+/* ── Cooldown bar & button state ────────────────────────────────── */
+.oak-send-btn.cooldown {
+  background: #f59e0b;
+  border-color: #d97706;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.oak-cooldown-bar {
+  position: relative;
+  height: 14px;
+  background: rgba(26, 77, 105, 0.12);
+  border-radius: 3px;
+  border: 1px solid rgba(26, 77, 105, 0.25);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.oak-cooldown-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  border-radius: 3px;
+  transition: width 1s linear;
+}
+
+.oak-cooldown-text {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  font-size: 0.48rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  color: #92400e;
+  z-index: 1;
+}
+
+/* ── Infinite scroll: Load more controls ───────────────────────── */
+.oak-load-more-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.6rem;
+  opacity: 0.65;
+  padding: 6px 0;
+  color: #1a4d69;
+}
+
+.oak-load-more-btn {
+  display: block;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1.5px dashed rgba(26, 77, 105, 0.4);
+  border-radius: 4px;
+  padding: 5px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.58rem;
+  color: #1a4d69;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.18s;
+  margin-bottom: 4px;
+}
+
+.oak-load-more-btn:hover {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: #1a4d69;
+}

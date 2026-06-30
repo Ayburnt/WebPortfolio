@@ -225,3 +225,22 @@ export function SettingsIcon({ size = 20, color = 'currentColor' }) {
     </svg>
   );
 }
+
+export function LabIcon({ size = 20, color = 'currentColor' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ imageRendering: 'pixelated' }}>
+      {/* Flask neck */}
+      <rect x="6" y="1" width="4" height="4" rx="0.5" fill={color} opacity="0.5" stroke={color} strokeWidth="0.8"/>
+      {/* Flask body */}
+      <path d="M5 5 L3 13 Q3 15 8 15 Q13 15 13 13 L11 5 Z" fill={color} opacity="0.15" stroke={color} strokeWidth="1"/>
+      {/* Liquid fill */}
+      <path d="M5.5 10 L4 13 Q4 14 8 14 Q12 14 12 13 L10.5 10 Z" fill={color} opacity="0.55"/>
+      {/* Bubbles */}
+      <circle cx="7" cy="11.5" r="0.7" fill={color} opacity="0.9"/>
+      <circle cx="9.5" cy="12" r="0.5" fill={color} opacity="0.7"/>
+      <circle cx="8.5" cy="10.5" r="0.4" fill={color} opacity="0.6"/>
+      {/* Stopper line */}
+      <rect x="5.5" y="4.5" width="5" height="1" rx="0.3" fill={color} opacity="0.7"/>
+    </svg>
+  );
+}
